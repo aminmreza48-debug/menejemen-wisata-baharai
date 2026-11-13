@@ -1,0 +1,99 @@
+name: CI/CD Pipeline BahariGIS
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  lint-and-test:
+    name: Lint & Automated Smoke Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: 🐘 Setup PHP Environment
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: mbstring, pdo, pdo_sqlite, pdo_mysql, curl, json
+          coverage: none
+
+      - name: 🔍 PHP Syntax Linting (Check All PHP Files)
+        run: |
+          echo "Memeriksa sintaks seluruh file PHP..."
+          error_count=0
+          while IFS= read -r -d '' file; do
+            php -l "$file" || error_count=$((error_count + 1))
+          done < <(find . -type f -name "*.php" -not -path "./vendor/*" -print0)
+          
+          if [ $error_count -ne 0 ]; then
+            echo "❌ Ditemukan $error_count file dengan error sintaks!"
+            exit 1
+          fi
+          echo "✅ Semua file PHP valid dan bebas dari error sintaks."
+
+      - name: 🗄️ Test Database Connection (SQLite Fallback Engine)
+        run: |
+          php -r '
+            require_once "config/db.php";
+            try {
+              $db = getDB();
+              $stmt = $db->query("SELECT COUNT(*) as count FROM wisata");
+              $count = $stmt->fetch()["count"];
+              echo "✅ Database berhasil diinisialisasi. Total destinasi wisata: " . $count . PHP_EOL;
+            } catch (Throwable $e) {
+              echo "❌ Gagal koneksi database: " . $e->getMessage() . PHP_EOL;
+              exit(1);
+            }
+          '
+
+      - name: 🚀 Start Built-in PHP Test Server
+        run: |
+          php -S 127.0.0.1:8000 > /dev/null 2>&1 &
+          sleep 3
+
+      - name: 🧪 Smoke Test HTTP Endpoints & REST APIs
+        run: |
+          echo "Menguji akses endpoint publik dan API..."
+          endpoints=(
+            "http://127.0.0.1:8000/"
+            "http://127.0.0.1:8000/daftar-wisata.php"
+            "http://127.0.0.1:8000/tentang.php"
+            "http://127.0.0.1:8000/admin/login.php"
+            "http://127.0.0.1:8000/api/wisata.php"
+            "http://127.0.0.1:8000/api/kategori.php"
+          )
+
+          for url in "${endpoints[@]}"; do
+            echo "Testing $url ..."
+            response=$(curl -s -o /dev/null -w "%{http_code}" "$url")
+            if [ "$response" -eq 200 ]; then
+              echo "✅ OK (HTTP $response): $url"
+            else
+              echo "❌ Gagal! Mendapatkan HTTP $response untuk $url"
+              exit 1
+            fi
+          done
+
+      - name: 🎯 Verify JSON Response Validity
+        run: |
+          echo "Memverifikasi integritas respon JSON API..."
+          api_response=$(curl -s "http://127.0.0.1:8000/api/wisata.php")
+          echo "$api_response" | jq . > /dev/null || {
+            echo "❌ Output API bukan JSON yang valid!"
+            exit 1
+          }
+          echo "✅ Respon API wisata valid JSON."
+
+  status-badge:
+    name: Build Summary
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+    steps:
+      - name: 🎉 CI/CD Status
+        run: echo "🚀 CI/CD Pipeline selesai dengan sukses!"

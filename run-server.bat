@@ -52,7 +52,7 @@ echo   Petunjuk Penggunaan:
 echo   1. Website: http://localhost:%PORT%
 echo   2. Login Admin: http://localhost:%PORT%/admin/login.php
 echo      Email: admin@baharigis.id
-echo      Password: admin123
+echo      Password: Admin@2024
 echo   3. Biarkan jendela ini tetap terbuka selama menggunakan aplikasi.
 echo ==============================================================
 echo.

@@ -1,5 +1,7 @@
 # SIG Wisata Madura Pantai Jumiang (Pamekasan)
 
+[![CI/CD Pipeline](https://github.com/aminmreza48-debug/menejemen-wisata-baharai/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/aminmreza48-debug/menejemen-wisata-baharai/actions/workflows/ci-cd.yml)
+
 > **Tugas Mata Kuliah: Manajemen Web GIS (Semester 5)**  
 > **Aplikasi Berbasis:** Web GIS (Leaflet.js + OpenStreetMap + Esri Satellite + PHP PDO + SQLite / MySQL Dual-Mode)
 
@@ -178,8 +180,8 @@ Lalu buka browser di: `http://localhost:8000`
 
 | Peran (Role) | Alamat Email | Kata Sandi (Password) |
 | :--- | :--- | :--- |
-| **Administrator** | `admin@baharigis.id` | `admin123` |
-| **Operator Dinas** | `operator@baharigis.id` | `admin123` |
+| **Administrator** | `admin@baharigis.id` | `Admin@2024` |
+| **Operator Dinas** | `operator@baharigis.id` | `Admin@2024` |
 
 *Catatan: Pada halaman login admin (`admin/login.php`), tersedia tombol pintas "Gunakan Akun Demo" untuk mengisi form otomatis.*
 
