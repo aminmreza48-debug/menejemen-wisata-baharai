@@ -4,7 +4,7 @@
  * Mendukung MySQL (default XAMPP) dengan auto-setup & fallback cerdas ke SQLite jika MySQL belum aktif.
  */
 
-if (session_status() === PHP_SESSION_NONE) {
+if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
     session_start();
 }
 
@@ -84,8 +84,10 @@ class Database {
                     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
                 ]);
 
-                // Aktifkan Foreign Keys di SQLite
+                // Aktifkan Foreign Keys & Mode WAL untuk konkurensi aman di SQLite
                 $pdo->exec("PRAGMA foreign_keys = ON;");
+                $pdo->exec("PRAGMA journal_mode = WAL;");
+                $pdo->exec("PRAGMA busy_timeout = 5000;");
 
                 if ($needInit) {
                     self::initSQLiteDatabase($pdo);
@@ -289,8 +291,10 @@ function jsonResponse(array $data, int $statusCode = 200): void {
 
 function checkAdminAuth(): void {
     if (empty($_SESSION['user_id'])) {
-        if (!empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest') {
-            jsonResponse(['status' => false, 'message' => 'Sesi login telah berakhir. Silakan login kembali.'], 401);
+        $isApi = str_contains($_SERVER['SCRIPT_NAME'] ?? '', '/api/');
+        $isAjax = !empty($_SERVER['HTTP_X_REQUESTED_WITH']) && strtolower($_SERVER['HTTP_X_REQUESTED_WITH']) == 'xmlhttprequest';
+        if ($isApi || $isAjax) {
+            jsonResponse(['status' => false, 'message' => 'Akses ditolak. Sesi login admin diperlukan.'], 401);
         }
         header('Location: /admin/login.php');
         exit;
