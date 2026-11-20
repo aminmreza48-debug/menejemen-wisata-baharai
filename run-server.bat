@@ -49,17 +49,18 @@ echo [INFO] Menjalankan server lokal di: http://localhost:%PORT%
 echo.
 echo ==============================================================
 echo   Petunjuk Penggunaan:
-echo   1. Website: http://localhost:%PORT%
-echo   2. Login Admin: http://localhost:%PORT%/admin/login.php
+echo   1. Website: http://127.0.0.1:%PORT% (atau http://localhost:%PORT%)
+echo   2. Login Admin: http://127.0.0.1:%PORT%/admin/login.php
 echo      Email: admin@baharigis.id
 echo      Password: Admin@2024
-echo   3. Biarkan jendela ini tetap terbuka selama menggunakan aplikasi.
+echo   3. Deploy ke GitHub Pages: Jalankan file deploy-pages.bat
+echo   4. Biarkan jendela ini tetap terbuka selama menggunakan aplikasi.
 echo ==============================================================
 echo.
 
 REM Buka browser otomatis setelah 1 detik
-start "" "http://localhost:%PORT%"
+start "" "http://127.0.0.1:%PORT%"
 
 REM Jalankan PHP Built-in Server
-"%PHP_BIN%" -S localhost:%PORT%
+"%PHP_BIN%" -S 127.0.0.1:%PORT%
 pause
