@@ -1,0 +1,35 @@
+{
+    "status": true,
+    "data": [
+        {
+            "id_kategori": 1,
+            "nama_kategori": "Jumiang Atas (Tebing & Panorama)",
+            "deskripsi": "Kawasan atas bukit dan tebing batu karang terjal dengan balkon alami menghadap Selat Madura.",
+            "total": 2
+        },
+        {
+            "id_kategori": 2,
+            "nama_kategori": "Jumiang Bawah (Pantai & Pesisir)",
+            "deskripsi": "Area pesisir pantai landai berpasir putih, air jernih ombak tenang, dan pangkalan perahu.",
+            "total": 2
+        },
+        {
+            "id_kategori": 3,
+            "nama_kategori": "Hutan Cemara & Jalur Teduh",
+            "deskripsi": "Kawasan rindang ribuan pohon cemara udang pesisir yang sejuk untuk bersantai dan piknik.",
+            "total": 1
+        },
+        {
+            "id_kategori": 4,
+            "nama_kategori": "Wahana Air & Spot Swafoto",
+            "deskripsi": "Wahana rekreasi perahu, banana boat, ayunan tebing, dan spot selfie sunrise/sunset.",
+            "total": 2
+        },
+        {
+            "id_kategori": 5,
+            "nama_kategori": "Kuliner Tradisional & Fasilitas",
+            "deskripsi": "Sentra warung rujak petis Madura, es kelapa muda, pos retribusi, mushola, dan bilas.",
+            "total": 3
+        }
+    ]
+}

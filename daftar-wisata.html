@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Katalog Spot &amp; Fasilitas Wisata Pantai Jumiang Madura — Wisata Madura Pantai Jumiang | Web GIS Spasial</title>
+    
+    <!-- Meta SEO -->
+    <meta name="description" content="Sistem Informasi Geografis Web (WebGIS) Wisata Madura Pantai Jumiang — Pemetaan spasial interaktif objek wisata tebing karang, pantai pasir putih, hutan cemara, kuliner khas rujak petis, dan fasilitas di Desa Tanjung, Pademawu, Pamekasan, Madura.">
+    <meta name="keywords" content="wisata pantai jumiang, pantai jumiang madura, pamekasan madura, webgis jumiang, peta pantai jumiang, gis wisata madura, leaflet js">
+    <meta name="author" content="Tim Manajemen Web GIS — Wisata Pantai Jumiang Madura">
+
+    <!-- Bootstrap 5.3 & Icons CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Leaflet CSS 1.9.4 -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+    <!-- Favicon Pantai Jumiang -->
+    <link rel="icon" type="image/jpeg" href="assets/img/logo_pantai_jumiang.jpg">
+
+    <!-- Custom Oceanic Stylesheet -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<!-- Navbar Wisata Madura Pantai Jumiang -->
+<nav class="navbar navbar-expand-lg navbar-bahari sticky-top">
+    <div class="container">
+        <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+            <img src="assets/img/logo_pantai_jumiang.jpg" alt="Logo Wisata Pantai Jumiang" class="brand-logo-img">
+            <div class="d-flex flex-column justify-content-center">
+                <span class="brand-title-text lh-1">Pantai<span class="text-ocean-accent">Jumiang</span></span>
+                <span class="brand-location-text d-flex align-items-center gap-1 mt-1">
+                    <i class="bi bi-geo-alt-fill text-danger"></i> Pademawu, Pamekasan
+                </span>
+            </div>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
+            <i class="bi bi-list fs-2 text-ocean-primary"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMain">
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                <li class="nav-item">
+                    <a class="nav-link " href="index.html">
+                        <i class="bi bi-house-door me-1"></i> Beranda
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#sectionPeta">
+                        <i class="bi bi-map me-1"></i> Peta Wisata
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link " href="daftar-wisata.html">
+                        <i class="bi bi-compass me-1"></i> Daftar Wisata
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link " href="tentang.html">
+                        <i class="bi bi-info-circle me-1"></i> Tentang
+                    </a>
+                </li>
+                <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                                            <a href="admin/login.php" class="btn btn-nav-admin">
+                            <i class="bi bi-lock-fill me-1"></i> Login Admin
+                        </a>
+                                    </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Header Banner -->
+<section class="bg-ocean-primary text-white py-5">
+    <div class="container text-center">
+        <h2 class="font-serif fw-bold mb-2">Katalog Spot & Fasilitas Wisata Pantai Jumiang</h2>
+        <p class="text-white-50 mb-0">Eksplorasi seluruh spot panorama tebing, pasir putih, hutan cemara, kuliner rujak petis Madura, dan sarana kawasan Pantai Jumiang.</p>
+    </div>
+</section>
+
+<!-- Filter & Search Controls Bar -->
+<section class="container mt-4">
+    <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+        <form method="GET" action="daftar-wisata.html" class="row g-3 align-items-center">
+            <div class="col-md-5">
+                <label class="form-label small fw-semibold text-muted">Cari Kata Kunci</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" name="search" class="form-control border-start-0 bg-light" 
+                           placeholder="Nama wisata atau alamat..." value="">
+                </div>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold text-muted">Kategori Wisata</label>
+                <select name="kategori" class="form-select bg-light">
+                    <option value="0">Semua Kategori</option>
+                                            <option value="3" >
+                            Hutan Cemara &amp; Jalur Teduh                        </option>
+                                            <option value="1" >
+                            Jumiang Atas (Tebing &amp; Panorama)                        </option>
+                                            <option value="2" >
+                            Jumiang Bawah (Pantai &amp; Pesisir)                        </option>
+                                            <option value="5" >
+                            Kuliner Tradisional &amp; Fasilitas                        </option>
+                                            <option value="4" >
+                            Wahana Air &amp; Spot Swafoto                        </option>
+                                    </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold text-muted">Urutkan</label>
+                <select name="sort" class="form-select bg-light">
+                    <option value="terbaru" selected>Terbaru</option>
+                    <option value="termurah" >Tiket Termurah</option>
+                    <option value="termahal" >Tiket Termahal</option>
+                    <option value="nama_asc" >Nama (A-Z)</option>
+                    <option value="nama_desc" >Nama (Z-A)</option>
+                </select>
+            </div>
+            <div class="col-md-2 d-flex align-items-end gap-2">
+                <button type="submit" class="btn btn-primary rounded-pill w-100 fw-semibold">
+                    <i class="bi bi-funnel-fill me-1"></i> Terapkan
+                </button>
+                <a href="daftar-wisata.html" class="btn btn-outline-secondary rounded-pill" title="Reset">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Info Jumlah Hasil -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <span class="text-muted small">
+            Menemukan <strong>10</strong> objek wisata bahari.
+        </span>
+        <a href="index.html#sectionPeta" class="btn btn-sm btn-outline-primary rounded-pill">
+            <i class="bi bi-map me-1"></i> Buka dalam Tampilan Peta
+        </a>
+    </div>
+
+    <!-- Cards Grid -->
+    <div class="row">
+                                    <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-wisata">
+                        <div class="card-wisata-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" class="card-wisata-img" alt="Area Gazebo Santai, Mushola &amp; Kamar Bilas" loading="lazy">
+                            <span class="card-wisata-category">Kuliner Tradisional &amp; Fasilitas</span>
+                            <span class="card-wisata-price">Rp 2.000</span>
+                        </div>
+                        <div class="card-wisata-body">
+                            <h5 class="card-wisata-title">Area Gazebo Santai, Mushola &amp; Kamar Bilas</h5>
+                            <div class="card-wisata-location">
+                                <i class="bi bi-geo-alt-fill text-danger"></i>
+                                <span>Zona Fasilitas Tengah Jumiang, Desa Tanjung, ...</span>
+                            </div>
+                            <p class="card-wisata-desc">Pusat fasilitas umum di kawasan Pantai Jumiang yang menyediakan deretan saung kayu/bambu sederhana di tepi tebing untuk duduk santai menikmati angin laut, mushola untuk ibadah sholat, serta bilik kamar mandi bilas air tawar bersih setelah bermain di laut.</p>
+                            <div class="card-wisata-footer">
+                                <a href="javascript:void(0)" onclick="window.viewDetailWisata(10)" class="btn-card-detail">
+                                    <i class="bi bi-eye me-1"></i> Detail Lengkap
+                                </a>
+                                <button type="button" onclick="window.viewDetailWisata(10)" class="btn-card-map" title="Buka Pop-up Detail Cepat">
+                                    <i class="bi bi-window-fullscreen"></i>
+                                </button>
+                                <a href="https://www.google.com/maps/dir/?api=1&destination=-7.2322,113.5491" target="_blank" rel="noopener" class="btn-card-map text-success" title="Petunjuk Arah Navigasi">
+                                    <i class="bi bi-sign-turn-right-fill"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                            <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-wisata">
+                        <div class="card-wisata-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" class="card-wisata-img" alt="Pos Retribusi Tiket Masuk &amp; Parkir Kendaraan" loading="lazy">
+                            <span class="card-wisata-category">Kuliner Tradisional &amp; Fasilitas</span>
+                            <span class="card-wisata-price">Rp 5.000</span>
+                        </div>
+                        <div class="card-wisata-body">
+                            <h5 class="card-wisata-title">Pos Retribusi Tiket Masuk &amp; Parkir Kendaraan</h5>
+                            <div class="card-wisata-location">
+                                <i class="bi bi-geo-alt-fill text-danger"></i>
+                                <span>Pintu Masuk Pantai Jumiang, Dusun Jumiang, De...</span>
+                            </div>
+                            <p class="card-wisata-desc">Pintu masuk utama kawasan Wisata Pantai Jumiang yang dijaga petugas pengelola Pokdarwis Desa Tanjung. Tiket masuk sangat terjangkau Rp5.000 per orang, didukung area parkir teduh dan aman untuk sepeda motor (Rp3.000) maupun mobil (Rp5.000).</p>
+                            <div class="card-wisata-footer">
+                                <a href="javascript:void(0)" onclick="window.viewDetailWisata(9)" class="btn-card-detail">
+                                    <i class="bi bi-eye me-1"></i> Detail Lengkap
+                                </a>
+                                <button type="button" onclick="window.viewDetailWisata(9)" class="btn-card-map" title="Buka Pop-up Detail Cepat">
+                                    <i class="bi bi-window-fullscreen"></i>
+                                </button>
+                                <a href="https://www.google.com/maps/dir/?api=1&destination=-7.2308,113.5475" target="_blank" rel="noopener" class="btn-card-map text-success" title="Petunjuk Arah Navigasi">
+                                    <i class="bi bi-sign-turn-right-fill"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                            <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-wisata">
+                        <div class="card-wisata-img-wrapper">
+                            <img src="assets/img/rujak_petis_madura.jpg" class="card-wisata-img" alt="Sentra Warung Rujak Petis Madura &amp; Es Kelapa Muda" loading="lazy">
+                            <span class="card-wisata-category">Kuliner Tradisional &amp; Fasilitas</span>
+                            <span class="card-wisata-price">Gratis / Bebas</span>
+                        </div>
+                        <div class="card-wisata-body">
+                            <h5 class="card-wisata-title">Sentra Warung Rujak Petis Madura &amp; Es Kelapa Muda</h5>
+                            <div class="card-wisata-location">
+                                <i class="bi bi-geo-alt-fill text-danger"></i>
+                                <span>Sentra Kuliner Pesisir Jumiang Atas, Desa Tan...</span>
+                            </div>
+                            <p class="card-wisata-desc">Deretan warung kuliner tradisional khas pesisir di area Jumiang Atas. Menyajikan kuliner otentik rujak petis Madura ulek dengan bumbu petis ikan gurih pedas khas Pamekasan, es kelapa muda murni segar, keripik tette, mi instan, kopi jahe, dan aneka jajanan lokal.</p>
+                            <div class="card-wisata-footer">
+                                <a href="javascript:void(0)" onclick="window.viewDetailWisata(8)" class="btn-card-detail">
+                                    <i class="bi bi-eye me-1"></i> Detail Lengkap
+                                </a>
+                                <button type="button" onclick="window.viewDetailWisata(8)" class="btn-card-map" title="Buka Pop-up Detail Cepat">
+                                    <i class="bi bi-window-fullscreen"></i>
+                                </button>
+                                <a href="https://www.google.com/maps/dir/?api=1&destination=-7.23295,113.5478" target="_blank" rel="noopener" class="btn-card-map text-success" title="Petunjuk Arah Navigasi">
+                                    <i class="bi bi-sign-turn-right-fill"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                            <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-wisata">
+                        <div class="card-wisata-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" class="card-wisata-img" alt="Spot Ayunan Tebing &amp; Dekorasi Swafoto" loading="lazy">
+                            <span class="card-wisata-category">Wahana Air &amp; Spot Swafoto</span>
+                            <span class="card-wisata-price">Gratis / Bebas</span>
+                        </div>
+                        <div class="card-wisata-body">
+                            <h5 class="card-wisata-title">Spot Ayunan Tebing &amp; Dekorasi Swafoto</h5>
+                            <div class="card-wisata-location">
+                                <i class="bi bi-geo-alt-fill text-danger"></i>
+                                <span>Bibir Tebing Jumiang Atas, Desa Tanjung, Kec....</span>
+                            </div>
+                            <p class="card-wisata-desc">Spot foto instagramable di tepi tebing karang Jumiang Atas berupa ayunan kayu yang menghadap langsung ke laut lepas biru serta hiasan gardu foto berbentuk kapal. Lokasi favorit muda-mudi untuk berfoto dengan latar panorama laut bebas.</p>
+                            <div class="card-wisata-footer">
+                                <a href="javascript:void(0)" onclick="window.viewDetailWisata(7)" class="btn-card-detail">
+                                    <i class="bi bi-eye me-1"></i> Detail Lengkap
+                                </a>
+                                <button type="button" onclick="window.viewDetailWisata(7)" class="btn-card-map" title="Buka Pop-up Detail Cepat">
+                                    <i class="bi bi-window-fullscreen"></i>
+                                </button>
+                                <a href="https://www.google.com/maps/dir/?api=1&destination=-7.2348,113.5496" target="_blank" rel="noopener" class="btn-card-map text-success" title="Petunjuk Arah Navigasi">
+                                    <i class="bi bi-sign-turn-right-fill"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                            <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-wisata">
+                        <div class="card-wisata-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" class="card-wisata-img" alt="Wahana Banana Boat &amp; Sewa Ban Pelampung" loading="lazy">
+                            <span class="card-wisata-category">Wahana Air &amp; Spot Swafoto</span>
+                            <span class="card-wisata-price">Rp 30.000</span>
+                        </div>
+                        <div class="card-wisata-body">
+                            <h5 class="card-wisata-title">Wahana Banana Boat &amp; Sewa Ban Pelampung</h5>
+                            <div class="card-wisata-location">
+                                <i class="bi bi-geo-alt-fill text-danger"></i>
+                                <span>Zona Rekreasi Air Pantai Jumiang Bawah, Desa ...</span>
+                            </div>
+                            <p class="card-wisata-desc">Wahana permainan air seru di pesisir Jumiang Bawah berupa perahu pisang (banana boat) berkecepatan sedang yang ditarik perahu motor mengelilingi perairan teluk. Tersedia pula penyewaan ban karet pelampung untuk berenang santai di tepi pantai.</p>
+                            <div class="card-wisata-footer">
+                                <a href="javascript:void(0)" onclick="window.viewDetailWisata(6)" class="btn-card-detail">
+                                    <i class="bi bi-eye me-1"></i> Detail Lengkap
+                                </a>
+                                <button type="button" onclick="window.viewDetailWisata(6)" class="btn-card-map" title="Buka Pop-up Detail Cepat">
+                                    <i class="bi bi-window-fullscreen"></i>
+                                </button>
+                                <a href="https://www.google.com/maps/dir/?api=1&destination=-7.2323,113.5505" target="_blank" rel="noopener" class="btn-card-map text-success" title="Petunjuk Arah Navigasi">
+                                    <i class="bi bi-sign-turn-right-fill"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                            <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-wisata">
+                        <div class="card-wisata-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" class="card-wisata-img" alt="Pangkalan Perahu Tradisional Nelayan Madura" loading="lazy">
+                            <span class="card-wisata-category">Jumiang Bawah (Pantai &amp; Pesisir)</span>
+                            <span class="card-wisata-price">Rp 20.000</span>
+                        </div>
+                        <div class="card-wisata-body">
+                            <h5 class="card-wisata-title">Pangkalan Perahu Tradisional Nelayan Madura</h5>
+                            <div class="card-wisata-location">
+                                <i class="bi bi-geo-alt-fill text-danger"></i>
+                                <span>Pesisir Tambat Perahu Jumiang Bawah, Desa Tan...</span>
+                            </div>
+                            <p class="card-wisata-desc">Pangkalan perahu jukung tradisional nelayan Madura bermotif khas warna-warni yang bersandar di pesisir Jumiang Bawah. Pengunjung dapat menyewa perahu motor nelayan lokal untuk berlayar mengitari tanjung tebing karang dan melihat keindahan batuan karang dari tengah laut.</p>
+                            <div class="card-wisata-footer">
+                                <a href="javascript:void(0)" onclick="window.viewDetailWisata(5)" class="btn-card-detail">
+                                    <i class="bi bi-eye me-1"></i> Detail Lengkap
+                                </a>
+                                <button type="button" onclick="window.viewDetailWisata(5)" class="btn-card-map" title="Buka Pop-up Detail Cepat">
+                                    <i class="bi bi-window-fullscreen"></i>
+                                </button>
+                                <a href="https://www.google.com/maps/dir/?api=1&destination=-7.2312,113.5468" target="_blank" rel="noopener" class="btn-card-map text-success" title="Petunjuk Arah Navigasi">
+                                    <i class="bi bi-sign-turn-right-fill"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                            <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-wisata">
+                        <div class="card-wisata-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" class="card-wisata-img" alt="Hutan Cemara Udang Pesisir Jumiang" loading="lazy">
+                            <span class="card-wisata-category">Hutan Cemara &amp; Jalur Teduh</span>
+                            <span class="card-wisata-price">Gratis / Bebas</span>
+                        </div>
+                        <div class="card-wisata-body">
+                            <h5 class="card-wisata-title">Hutan Cemara Udang Pesisir Jumiang</h5>
+                            <div class="card-wisata-location">
+                                <i class="bi bi-geo-alt-fill text-danger"></i>
+                                <span>Jalur Cemara Pesisir Jumiang, Desa Tanjung, K...</span>
+                            </div>
+                            <p class="card-wisata-desc">Kawasan rindang pepohonan cemara udang khas pesisir Madura yang tumbuh lebat di sepanjang bibir pantai. Menghadirkan udara sejuk dan suasana teduh alami, menjadi lokasi favorit pengunjung untuk menggelar tikar piknik keluarga sambil menikmati camilan pesisir.</p>
+                            <div class="card-wisata-footer">
+                                <a href="javascript:void(0)" onclick="window.viewDetailWisata(4)" class="btn-card-detail">
+                                    <i class="bi bi-eye me-1"></i> Detail Lengkap
+                                </a>
+                                <button type="button" onclick="window.viewDetailWisata(4)" class="btn-card-map" title="Buka Pop-up Detail Cepat">
+                                    <i class="bi bi-window-fullscreen"></i>
+                                </button>
+                                <a href="https://www.google.com/maps/dir/?api=1&destination=-7.2319,113.5482" target="_blank" rel="noopener" class="btn-card-map text-success" title="Petunjuk Arah Navigasi">
+                                    <i class="bi bi-sign-turn-right-fill"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                            <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-wisata">
+                        <div class="card-wisata-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" class="card-wisata-img" alt="Gardu Pandang Puncak Tebing Sunset &amp; Sunrise" loading="lazy">
+                            <span class="card-wisata-category">Jumiang Atas (Tebing &amp; Panorama)</span>
+                            <span class="card-wisata-price">Gratis / Bebas</span>
+                        </div>
+                        <div class="card-wisata-body">
+                            <h5 class="card-wisata-title">Gardu Pandang Puncak Tebing Sunset &amp; Sunrise</h5>
+                            <div class="card-wisata-location">
+                                <i class="bi bi-geo-alt-fill text-danger"></i>
+                                <span>Puncak Bukit Karang Jumiang, Desa Tanjung, Ke...</span>
+                            </div>
+                            <p class="card-wisata-desc">Titik elevasi tertinggi di atas bukit karang Jumiang Atas. Menjadi lokasi terbaik dan paling ramai dikunjungi saat pagi hari untuk melihat indahnya matahari terbit (sunrise) serta sore hari untuk menikmati matahari terbenam (sunset) dengan latar siluet Selat Madura.</p>
+                            <div class="card-wisata-footer">
+                                <a href="javascript:void(0)" onclick="window.viewDetailWisata(3)" class="btn-card-detail">
+                                    <i class="bi bi-eye me-1"></i> Detail Lengkap
+                                </a>
+                                <button type="button" onclick="window.viewDetailWisata(3)" class="btn-card-map" title="Buka Pop-up Detail Cepat">
+                                    <i class="bi bi-window-fullscreen"></i>
+                                </button>
+                                <a href="https://www.google.com/maps/dir/?api=1&destination=-7.23385,113.5489" target="_blank" rel="noopener" class="btn-card-map text-success" title="Petunjuk Arah Navigasi">
+                                    <i class="bi bi-sign-turn-right-fill"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                            <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-wisata">
+                        <div class="card-wisata-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1509233725247-49e657c54213?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" class="card-wisata-img" alt="Pantai Pasir Putih Jumiang Bawah" loading="lazy">
+                            <span class="card-wisata-category">Jumiang Bawah (Pantai &amp; Pesisir)</span>
+                            <span class="card-wisata-price">Rp 5.000</span>
+                        </div>
+                        <div class="card-wisata-body">
+                            <h5 class="card-wisata-title">Pantai Pasir Putih Jumiang Bawah</h5>
+                            <div class="card-wisata-location">
+                                <i class="bi bi-geo-alt-fill text-danger"></i>
+                                <span>Pesisir Teluk Jumiang Bawah, Dusun Jumiang, D...</span>
+                            </div>
+                            <p class="card-wisata-desc">Area pesisir landai berpasir putih alami di bagian bawah tebing Jumiang. Memiliki deburan ombak yang relatif tenang dan perairan jernih, sangat disukai anak-anak dan keluarga untuk bermain pasir pantai, berenang, serta berjalan-jalan di tepi air laut.</p>
+                            <div class="card-wisata-footer">
+                                <a href="javascript:void(0)" onclick="window.viewDetailWisata(2)" class="btn-card-detail">
+                                    <i class="bi bi-eye me-1"></i> Detail Lengkap
+                                </a>
+                                <button type="button" onclick="window.viewDetailWisata(2)" class="btn-card-map" title="Buka Pop-up Detail Cepat">
+                                    <i class="bi bi-window-fullscreen"></i>
+                                </button>
+                                <a href="https://www.google.com/maps/dir/?api=1&destination=-7.23258,113.5512" target="_blank" rel="noopener" class="btn-card-map text-success" title="Petunjuk Arah Navigasi">
+                                    <i class="bi bi-sign-turn-right-fill"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                            <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card-wisata">
+                        <div class="card-wisata-img-wrapper">
+                            <img src="assets/img/pantai_jumiang_hero.jpg" class="card-wisata-img" alt="Bukit Tebing Karang Jumiang Atas" loading="lazy">
+                            <span class="card-wisata-category">Jumiang Atas (Tebing &amp; Panorama)</span>
+                            <span class="card-wisata-price">Rp 5.000</span>
+                        </div>
+                        <div class="card-wisata-body">
+                            <h5 class="card-wisata-title">Bukit Tebing Karang Jumiang Atas</h5>
+                            <div class="card-wisata-location">
+                                <i class="bi bi-geo-alt-fill text-danger"></i>
+                                <span>Kawasan Tebing Karang Jumiang Atas, Dusun Jum...</span>
+                            </div>
+                            <p class="card-wisata-desc">Ikon utama Pantai Jumiang berupa tebing batu karang kokoh setinggi belasan meter yang menjorok langsung ke deburan ombak Selat Madura. Berfungsi sebagai balkon alam terbuka untuk menikmati panorama laut lepas membiru dan pemandangan eksotis pesisir selatan Pamekasan.</p>
+                            <div class="card-wisata-footer">
+                                <a href="javascript:void(0)" onclick="window.viewDetailWisata(1)" class="btn-card-detail">
+                                    <i class="bi bi-eye me-1"></i> Detail Lengkap
+                                </a>
+                                <button type="button" onclick="window.viewDetailWisata(1)" class="btn-card-map" title="Buka Pop-up Detail Cepat">
+                                    <i class="bi bi-window-fullscreen"></i>
+                                </button>
+                                <a href="https://www.google.com/maps/dir/?api=1&destination=-7.23412,113.55015" target="_blank" rel="noopener" class="btn-card-map text-success" title="Petunjuk Arah Navigasi">
+                                    <i class="bi bi-sign-turn-right-fill"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                        </div>
+</section>
+
+<!-- Footer Bahari -->
+<footer class="footer-bahari">
+    <div class="container">
+        <div class="row gy-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="footer-brand d-flex align-items-center gap-2">
+                    <img src="assets/img/logo_pantai_jumiang.jpg" alt="Logo Wisata Pantai Jumiang" class="brand-logo-img">
+                    <div class="d-flex flex-column">
+                        <span class="fs-4 fw-bold text-white lh-1">Pantai<span class="text-info">Jumiang</span></span>
+                        <small class="text-white-50 mt-1" style="font-size: 0.72rem;"><i class="bi bi-geo-alt-fill text-warning me-1"></i>Pademawu, Pamekasan, Madura</small>
+                    </div>
+                </div>
+                <p class="text-secondary small" style="line-height: 1.8;">
+                    Sistem Informasi Geografis Wisata Madura Pantai Jumiang interaktif berbasis web untuk memetakan panorama tebing karang, pantai pasir putih, hutan cemara, kuliner rujak petis Madura, dan fasilitas di Desa Tanjung, Pademawu, Pamekasan.
+                </p>
+                <div class="d-flex gap-2 mt-3">
+                    <span class="badge bg-secondary bg-opacity-25 text-light px-3 py-2 rounded-pill small">
+                        <i class="bi bi-database me-1"></i> Terhubung ke SQLite (Standalone Fallback). Aktifkan MySQL di XAMPP untuk beralih.                    </span>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-3 col-6">
+                <h6 class="text-white fw-bold mb-3">Eksplorasi</h6>
+                <a href="index.html" class="footer-link">Beranda</a>
+                <a href="index.html#sectionPeta" class="footer-link">Peta Jumiang</a>
+                <a href="daftar-wisata.html" class="footer-link">Katalog Spot</a>
+                <a href="tentang.html" class="footer-link">Dokumentasi</a>
+            </div>
+
+            <div class="col-lg-3 col-md-3 col-6">
+                <h6 class="text-white fw-bold mb-3">Zona & Kategori</h6>
+                <a href="daftar-wisata.html?kategori=1" class="footer-link">Jumiang Atas (Tebing)</a>
+                <a href="daftar-wisata.html?kategori=2" class="footer-link">Jumiang Bawah (Pantai)</a>
+                <a href="daftar-wisata.html?kategori=3" class="footer-link">Hutan Cemara Udang</a>
+                <a href="daftar-wisata.html?kategori=4" class="footer-link">Wahana Air & Spot Foto</a>
+                <a href="daftar-wisata.html?kategori=5" class="footer-link">Warung Rujak & Fasilitas</a>
+            </div>
+
+            <div class="col-lg-3 col-md-12">
+                <h6 class="text-white fw-bold mb-3">Teknologi Web GIS</h6>
+                <p class="text-secondary small mb-2">Dibangun untuk Tugas Semester 5 — Manajemen Web GIS.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="badge bg-dark border border-secondary text-info">Leaflet.js 1.9</span>
+                    <span class="badge bg-dark border border-secondary text-light">OpenStreetMap</span>
+                    <span class="badge bg-dark border border-secondary text-warning">PHP 8.2</span>
+                    <span class="badge bg-dark border border-secondary text-primary">MySQL / SQLite</span>
+                    <span class="badge bg-dark border border-secondary text-danger">Bootstrap 5</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <div>
+                &copy; 2026 <strong>Wisata Madura Pantai Jumiang GIS</strong>. Hak Cipta Dilindungi.
+            </div>
+            <div class="text-secondary small">
+                Pokdarwis Dusun Jumiang, Desa Tanjung, Pademawu, Pamekasan, Madura
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Modal Detail Wisata (KF-04) -->
+<div class="modal fade" id="detailWisataModal" tabindex="-1" aria-labelledby="detailWisataModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+            <div class="modal-header modal-wisata-header border-0 py-3">
+                <h5 class="modal-title font-serif text-white d-flex align-items-center gap-2" id="detailWisataModalLabel">
+                    <i class="bi bi-geo-alt-fill text-warning"></i> Detail Spot Wisata Pantai Jumiang Madura
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4" id="detailWisataContent">
+                <!-- Konten dinamis dimuat via app.js -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Informasi Tiket Masuk & Retribusi Kawasan Pantai Jumiang -->
+<div class="modal fade" id="modalInfoTiket" tabindex="-1" aria-labelledby="modalInfoTiketLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+            <div class="modal-header bg-ocean-gradient text-white border-0 py-3">
+                <h5 class="modal-title font-serif d-flex align-items-center gap-2" id="modalInfoTiketLabel">
+                    <i class="bi bi-ticket-perforated-fill text-warning"></i> Rincian Harga Tiket & Tarif Pantai Jumiang
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="alert alert-info border-0 rounded-3 d-flex align-items-center gap-3 mb-3">
+                    <i class="bi bi-info-circle-fill fs-3 text-primary"></i>
+                    <div class="small">
+                        <strong>Tiket Masuk Kawasan Resmi:</strong> Hanya <strong>Rp 5.000 / orang</strong>, sudah mencakup akses ke area <strong>Jumiang Atas</strong> (tebing karang) dan <strong>Jumiang Bawah</strong> (pantai pasir putih).
+                    </div>
+                </div>
+
+                <h6 class="fw-bold text-ocean-primary mb-2"><i class="bi bi-card-checklist me-1"></i> Rincian Tarif & Layanan:</h6>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover align-middle mb-3 small">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Kategori / Layanan</th>
+                                <th class="text-end">Tarif</th>
+                                <th>Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Tiket Masuk Utama</strong></td>
+                                <td class="text-end text-success fw-bold">Rp 5.000</td>
+                                <td>Per orang (Pokdarwis Desa Tanjung)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Parkir Sepeda Motor</strong></td>
+                                <td class="text-end text-primary fw-bold">Rp 3.000</td>
+                                <td>Lahan parkir teduh & aman</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Parkir Mobil Pribadi</strong></td>
+                                <td class="text-end text-primary fw-bold">Rp 5.000</td>
+                                <td>Lahan parkir roda empat</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Parkir Minibus / Bus</strong></td>
+                                <td class="text-end text-primary fw-bold">Rp 10.000 - Rp 15.000</td>
+                                <td>Rombongan wisatawan</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Kamar Bilas / Toilet</strong></td>
+                                <td class="text-end text-secondary fw-bold">Rp 2.000</td>
+                                <td>Bilas air tawar setelah renang</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Wahana Banana Boat</strong></td>
+                                <td class="text-end text-danger fw-bold">Rp 30.000</td>
+                                <td>Per orang (keliling teluk pesisir)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Sewa Perahu Tradisional</strong></td>
+                                <td class="text-end text-danger fw-bold">Rp 20.000</td>
+                                <td>Per orang (tur tebing dari laut)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Spot Sunset & Ayunan Tebing</strong></td>
+                                <td class="text-end text-success fw-bold">Gratis</td>
+                                <td>Termasuk tiket masuk kawasan</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Gazebo Santai & Mushola</strong></td>
+                                <td class="text-end text-success fw-bold">Gratis</td>
+                                <td>Bebas untuk istirahat & ibadah</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="p-3 bg-light rounded-3 text-muted small">
+                    <i class="bi bi-clock-fill text-primary me-1"></i> <strong>Jam Operasional:</strong> Setiap hari pukul <strong>06:00 - 17:30 WIB</strong>.
+                </div>
+            </div>
+            <div class="modal-footer border-0 bg-light py-2 px-4">
+                <button type="button" class="btn btn-secondary rounded-pill px-4 btn-sm" data-bs-dismiss="modal">Tutup</button>
+                <a href="index.html#sectionPeta" class="btn btn-primary rounded-pill px-4 btn-sm" data-bs-dismiss="modal">Buka Peta Lokasi</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Mobile Bottom Navigation (Responsive Bar) -->
+<div class="mobile-bottom-nav">
+    <div class="container-fluid d-flex justify-content-around">
+        <a href="index.html" class="mobile-bottom-nav-item ">
+            <i class="bi bi-house-door"></i>
+            <span>Beranda</span>
+        </a>
+        <a href="index.html#sectionPeta" class="mobile-bottom-nav-item">
+            <i class="bi bi-map"></i>
+            <span>Peta</span>
+        </a>
+        <a href="daftar-wisata.html" class="mobile-bottom-nav-item ">
+            <i class="bi bi-compass"></i>
+            <span>Wisata</span>
+        </a>
+        <a href="tentang.html" class="mobile-bottom-nav-item ">
+            <i class="bi bi-info-circle"></i>
+            <span>Tentang</span>
+        </a>
+        <a href="https://github.com/aminmreza48-debug/menejemen-wisata-baharai#dashboard-admin" title="Dashboard Admin memerlukan server PHP/MySQL lokal" class="mobile-bottom-nav-item">
+            <i class="bi bi-person-lock"></i>
+            <span>Admin</span>
+        </a>
+    </div>
+</div>
+
+<!-- JavaScript Dependencies -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="assets/js/app.js?v=1795176885"></script>
+
+<script>
+// Client-side search and category filtering for static GitHub Pages hosting
+document.addEventListener('DOMContentLoaded', function() {
+    const urlParams = new URLSearchParams(window.location.search);
+    const searchParam = (urlParams.get('search') || '').toLowerCase().trim();
+    const katParam = parseInt(urlParams.get('kategori')) || 0;
+    const sortParam = urlParams.get('sort') || 'terbaru';
+
+    const searchInput = document.querySelector('input[name="search"]');
+    const katSelect = document.querySelector('select[name="kategori"]');
+    const sortSelect = document.querySelector('select[name="sort"]');
+
+    if (searchInput && searchParam) searchInput.value = searchParam;
+    if (katSelect && katParam) katSelect.value = katParam;
+    if (sortSelect && sortParam) sortSelect.value = sortParam;
+
+    function runFilter() {
+        const q = (searchInput ? searchInput.value : '').toLowerCase().trim();
+        const k = katSelect ? parseInt(katSelect.value) : 0;
+        const cards = document.querySelectorAll('.card-wisata');
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const parent = card.closest('.col-md-6') || card.parentElement;
+            const title = (card.querySelector('.card-wisata-title')?.textContent || '').toLowerCase();
+            const desc = (card.querySelector('.card-wisata-desc')?.textContent || '').toLowerCase();
+            const loc = (card.querySelector('.card-wisata-location')?.textContent || '').toLowerCase();
+            const categoryText = (card.querySelector('.card-wisata-category')?.textContent || '').toLowerCase();
+
+            let matchKeyword = !q || title.includes(q) || desc.includes(q) || loc.includes(q);
+            let matchCat = true;
+            if (k > 0 && katSelect) {
+                const selectedText = (katSelect.options[katSelect.selectedIndex]?.text || '').toLowerCase().trim();
+                const prefix = selectedText.split('(')[0].trim().toLowerCase();
+                matchCat = prefix && categoryText.includes(prefix);
+            }
+
+            if (matchKeyword && matchCat) {
+                parent.style.display = '';
+                visibleCount++;
+            } else {
+                parent.style.display = 'none';
+            }
+        });
+
+        const countEl = document.querySelector('.text-muted.small strong');
+        if (countEl) countEl.textContent = visibleCount;
+    }
+
+    if (searchParam || katParam) {
+        runFilter();
+    }
+
+    const filterForm = document.querySelector('form[action="daftar-wisata.html"]');
+    if (filterForm) {
+        filterForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            runFilter();
+            const q = searchInput ? searchInput.value.trim() : '';
+            const k = katSelect ? katSelect.value : 0;
+            const s = sortSelect ? sortSelect.value : 'terbaru';
+            const newUrl = 'daftar-wisata.html?search=' + encodeURIComponent(q) + '&kategori=' + k + '&sort=' + s;
+            window.history.pushState({}, '', newUrl);
+        });
+    }
+});
+</script>
+</body>
+</html>

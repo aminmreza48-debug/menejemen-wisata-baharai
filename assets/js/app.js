@@ -191,21 +191,74 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // 3. Muat Data Wisata dari Backend (KF-01, KF-02, KF-03)
+    // Deteksi lingkungan hosting statis (GitHub Pages / direct HTML)
+    const isStaticEnv = window.location.hostname.includes('github.io') || 
+                        window.location.protocol === 'file:' || 
+                        window.location.pathname.endsWith('.html');
+    window.masterWisataData = null;
+
+    function applyFilterClientSide(keyword = '', kategoriId = 0) {
+        if (!window.masterWisataData) return;
+        let filtered = window.masterWisataData;
+        if (keyword) {
+            const kw = keyword.toLowerCase();
+            filtered = filtered.filter(item => 
+                (item.nama_wisata && item.nama_wisata.toLowerCase().includes(kw)) ||
+                (item.alamat && item.alamat.toLowerCase().includes(kw)) ||
+                (item.deskripsi && item.deskripsi.toLowerCase().includes(kw))
+            );
+        }
+        if (kategoriId > 0) {
+            filtered = filtered.filter(item => item.id_kategori == kategoriId);
+        }
+        currentData = filtered;
+        renderMarkers(currentData);
+        renderDestinationCards(currentData);
+        updateStats(filtered.length, isStaticEnv ? 'GitHub Pages (Static)' : 'SQLite/MySQL');
+    }
+
+    // 3. Muat Data Wisata dari Backend / Fallback Static JSON (KF-01, KF-02, KF-03)
     window.loadWisataData = function (keyword = '', kategoriId = 0) {
+        const loadingBadge = document.getElementById('mapLoadingIndicator');
+        if (loadingBadge) loadingBadge.style.display = 'inline-block';
+
+        const fallbackToStatic = () => {
+            if (window.masterWisataData) {
+                if (loadingBadge) loadingBadge.style.display = 'none';
+                applyFilterClientSide(keyword, kategoriId);
+                return;
+            }
+            fetch('data/wisata.json')
+                .then(res => res.json())
+                .then(res => {
+                    if (loadingBadge) loadingBadge.style.display = 'none';
+                    window.masterWisataData = res.data;
+                    applyFilterClientSide(keyword, kategoriId);
+                })
+                .catch(err => {
+                    if (loadingBadge) loadingBadge.style.display = 'none';
+                    console.error('Error load static data/wisata.json:', err);
+                });
+        };
+
+        if (isStaticEnv) {
+            fallbackToStatic();
+            return;
+        }
+
         let url = 'api/wisata.php?status=aktif';
         if (keyword) url += '&search=' + encodeURIComponent(keyword);
         if (kategoriId > 0) url += '&kategori=' + kategoriId;
 
-        const loadingBadge = document.getElementById('mapLoadingIndicator');
-        if (loadingBadge) loadingBadge.style.display = 'inline-block';
-
         fetch(url)
-            .then(res => res.json())
+            .then(res => {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+            })
             .then(res => {
                 if (loadingBadge) loadingBadge.style.display = 'none';
                 if (!res.status) {
-                    console.error('Gagal memuat data:', res.message);
+                    fallbackToStatic();
                     return;
                 }
 
@@ -215,8 +268,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 updateStats(res.total, res.database_driver);
             })
             .catch(err => {
-                if (loadingBadge) loadingBadge.style.display = 'none';
-                console.error('Error fetch wisata:', err);
+                console.warn('API backend tidak merespons, beralih ke static JSON:', err);
+                fallbackToStatic();
             });
     };
 
@@ -389,123 +442,156 @@ document.addEventListener('DOMContentLoaded', function () {
             </div>
         `;
 
+        const renderModalHtml = (w) => {
+            // Bangun Galeri Carousel
+            let carouselItems = '';
+            if (w.foto && w.foto.length > 0) {
+                w.foto.forEach((f, idx) => {
+                    carouselItems += `
+                        <div class="carousel-item ${idx === 0 ? 'active' : ''} gallery-carousel-item">
+                            <img src="${f.nama_file}" alt="${f.keterangan || w.nama_wisata}">
+                            ${f.keterangan ? `<div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded px-3 py-1"><small>${f.keterangan}</small></div>` : ''}
+                        </div>
+                    `;
+                });
+            } else {
+                carouselItems = `
+                    <div class="carousel-item active gallery-carousel-item">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="${w.nama_wisata}">
+                    </div>
+                `;
+            }
+
+            // Bangun Badge Fasilitas
+            let fasilitasBadges = '';
+            if (w.fasilitas && w.fasilitas.length > 0) {
+                w.fasilitas.forEach(fas => {
+                    fasilitasBadges += `
+                        <span class="badge-fasilitas" title="${fas.keterangan || fas.deskripsi}">
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            <span>${fas.nama_fasilitas}</span>
+                        </span>
+                    `;
+                });
+            } else {
+                fasilitasBadges = '<p class="text-muted small">Informasi fasilitas belum dicatat.</p>';
+            }
+
+            contentEl.innerHTML = `
+                <div id="wisataGalleryCarousel" class="carousel slide mb-4 rounded-4 overflow-hidden shadow-sm" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        ${carouselItems}
+                    </div>
+                    ${w.foto && w.foto.length > 1 ? `
+                        <button class="carousel-control-prev" type="button" data-bs-target="#wisataGalleryCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#wisataGalleryCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    ` : ''}
+                </div>
+
+                <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
+                    <span class="badge bg-primary px-3 py-2 fs-6 rounded-pill">${w.nama_kategori}</span>
+                    <h4 class="text-success fw-bold mb-0">${w.harga_tiket_format || 'Rp 5.000'}</h4>
+                </div>
+
+                <h3 class="font-serif fw-bold text-dark mb-2">${w.nama_wisata}</h3>
+                <p class="text-muted"><i class="bi bi-geo-alt-fill text-danger me-1"></i> ${w.alamat}</p>
+
+                <div class="mb-4">
+                    <h6 class="fw-bold text-ocean-primary"><i class="bi bi-card-text me-2"></i>Deskripsi Wisata</h6>
+                    <p class="text-secondary" style="line-height: 1.8;">${w.deskripsi}</p>
+                </div>
+
+                <div class="mb-4">
+                    <h6 class="fw-bold text-ocean-primary"><i class="bi bi-box-seam me-2"></i>Fasilitas Pendukung</h6>
+                    <div class="mt-2">
+                        ${fasilitasBadges}
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <h6 class="fw-bold text-ocean-primary"><i class="bi bi-info-circle me-2"></i>Informasi & Atribut Geografis</h6>
+                    <table class="info-attr-table">
+                        <tr>
+                            <td>Jam Operasional</td>
+                            <td><strong>${w.jam_operasional || '06:00 - 17:30 WIB'}</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Koordinat Latitude</td>
+                            <td><code>${w.latitude}</code></td>
+                        </tr>
+                        <tr>
+                            <td>Koordinat Longitude</td>
+                            <td><code>${w.longitude}</code></td>
+                        </tr>
+                        <tr>
+                            <td>Status Publikasi</td>
+                            <td><span class="badge bg-success">${(w.status || 'aktif').toUpperCase()}</span></td>
+                        </tr>
+                        <tr>
+                            <td>Petugas Pengelola</td>
+                            <td>${w.nama_pengelola || 'Pokdarwis Desa Tanjung'}</td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="d-flex gap-2 mt-4 pt-3 border-top">
+                    <a href="${w.google_maps_url || 'https://www.google.com/maps/dir/?api=1&destination=' + w.latitude + ',' + w.longitude}" target="_blank" rel="noopener" class="btn btn-primary rounded-pill px-4 flex-grow-1">
+                        <i class="bi bi-sign-turn-right-fill me-1"></i> Buka Petunjuk Arah Navigasi
+                    </a>
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">
+                        Tutup
+                    </button>
+                </div>
+            `;
+        };
+
+        const localList = window.masterWisataData || currentData || [];
+        const localItem = localList.find(item => item.id_wisata == id);
+
+        if (isStaticEnv && localItem) {
+            renderModalHtml(localItem);
+            return;
+        }
+
         fetch('api/wisata.php?id=' + id)
-            .then(res => res.json())
+            .then(res => {
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+            })
             .then(res => {
                 if (!res.status) {
+                    if (localItem) {
+                        renderModalHtml(localItem);
+                        return;
+                    }
                     contentEl.innerHTML = `<div class="alert alert-danger">${res.message}</div>`;
                     return;
                 }
-
-                const w = res.data;
-
-                // Bangun Galeri Carousel
-                let carouselItems = '';
-                if (w.foto && w.foto.length > 0) {
-                    w.foto.forEach((f, idx) => {
-                        carouselItems += `
-                            <div class="carousel-item ${idx === 0 ? 'active' : ''} gallery-carousel-item">
-                                <img src="${f.nama_file}" alt="${f.keterangan || w.nama_wisata}">
-                                ${f.keterangan ? `<div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded px-3 py-1"><small>${f.keterangan}</small></div>` : ''}
-                            </div>
-                        `;
-                    });
-                } else {
-                    carouselItems = `
-                        <div class="carousel-item active gallery-carousel-item">
-                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80" alt="${w.nama_wisata}">
-                        </div>
-                    `;
-                }
-
-                // Bangun Badge Fasilitas
-                let fasilitasBadges = '';
-                if (w.fasilitas && w.fasilitas.length > 0) {
-                    w.fasilitas.forEach(fas => {
-                        fasilitasBadges += `
-                            <span class="badge-fasilitas" title="${fas.keterangan || fas.deskripsi}">
-                                <i class="bi bi-check-circle-fill text-success"></i>
-                                <span>${fas.nama_fasilitas}</span>
-                            </span>
-                        `;
-                    });
-                } else {
-                    fasilitasBadges = '<p class="text-muted small">Informasi fasilitas belum dicatat.</p>';
-                }
-
-                contentEl.innerHTML = `
-                    <div id="wisataGalleryCarousel" class="carousel slide mb-4 rounded-4 overflow-hidden shadow-sm" data-bs-ride="carousel">
-                        <div class="carousel-inner">
-                            ${carouselItems}
-                        </div>
-                        ${w.foto && w.foto.length > 1 ? `
-                            <button class="carousel-control-prev" type="button" data-bs-target="#wisataGalleryCarousel" data-bs-slide="prev">
-                                <span class="carousel-control-prev-icon"></span>
-                            </button>
-                            <button class="carousel-control-next" type="button" data-bs-target="#wisataGalleryCarousel" data-bs-slide="next">
-                                <span class="carousel-control-next-icon"></span>
-                            </button>
-                        ` : ''}
-                    </div>
-
-                    <div class="d-flex align-items-center justify-content-between mb-3 flex-wrap gap-2">
-                        <span class="badge bg-primary px-3 py-2 fs-6 rounded-pill">${w.nama_kategori}</span>
-                        <h4 class="text-success fw-bold mb-0">${w.harga_tiket_format}</h4>
-                    </div>
-
-                    <h3 class="font-serif fw-bold text-dark mb-2">${w.nama_wisata}</h3>
-                    <p class="text-muted"><i class="bi bi-geo-alt-fill text-danger me-1"></i> ${w.alamat}</p>
-
-                    <div class="mb-4">
-                        <h6 class="fw-bold text-ocean-primary"><i class="bi bi-card-text me-2"></i>Deskripsi Wisata</h6>
-                        <p class="text-secondary" style="line-height: 1.8;">${w.deskripsi}</p>
-                    </div>
-
-                    <div class="mb-4">
-                        <h6 class="fw-bold text-ocean-primary"><i class="bi bi-box-seam me-2"></i>Fasilitas Pendukung</h6>
-                        <div class="mt-2">
-                            ${fasilitasBadges}
-                        </div>
-                    </div>
-
-                    <div class="mb-4">
-                        <h6 class="fw-bold text-ocean-primary"><i class="bi bi-info-circle me-2"></i>Informasi & Atribut Geografis</h6>
-                        <table class="info-attr-table">
-                            <tr>
-                                <td>Jam Operasional</td>
-                                <td><strong>${w.jam_operasional}</strong></td>
-                            </tr>
-                            <tr>
-                                <td>Koordinat Latitude</td>
-                                <td><code>${w.latitude}</code></td>
-                            </tr>
-                            <tr>
-                                <td>Koordinat Longitude</td>
-                                <td><code>${w.longitude}</code></td>
-                            </tr>
-                            <tr>
-                                <td>Status Publikasi</td>
-                                <td><span class="badge bg-success">${w.status.toUpperCase()}</span></td>
-                            </tr>
-                            <tr>
-                                <td>Petugas Pengelola</td>
-                                <td>${w.nama_pengelola}</td>
-                            </tr>
-                        </table>
-                    </div>
-
-                    <div class="d-flex gap-2 mt-4 pt-3 border-top">
-                        <a href="${w.google_maps_url}" target="_blank" rel="noopener" class="btn btn-primary rounded-pill px-4 flex-grow-1">
-                            <i class="bi bi-sign-turn-right-fill me-1"></i> Buka Petunjuk Arah Navigasi
-                        </a>
-                        <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">
-                            Tutup
-                        </button>
-                    </div>
-                `;
+                renderModalHtml(res.data);
             })
             .catch(err => {
-                contentEl.innerHTML = `<div class="alert alert-danger">Terjadi kesalahan: ${err.message}</div>`;
+                if (localItem) {
+                    renderModalHtml(localItem);
+                } else {
+                    fetch('data/wisata.json')
+                        .then(r => r.json())
+                        .then(r => {
+                            window.masterWisataData = r.data;
+                            const found = r.data.find(it => it.id_wisata == id);
+                            if (found) {
+                                renderModalHtml(found);
+                            } else {
+                                contentEl.innerHTML = `<div class="alert alert-danger">Objek wisata tidak ditemukan.</div>`;
+                            }
+                        })
+                        .catch(e => {
+                            contentEl.innerHTML = `<div class="alert alert-danger">Terjadi kesalahan: ${err.message}</div>`;
+                        });
+                }
             });
     };
 

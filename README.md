@@ -1,9 +1,11 @@
 # SIG Wisata Madura Pantai Jumiang (Pamekasan)
 
 [![CI/CD Pipeline](https://github.com/aminmreza48-debug/menejemen-wisata-baharai/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/aminmreza48-debug/menejemen-wisata-baharai/actions/workflows/ci-cd.yml)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Live%20Demo-brightgreen?logo=github)](https://aminmreza48-debug.github.io/menejemen-wisata-baharai/)
 
+> 🌐 **Demo Online (GitHub Pages):** [https://aminmreza48-debug.github.io/menejemen-wisata-baharai/](https://aminmreza48-debug.github.io/menejemen-wisata-baharai/)  
 > **Tugas Mata Kuliah: Manajemen Web GIS (Semester 5)**  
-> **Aplikasi Berbasis:** Web GIS (Leaflet.js + OpenStreetMap + Esri Satellite + PHP PDO + SQLite / MySQL Dual-Mode)
+> **Aplikasi Berbasis:** Web GIS (Leaflet.js + OpenStreetMap + Esri Satellite + Dual-Mode: GitHub Pages Static Public Web & PHP/SQLite/MySQL Local Server)
 
 ---
 

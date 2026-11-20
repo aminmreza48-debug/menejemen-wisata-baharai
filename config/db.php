@@ -4,8 +4,8 @@
  * Mendukung MySQL (default XAMPP) dengan auto-setup & fallback cerdas ke SQLite jika MySQL belum aktif.
  */
 
-if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
-    session_start();
+if (php_sapi_name() !== 'cli' && session_status() === PHP_SESSION_NONE && !headers_sent()) {
+    @session_start();
 }
 
 // Konfigurasi MySQL XAMPP
