@@ -532,6 +532,12 @@ document.addEventListener('DOMContentLoaded', function () {
     if (formFasilitas) {
         formFasilitas.addEventListener('submit', function (e) {
             e.preventDefault();
+            const btnSubmit = document.getElementById('btnSubmitFasilitas');
+            const btnSpinner = document.getElementById('btnSubmitFasilitasSpinner');
+
+            if (btnSubmit) btnSubmit.disabled = true;
+            if (btnSpinner) btnSpinner.classList.remove('d-none');
+
             const formData = new FormData(formFasilitas);
 
             fetch('../api/fasilitas.php', {
@@ -540,34 +546,126 @@ document.addEventListener('DOMContentLoaded', function () {
             })
             .then(res => res.json())
             .then(res => {
+                if (btnSubmit) btnSubmit.disabled = false;
+                if (btnSpinner) btnSpinner.classList.add('d-none');
+
                 if (res.status) {
                     alert('Sukses: ' + res.message);
                     location.reload();
                 } else {
                     alert('Gagal: ' + res.message);
                 }
+            })
+            .catch(err => {
+                if (btnSubmit) btnSubmit.disabled = false;
+                if (btnSpinner) btnSpinner.classList.add('d-none');
+                alert('Terjadi kesalahan jaringan: ' + err.message);
             });
         });
     }
 
     window.editFasilitas = function (id, nama, deskripsi) {
-        document.getElementById('inputFasilitasAction').value = 'update';
-        document.getElementById('inputIdFasilitas').value = id;
-        document.getElementById('inputNamaFasilitas').value = nama;
-        document.getElementById('inputDeskripsiFasilitas').value = deskripsi;
-        document.getElementById('modalFasilitasTitle').textContent = 'Edit Fasilitas';
+        const modalEl = document.getElementById('modalFormFasilitas');
+        if (!modalEl) return;
 
-        new bootstrap.Modal(document.getElementById('modalFormFasilitas')).show();
+        const actionInput = document.getElementById('inputFasilitasAction');
+        const idInput = document.getElementById('inputIdFasilitas');
+        const namaInput = document.getElementById('inputNamaFasilitas');
+        const deskripsiInput = document.getElementById('inputDeskripsiFasilitas');
+        const titleEl = document.getElementById('modalFasilitasTitle');
+
+        if (actionInput) actionInput.value = 'update';
+        if (idInput) idInput.value = id;
+        if (namaInput) namaInput.value = nama;
+        if (deskripsiInput) deskripsiInput.value = deskripsi;
+        if (titleEl) titleEl.innerHTML = '<i class="bi bi-pencil-square text-warning me-1"></i> Edit Fasilitas';
+
+        const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+        modal.show();
+        setTimeout(() => { if (namaInput) namaInput.focus(); }, 350);
     };
 
     window.openAddFasilitasModal = function () {
-        document.getElementById('inputFasilitasAction').value = 'create';
-        document.getElementById('inputIdFasilitas').value = '';
-        formFasilitas.reset();
-        document.getElementById('modalFasilitasTitle').textContent = 'Tambah Fasilitas Baru';
+        const modalEl = document.getElementById('modalFormFasilitas');
+        if (!modalEl) return;
 
-        new bootstrap.Modal(document.getElementById('modalFormFasilitas')).show();
+        const actionInput = document.getElementById('inputFasilitasAction');
+        const idInput = document.getElementById('inputIdFasilitas');
+        const namaInput = document.getElementById('inputNamaFasilitas');
+        const deskripsiInput = document.getElementById('inputDeskripsiFasilitas');
+        const titleEl = document.getElementById('modalFasilitasTitle');
+
+        if (actionInput) actionInput.value = 'create';
+        if (idInput) idInput.value = '';
+        if (namaInput) namaInput.value = '';
+        if (deskripsiInput) deskripsiInput.value = '';
+        if (titleEl) titleEl.innerHTML = '<i class="bi bi-box-seam text-warning me-1"></i> Tambah Fasilitas Baru';
+
+        const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+        modal.show();
+        setTimeout(() => { if (namaInput) namaInput.focus(); }, 350);
     };
+
+    window.openDeleteFasilitasModal = function (id, nama, totalWisata = 0) {
+        const modalEl = document.getElementById('modalDeleteFasilitas');
+        if (!modalEl) {
+            window.deleteFasilitas(id, nama);
+            return;
+        }
+
+        const idInput = document.getElementById('deleteFasilitasId');
+        const namaEl = document.getElementById('deleteFasilitasNama');
+        const alertRel = document.getElementById('deleteFasilitasRelasiAlert');
+
+        if (idInput) idInput.value = id;
+        if (namaEl) namaEl.textContent = nama;
+        if (alertRel) {
+            if (totalWisata > 0) {
+                alertRel.innerHTML = `<i class="bi bi-exclamation-circle me-1"></i> Fasilitas ini tertaut pada <strong>${totalWisata} objek wisata</strong>. Menghapusnya akan otomatis melepaskan tautan relasi tersebut.`;
+            } else {
+                alertRel.innerHTML = `<i class="bi bi-info-circle me-1"></i> Fasilitas ini belum ditautkan ke objek wisata manapun dan aman dihapus.`;
+            }
+        }
+
+        const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+        modal.show();
+    };
+
+    const formDeleteFasilitas = document.getElementById('formDeleteFasilitas');
+    if (formDeleteFasilitas) {
+        formDeleteFasilitas.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const btnSubmit = document.getElementById('btnConfirmDeleteFasilitas');
+            const btnSpinner = document.getElementById('btnDeleteFasilitasSpinner');
+
+            if (btnSubmit) btnSubmit.disabled = true;
+            if (btnSpinner) btnSpinner.classList.remove('d-none');
+
+            const formData = new FormData(formDeleteFasilitas);
+
+            fetch('../api/fasilitas.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(res => {
+                if (btnSubmit) btnSubmit.disabled = false;
+                if (btnSpinner) btnSpinner.classList.add('d-none');
+
+                if (res.status) {
+                    alert('Sukses: ' + res.message);
+                    location.reload();
+                } else {
+                    alert('Gagal: ' + res.message);
+                }
+            })
+            .catch(err => {
+                if (btnSubmit) btnSubmit.disabled = false;
+                if (btnSpinner) btnSpinner.classList.add('d-none');
+                alert('Terjadi kesalahan jaringan: ' + err.message);
+            });
+        });
+    }
 
     window.deleteFasilitas = function (id, nama) {
         if (!confirm(`Hapus fasilitas "${nama}"?`)) return;
@@ -588,6 +686,9 @@ document.addEventListener('DOMContentLoaded', function () {
             } else {
                 alert('Gagal: ' + res.message);
             }
+        })
+        .catch(err => {
+            alert('Terjadi kesalahan jaringan: ' + err.message);
         });
     };
 

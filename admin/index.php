@@ -12,7 +12,7 @@ $totalKategori = (int)$db->query("SELECT COUNT(*) FROM kategori_wisata")->fetchC
 $totalFasilitas = (int)$db->query("SELECT COUNT(*) FROM fasilitas")->fetchColumn();
 $totalFoto = (int)$db->query("SELECT COUNT(*) FROM foto_wisata")->fetchColumn();
 
-// 5 Wisata Terbaru
+// 6 Wisata Terbaru
 $stmtRecent = $db->query("
     SELECT w.*, k.nama_kategori,
         (SELECT fw.nama_file FROM foto_wisata fw WHERE fw.id_wisata = w.id_wisata LIMIT 1) AS foto_utama
@@ -26,25 +26,28 @@ $recentWisata = $stmtRecent->fetchAll();
 include __DIR__ . '/../includes/admin_header.php';
 ?>
 
-<!-- Sambutan & Tombol Cepat -->
-<div class="d-flex justify-content-between align-items-sm-center flex-column flex-sm-row mb-3 mb-md-4 gap-2">
+<!-- Sambutan & Tombol Navigasi Cepat -->
+<div class="d-flex justify-content-between align-items-sm-center flex-column flex-sm-row mb-3 mb-md-4 gap-3 flex-wrap">
     <div>
         <h3 class="font-serif fw-bold text-ocean-primary mb-1 admin-welcome-title">Selamat Datang, <?= htmlspecialchars($userName) ?>! 👋</h3>
-        <p class="text-muted small mb-0 admin-welcome-sub">Kelola koordinat, fasilitas, & galeri Wisata Pantai Jumiang.</p>
+        <p class="text-muted small mb-0 admin-welcome-sub">Kelola koordinat GPS, fasilitas, kategori, & galeri Wisata Pantai Jumiang.</p>
     </div>
-    <div class="d-flex gap-2 mt-1 mt-sm-0">
-        <a href="wisata.php" class="btn btn-primary rounded-pill px-3 btn-sm shadow-sm flex-fill flex-sm-grow-0 text-center">
+    <div class="d-flex gap-2 flex-wrap">
+        <a href="wisata.php" class="btn btn-primary rounded-pill px-3 btn-sm shadow-sm">
             <i class="bi bi-plus-circle me-1"></i> Tambah Wisata
         </a>
-        <a href="../index.php" target="_blank" class="btn btn-outline-secondary rounded-pill px-3 btn-sm flex-fill flex-sm-grow-0 text-center">
-            <i class="bi bi-eye me-1"></i> Web Publik
+        <a href="kategori.php" class="btn btn-outline-primary rounded-pill px-3 btn-sm shadow-sm">
+            <i class="bi bi-tags-fill me-1"></i> Kategori
+        </a>
+        <a href="../index.php" target="_blank" class="btn btn-outline-secondary rounded-pill px-3 btn-sm shadow-sm">
+            <i class="bi bi-box-arrow-up-right me-1"></i> Web Publik
         </a>
     </div>
 </div>
 
-<!-- KPI Stat Cards (2x2 Grid di HP, 4 Kolom di Desktop) -->
+<!-- KPI Stat Cards (Responsif: 2 Kolom di Tablet, 4 Kolom di Desktop) -->
 <div class="row g-2 g-md-3 mb-3 mb-md-4">
-    <div class="col-6 col-xl-3">
+    <div class="col-6 col-md-6 col-xl-3">
         <div class="stat-card">
             <div>
                 <small class="stat-label">TOTAL SPOT</small>
@@ -60,7 +63,7 @@ include __DIR__ . '/../includes/admin_header.php';
         </div>
     </div>
 
-    <div class="col-6 col-xl-3">
+    <div class="col-6 col-md-6 col-xl-3">
         <div class="stat-card">
             <div>
                 <small class="stat-label">KATEGORI</small>
@@ -73,7 +76,7 @@ include __DIR__ . '/../includes/admin_header.php';
         </div>
     </div>
 
-    <div class="col-6 col-xl-3">
+    <div class="col-6 col-md-6 col-xl-3">
         <div class="stat-card">
             <div>
                 <small class="stat-label">FASILITAS</small>
@@ -86,7 +89,7 @@ include __DIR__ . '/../includes/admin_header.php';
         </div>
     </div>
 
-    <div class="col-6 col-xl-3">
+    <div class="col-6 col-md-6 col-xl-3">
         <div class="stat-card">
             <div>
                 <small class="stat-label">GALERI FOTO</small>
@@ -106,12 +109,14 @@ include __DIR__ . '/../includes/admin_header.php';
     <div class="col-lg-6">
         <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 h-100">
             <div class="d-flex justify-content-between align-items-center mb-2 mb-md-3">
-                <h6 class="fw-bold text-ocean-primary mb-0 small">
-                    <i class="bi bi-map me-1 text-danger"></i> Persebaran Spasial Terdaftar
+                <h6 class="fw-bold text-ocean-primary mb-0 small d-flex align-items-center gap-1">
+                    <i class="bi bi-map-fill text-danger"></i> Persebaran Spasial Terdaftar
                 </h6>
-                <span class="badge bg-light text-dark border small"><?= $totalWisata ?> Titik</span>
+                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 small">
+                    <?= $totalWisata ?> Titik Spasial
+                </span>
             </div>
-            <div id="adminOverviewMap" style="height: 260px; width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid #cbd5e1;"></div>
+            <div id="adminOverviewMap" style="height: 280px; width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid #cbd5e1;"></div>
         </div>
     </div>
 
@@ -119,10 +124,10 @@ include __DIR__ . '/../includes/admin_header.php';
     <div class="col-lg-6">
         <div class="card border-0 shadow-sm rounded-4 p-3 p-md-4 h-100">
             <div class="d-flex justify-content-between align-items-center mb-2 mb-md-3">
-                <h6 class="fw-bold text-ocean-primary mb-0 small">
-                    <i class="bi bi-clock-history me-1 text-primary"></i> Destinasi Terbaru Ditambahkan
+                <h6 class="fw-bold text-ocean-primary mb-0 small d-flex align-items-center gap-1">
+                    <i class="bi bi-clock-history text-primary"></i> Destinasi Terbaru Ditambahkan
                 </h6>
-                <a href="wisata.php" class="small text-decoration-none">Kelola Semua &raquo;</a>
+                <a href="wisata.php" class="small text-decoration-none fw-semibold">Kelola Semua &raquo;</a>
             </div>
 
             <!-- Tampilan Khusus Mobile: List Card Rapi & Sederhana (d-md-none) -->
@@ -148,24 +153,24 @@ include __DIR__ . '/../includes/admin_header.php';
                                         </span>
                                     </div>
                                 </div>
-                                <a href="wisata.php?edit=<?= $w['id_wisata'] ?>" class="btn btn-sm btn-outline-primary rounded-circle d-flex align-items-center justify-content-center p-0 flex-shrink-0" style="width: 32px; height: 32px;" title="Edit">
-                                    <i class="bi bi-pencil-square"></i>
-                                </a>
+                                <button type="button" onclick="window.location.href='wisata.php'" class="btn btn-sm btn-outline-primary rounded-circle d-flex align-items-center justify-content-center p-0 flex-shrink-0" style="width: 32px; height: 32px;" title="Lihat Wisata">
+                                    <i class="bi bi-arrow-right"></i>
+                                </button>
                             </div>
                         <?php endforeach; ?>
                     </div>
                 <?php endif; ?>
             </div>
 
-            <!-- Tampilan Desktop: Tabel Lengkap (d-none d-md-block) -->
+            <!-- Tampilan Desktop: Tabel Lengkap Responsif (d-none d-md-block) -->
             <div class="table-responsive d-none d-md-block">
                 <table class="table table-hover align-middle small mb-0">
                     <thead class="table-light">
                         <tr>
-                            <th>Wisata</th>
-                            <th>Kategori</th>
-                            <th>Status</th>
-                            <th class="text-end">Aksi</th>
+                            <th style="min-width: 170px;">Wisata</th>
+                            <th style="min-width: 110px;">Kategori</th>
+                            <th style="width: 80px;">Status</th>
+                            <th class="text-end" style="width: 60px;">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -183,21 +188,25 @@ include __DIR__ . '/../includes/admin_header.php';
                                 <tr>
                                     <td>
                                         <div class="d-flex align-items-center gap-2">
-                                            <img src="<?= htmlspecialchars($foto) ?>" class="rounded-2" style="width: 42px; height: 42px; object-fit: cover;" alt="Foto">
-                                            <div>
-                                                <div class="fw-bold"><?= htmlspecialchars($w['nama_wisata']) ?></div>
-                                                <small class="text-muted"><?= htmlspecialchars(mb_strimwidth($w['alamat'], 0, 30, '...')) ?></small>
+                                            <img src="<?= htmlspecialchars($foto) ?>" class="rounded-2 flex-shrink-0" style="width: 40px; height: 40px; object-fit: cover;" alt="Foto">
+                                            <div class="min-w-0">
+                                                <div class="fw-bold text-dark text-truncate" style="max-width: 180px;"><?= htmlspecialchars($w['nama_wisata']) ?></div>
+                                                <small class="text-muted text-truncate d-block" style="max-width: 180px; font-size: 0.73rem;"><?= htmlspecialchars($w['alamat']) ?></small>
                                             </div>
                                         </div>
                                     </td>
-                                    <td><span class="badge bg-light text-dark border"><?= htmlspecialchars($w['nama_kategori']) ?></span></td>
                                     <td>
-                                        <span class="badge <?= $w['status'] === 'aktif' ? 'bg-success' : ($w['status'] === 'draft' ? 'bg-warning text-dark' : 'bg-secondary') ?>">
+                                        <span class="badge bg-light text-dark border text-truncate d-inline-block" style="max-width: 120px;" title="<?= htmlspecialchars($w['nama_kategori']) ?>">
+                                            <?= htmlspecialchars($w['nama_kategori']) ?>
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <span class="badge <?= $w['status'] === 'aktif' ? 'bg-success bg-opacity-10 text-success border border-success border-opacity-25' : ($w['status'] === 'draft' ? 'bg-warning bg-opacity-10 text-warning border border-warning border-opacity-25' : 'bg-secondary') ?>">
                                             <?= htmlspecialchars(ucfirst($w['status'])) ?>
                                         </span>
                                     </td>
                                     <td class="text-end">
-                                        <a href="wisata.php?edit=<?= $w['id_wisata'] ?>" class="btn btn-sm btn-outline-primary py-0 px-2">
+                                        <a href="wisata.php" class="btn btn-sm btn-outline-primary py-0 px-2" title="Kelola di Halaman Wisata">
                                             <i class="bi bi-pencil-square"></i>
                                         </a>
                                     </td>

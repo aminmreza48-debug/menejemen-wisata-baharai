@@ -146,13 +146,13 @@ include __DIR__ . '/../includes/admin_header.php';
             <thead class="table-light">
                 <tr>
                     <th style="width: 50px;">#</th>
-                    <th>Nama Objek Wisata</th>
-                    <th>Kategori</th>
-                    <th>Koordinat (Lat, Long)</th>
-                    <th>Tiket Masuk</th>
-                    <th>Relasi</th>
-                    <th>Status</th>
-                    <th class="text-end" style="width: 130px;">Aksi</th>
+                    <th style="min-width: 220px;">Nama Objek Wisata</th>
+                    <th style="min-width: 160px;">Kategori</th>
+                    <th style="min-width: 170px;">Koordinat (Lat, Long)</th>
+                    <th style="min-width: 110px;">Tiket Masuk</th>
+                    <th style="min-width: 100px;">Relasi</th>
+                    <th style="width: 90px;">Status</th>
+                    <th class="text-end" style="min-width: 120px;">Aksi</th>
                 </tr>
             </thead>
             <tbody>
