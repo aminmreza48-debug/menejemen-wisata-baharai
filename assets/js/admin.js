@@ -268,6 +268,13 @@ document.addEventListener('DOMContentLoaded', function () {
     if (formKategori) {
         formKategori.addEventListener('submit', function (e) {
             e.preventDefault();
+            const btnSubmit = document.getElementById('btnSubmitKategori');
+            const btnText = document.getElementById('btnSubmitKategoriText');
+            const btnSpinner = document.getElementById('btnSubmitKategoriSpinner');
+
+            if (btnSubmit) btnSubmit.disabled = true;
+            if (btnSpinner) btnSpinner.classList.remove('d-none');
+
             const formData = new FormData(formKategori);
 
             fetch('../api/kategori.php', {
@@ -276,35 +283,158 @@ document.addEventListener('DOMContentLoaded', function () {
             })
             .then(res => res.json())
             .then(res => {
+                if (btnSubmit) btnSubmit.disabled = false;
+                if (btnSpinner) btnSpinner.classList.add('d-none');
+
                 if (res.status) {
                     alert('Sukses: ' + res.message);
                     location.reload();
                 } else {
                     alert('Gagal: ' + res.message);
                 }
+            })
+            .catch(err => {
+                if (btnSubmit) btnSubmit.disabled = false;
+                if (btnSpinner) btnSpinner.classList.add('d-none');
+                alert('Terjadi kesalahan jaringan: ' + err.message);
             });
         });
     }
 
-    window.editKategori = function (id, nama, deskripsi) {
-        document.getElementById('inputKategoriAction').value = 'update';
-        document.getElementById('inputIdKategori').value = id;
-        document.getElementById('inputNamaKategori').value = nama;
-        document.getElementById('inputDeskripsiKategori').value = deskripsi;
-        document.getElementById('modalKategoriTitle').textContent = 'Edit Kategori Wisata';
-
-        new bootstrap.Modal(document.getElementById('modalFormKategori')).show();
-    };
-
+    // Modal Form Kategori (Tambah & Edit)
     window.openAddKategoriModal = function () {
-        document.getElementById('inputKategoriAction').value = 'create';
-        document.getElementById('inputIdKategori').value = '';
-        formKategori.reset();
-        document.getElementById('modalKategoriTitle').textContent = 'Tambah Kategori Baru';
+        const modalEl = document.getElementById('modalFormKategori');
+        if (!modalEl) return;
 
-        new bootstrap.Modal(document.getElementById('modalFormKategori')).show();
+        const actionInput = document.getElementById('inputKategoriAction');
+        const idInput = document.getElementById('inputIdKategori');
+        const namaInput = document.getElementById('inputNamaKategori');
+        const deskripsiInput = document.getElementById('inputDeskripsiKategori');
+        const titleEl = document.getElementById('modalKategoriTitle');
+
+        if (actionInput) actionInput.value = 'create';
+        if (idInput) idInput.value = '';
+        if (namaInput) namaInput.value = '';
+        if (deskripsiInput) deskripsiInput.value = '';
+        if (titleEl) titleEl.innerHTML = '<i class="bi bi-tags-fill text-warning me-1"></i> Tambah Kategori Baru';
+
+        const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+        modal.show();
+        setTimeout(() => { if (namaInput) namaInput.focus(); }, 350);
     };
 
+    window.editKategori = function (id, nama, deskripsi) {
+        const modalEl = document.getElementById('modalFormKategori');
+        if (!modalEl) return;
+
+        const actionInput = document.getElementById('inputKategoriAction');
+        const idInput = document.getElementById('inputIdKategori');
+        const namaInput = document.getElementById('inputNamaKategori');
+        const deskripsiInput = document.getElementById('inputDeskripsiKategori');
+        const titleEl = document.getElementById('modalKategoriTitle');
+
+        if (actionInput) actionInput.value = 'update';
+        if (idInput) idInput.value = id;
+        if (namaInput) namaInput.value = nama;
+        if (deskripsiInput) deskripsiInput.value = deskripsi;
+        if (titleEl) titleEl.innerHTML = '<i class="bi bi-pencil-square text-warning me-1"></i> Edit Kategori Wisata';
+
+        const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+        modal.show();
+        setTimeout(() => { if (namaInput) namaInput.focus(); }, 350);
+    };
+
+    // Modal Konfirmasi Hapus Kategori (Mendukung Pengalihan Wisata Berelasi)
+    window.openDeleteKategoriModal = function (id, nama, totalWisata = 0) {
+        const modalEl = document.getElementById('modalDeleteKategori');
+        if (!modalEl) {
+            // Fallback konfirmasi standar
+            window.deleteKategori(id, nama);
+            return;
+        }
+
+        const idInput = document.getElementById('deleteKategoriId');
+        const simpleMsg = document.getElementById('deleteSimpleMessage');
+        const reassignMsg = document.getElementById('deleteReassignMessage');
+        const namaSimple = document.getElementById('deleteKategoriNama');
+        const namaUsed = document.getElementById('deleteKategoriNamaUsed');
+        const countUsed = document.getElementById('deleteKategoriUsedCount');
+        const selectReassign = document.getElementById('deleteSelectReassign');
+
+        if (idInput) idInput.value = id;
+
+        if (totalWisata > 0) {
+            if (simpleMsg) simpleMsg.classList.add('d-none');
+            if (reassignMsg) reassignMsg.classList.remove('d-none');
+            if (namaUsed) namaUsed.textContent = nama;
+            if (countUsed) countUsed.textContent = totalWisata;
+            if (selectReassign) {
+                selectReassign.required = true;
+                selectReassign.value = '';
+                // Sembunyikan kategori yang sedang dihapus dari pilihan target
+                document.querySelectorAll('.reassign-opt').forEach(opt => {
+                    const optId = parseInt(opt.getAttribute('data-kat-id'));
+                    if (optId === id) {
+                        opt.style.display = 'none';
+                        opt.disabled = true;
+                    } else {
+                        opt.style.display = '';
+                        opt.disabled = false;
+                    }
+                });
+            }
+        } else {
+            if (simpleMsg) simpleMsg.classList.remove('d-none');
+            if (reassignMsg) reassignMsg.classList.add('d-none');
+            if (namaSimple) namaSimple.textContent = nama;
+            if (selectReassign) {
+                selectReassign.required = false;
+                selectReassign.value = '';
+            }
+        }
+
+        const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+        modal.show();
+    };
+
+    // Handler Form Hapus Kategori
+    const formDeleteKategori = document.getElementById('formDeleteKategori');
+    if (formDeleteKategori) {
+        formDeleteKategori.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const btnSubmit = document.getElementById('btnConfirmDeleteKategori');
+            const btnSpinner = document.getElementById('btnDeleteKategoriSpinner');
+
+            if (btnSubmit) btnSubmit.disabled = true;
+            if (btnSpinner) btnSpinner.classList.remove('d-none');
+
+            const formData = new FormData(formDeleteKategori);
+
+            fetch('../api/kategori.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(res => {
+                if (btnSubmit) btnSubmit.disabled = false;
+                if (btnSpinner) btnSpinner.classList.add('d-none');
+
+                if (res.status) {
+                    alert('Sukses: ' + res.message);
+                    location.reload();
+                } else {
+                    alert('Gagal: ' + res.message);
+                }
+            })
+            .catch(err => {
+                if (btnSubmit) btnSubmit.disabled = false;
+                if (btnSpinner) btnSpinner.classList.add('d-none');
+                alert('Terjadi kesalahan jaringan: ' + err.message);
+            });
+        });
+    }
+
+    // Fungsi Hapus Standar (Backward-Compatible)
     window.deleteKategori = function (id, nama) {
         if (!confirm(`Hapus kategori "${nama}"?`)) return;
 
@@ -324,8 +454,78 @@ document.addEventListener('DOMContentLoaded', function () {
             } else {
                 alert('Gagal: ' + res.message);
             }
+        })
+        .catch(err => {
+            alert('Terjadi kesalahan jaringan: ' + err.message);
         });
     };
+
+    // 7.1 Quick Tambah Kategori dari Halaman Kelola Wisata
+    let targetSelectKategoriId = 'selectKategori';
+    window.openQuickAddKategoriModal = function (targetSelectId = 'selectKategori') {
+        targetSelectKategoriId = targetSelectId;
+        const modalEl = document.getElementById('modalQuickAddKategori');
+        if (!modalEl) return;
+
+        const form = document.getElementById('formQuickAddKategori');
+        if (form) form.reset();
+
+        const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+        modal.show();
+        setTimeout(() => {
+            const input = document.getElementById('quickNamaKategori');
+            if (input) input.focus();
+        }, 350);
+    };
+
+    const formQuickAddKategori = document.getElementById('formQuickAddKategori');
+    if (formQuickAddKategori) {
+        formQuickAddKategori.addEventListener('submit', function (e) {
+            e.preventDefault();
+            const btnSubmit = document.getElementById('btnQuickSubmitKategori');
+            const btnSpinner = document.getElementById('btnQuickSubmitKategoriSpinner');
+
+            if (btnSubmit) btnSubmit.disabled = true;
+            if (btnSpinner) btnSpinner.classList.remove('d-none');
+
+            const formData = new FormData(formQuickAddKategori);
+
+            fetch('../api/kategori.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(res => res.json())
+            .then(res => {
+                if (btnSubmit) btnSubmit.disabled = false;
+                if (btnSpinner) btnSpinner.classList.add('d-none');
+
+                if (res.status && res.data) {
+                    const newKat = res.data;
+                    const selectEl = document.getElementById(targetSelectKategoriId);
+                    if (selectEl) {
+                        const newOption = new Option(newKat.nama_kategori, newKat.id_kategori, true, true);
+                        selectEl.add(newOption);
+                    }
+
+                    // Tutup modal quick add
+                    const modalEl = document.getElementById('modalQuickAddKategori');
+                    if (modalEl) {
+                        const modal = bootstrap.Modal.getInstance(modalEl);
+                        if (modal) modal.hide();
+                    }
+
+                    alert(`Sukses: Kategori "${newKat.nama_kategori}" berhasil ditambahkan dan langsung dipilih!`);
+                } else {
+                    alert('Gagal: ' + res.message);
+                }
+            })
+            .catch(err => {
+                if (btnSubmit) btnSubmit.disabled = false;
+                if (btnSpinner) btnSpinner.classList.add('d-none');
+                alert('Terjadi kesalahan jaringan: ' + err.message);
+            });
+        });
+    }
 
     // 8. CRUD FASILITAS WISATA
     const formFasilitas = document.getElementById('formFasilitas');

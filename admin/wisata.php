@@ -58,9 +58,14 @@ include __DIR__ . '/../includes/admin_header.php';
         <h3 class="font-serif fw-bold text-ocean-primary mb-1 admin-welcome-title">Kelola Data Wisata Bahari</h3>
         <p class="text-muted small mb-0 admin-welcome-sub">Kelola koordinat GPS, detail info, foto, & fasilitas.</p>
     </div>
-    <button type="button" class="btn btn-primary rounded-pill px-3 btn-sm shadow-sm align-self-start align-self-sm-auto" onclick="window.openAddWisataModal()">
-        <i class="bi bi-plus-lg me-1"></i> Tambah Wisata Baru
-    </button>
+    <div class="d-flex gap-2 align-self-start align-self-sm-auto flex-wrap">
+        <a href="kategori.php" class="btn btn-outline-primary rounded-pill px-3 btn-sm shadow-sm" title="Kelola Master Kategori">
+            <i class="bi bi-tags-fill me-1"></i> Kelola Kategori
+        </a>
+        <button type="button" class="btn btn-primary rounded-pill px-3 btn-sm shadow-sm" onclick="window.openAddWisataModal()">
+            <i class="bi bi-plus-lg me-1"></i> Tambah Wisata Baru
+        </button>
+    </div>
 </div>
 
 <!-- Filter Bar -->
@@ -229,7 +234,12 @@ include __DIR__ . '/../includes/admin_header.php';
                             </div>
 
                             <div class="mb-3">
-                                <label class="form-label small fw-semibold">Kategori Wisata Bahari <span class="text-danger">*</span></label>
+                                <div class="d-flex justify-content-between align-items-center mb-1">
+                                    <label class="form-label small fw-semibold mb-0">Kategori Wisata Bahari <span class="text-danger">*</span></label>
+                                    <button type="button" class="btn btn-link btn-sm text-decoration-none p-0 fw-semibold text-ocean-primary" style="font-size: 0.78rem;" onclick="window.openQuickAddKategoriModal('selectKategori')">
+                                        <i class="bi bi-plus-circle me-1"></i>+ Tambah Kategori Baru
+                                    </button>
+                                </div>
                                 <select name="id_kategori" id="selectKategori" class="form-select" required>
                                     <option value="">-- Pilih Kategori --</option>
                                     <?php foreach ($kategoriList as $k): ?>
@@ -339,6 +349,40 @@ include __DIR__ . '/../includes/admin_header.php';
                     <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
                     <button type="submit" class="btn btn-primary rounded-pill px-5 shadow-sm fw-semibold">
                         <i class="bi bi-save me-1"></i> Simpan Data Wisata
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Modal: Tambah Kategori Baru Cepat -->
+<div class="modal fade" id="modalQuickAddKategori" tabindex="-1" aria-labelledby="modalQuickKatTitle" aria-hidden="true" style="z-index: 1060;">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
+            <div class="modal-header modal-wisata-header border-0 py-3">
+                <h5 class="modal-title font-serif text-white fw-bold d-flex align-items-center gap-2" id="modalQuickKatTitle">
+                    <i class="bi bi-tags-fill text-warning"></i> Tambah Kategori Baru Cepat
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <form id="formQuickAddKategori">
+                <input type="hidden" name="action" value="create">
+                <div class="modal-body p-4">
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Nama Kategori Wisata <span class="text-danger">*</span></label>
+                        <input type="text" name="nama_kategori" id="quickNamaKategori" class="form-control" placeholder="Contoh: Spot Diving & Coral Reef" required maxlength="100">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label small fw-semibold">Deskripsi Singkat</label>
+                        <textarea name="deskripsi" id="quickDeskripsiKategori" class="form-control" rows="3" placeholder="Penjelasan tentang kategori kegiatan bahari ini..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light border-0 py-3">
+                    <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" id="btnQuickSubmitKategori" class="btn btn-primary rounded-pill px-4 fw-semibold shadow-sm">
+                        <span id="btnQuickSubmitKategoriText">Simpan & Pilih</span>
+                        <span id="btnQuickSubmitKategoriSpinner" class="spinner-border spinner-border-sm ms-1 d-none" role="status"></span>
                     </button>
                 </div>
             </form>
