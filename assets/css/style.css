@@ -448,6 +448,111 @@ h1, h2, h3, .font-serif {
   transition: transform 0.2s ease;
 }
 
+/* Category-specific Marker Color Themes */
+.custom-ocean-pin.cat-1 {
+  background: linear-gradient(135deg, #0284c7, #38bdf8); /* Pantai Pasir - Biru Langit */
+}
+.custom-ocean-pin.cat-2 {
+  background: linear-gradient(135deg, #d97706, #fbbf24); /* Tebing Karang - Emas/Oranye */
+}
+.custom-ocean-pin.cat-3 {
+  background: linear-gradient(135deg, #7c3aed, #a78bfa); /* Karang Pantura - Ungu Eksotis */
+}
+.custom-ocean-pin.cat-4 {
+  background: linear-gradient(135deg, #059669, #34d399); /* Mangrove - Hijau Zamrud */
+}
+.custom-ocean-pin.cat-5 {
+  background: linear-gradient(135deg, #1d4ed8, #60a5fa); /* Dermaga & Pelabuhan - Biru Bahari */
+}
+.custom-ocean-pin.cat-6 {
+  background: linear-gradient(135deg, #0891b2, #22d3ee); /* Tambak Garam - Cyan Kristal */
+}
+
+.custom-ocean-pin.active-highlight {
+  transform: rotate(-45deg) scale(1.3) !important;
+  border-color: #fef08a !important;
+  box-shadow: 0 0 20px rgba(234, 179, 8, 0.8) !important;
+  z-index: 999 !important;
+}
+
+/* Per-Titik Point Navigator Bar */
+.point-navigator-box {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(15, 76, 129, 0.15);
+  border-radius: var(--radius-md);
+  padding: 14px 18px;
+  box-shadow: 0 4px 18px rgba(4, 28, 50, 0.08);
+  margin-bottom: 16px;
+}
+
+.select-titik-bahari {
+  font-weight: 600;
+  color: var(--ocean-800);
+  border: 1.5px solid #cbd5e1;
+  border-radius: 30px;
+  padding: 9px 18px;
+  font-size: 0.92rem;
+  background-color: #ffffff;
+}
+
+.select-titik-bahari:focus {
+  border-color: var(--ocean-400);
+  box-shadow: 0 0 0 4px rgba(0, 150, 199, 0.15);
+}
+
+.zone-filter-container {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.zone-pill-btn {
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border: 1px solid rgba(15, 76, 129, 0.2);
+  background: #ffffff;
+  color: var(--ocean-800);
+  white-space: nowrap;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.zone-pill-btn:hover {
+  background: var(--ocean-50);
+  border-color: var(--ocean-400);
+  color: var(--ocean-600);
+}
+
+.zone-pill-btn.active {
+  background: linear-gradient(135deg, var(--ocean-700), var(--ocean-900)) !important;
+  color: #ffffff !important;
+  border-color: var(--ocean-800) !important;
+  box-shadow: 0 4px 10px rgba(15, 76, 129, 0.25);
+}
+
+.closest-spot-banner {
+  background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+  border: 1px solid #7dd3fc;
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-size: 0.86rem;
+  color: #0369a1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 10px;
+  animation: fadeInDown 0.3s ease;
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .custom-ocean-pin:hover {
   transform: rotate(-45deg) scale(1.15);
 }

@@ -1,20 +1,20 @@
 # DOKUMEN PERANCANGAN SISTEM INFORMASI GEOGRAFIS (SYSTEM DESIGN DOCUMENT)
-## SISTEM INFORMASI GEOGRAFIS WISATA MADURA PANTAI JUMIANG (BAHARIGIS)
+## SISTEM INFORMASI GEOGRAFIS WISATA BAHARI KABUPATEN PAMEKASAN (BAHARIGIS)
 
 > **Mata Kuliah:** Manajemen Web GIS / Manajemen Proyek Sistem Informasi (Semester 5)  
 > **Program Studi:** Sistem Informasi — Fakultas Teknik, Universitas Islam Madura  
 > **Dosen Pengampu / Acuan:** Aang Kisnu Darmawan, S.T., M.M. (RPS OBE 2026)  
-> **Studi Kasus:** Kawasan Wisata Pantai Jumiang, Desa Tanjung, Kecamatan Pademawu, Kabupaten Pamekasan, Madura  
-> **Versi Dokumen:** 2.0 (Dual Deployment: GitHub Pages Static & Dynamic PHP PDO Dual-Mode)
+> **Studi Kasus:** Seluruh Kawasan Wisata Bahari & Pesisir Kabupaten Pamekasan, Madura (Pesisir Selatan, Timur, dan Pantura)  
+> **Versi Dokumen:** 3.0 (Rombak Komprehensif Wisata Bahari Kabupaten Pamekasan & Fitur Pemetaan Per-Titik Lokasi)
 
 ---
 
 ## DAFTAR ISI
 1. [BAB I: PENDAHULUAN & PROFIL SISTEM](#bab-i-pendahuluan--profil-sistem)
    - 1.1 Latar Belakang Masalah
-   - 1.2 Identitas & Karakteristik Wilayah Studi Kasus
+   - 1.2 Identitas & Karakteristik Wilayah Studi Kasus (Kabupaten Pamekasan)
    - 1.3 Tujuan & Manfaat Perancangan
-   - 1.4 Ruang Lingkup Sistem
+   - 1.4 Ruang Lingkup Sistem & Pemetaan Per-Titik
    - 1.5 Target Pengguna (Stakeholders)
 2. [BAB II: ANALISIS KEBUTUHAN SISTEM (REQUIREMENTS SPECIFICATION)](#bab-ii-analisis-kebutuhan-sistem)
    - 2.1 Kebutuhan Fungsional (KF-01 s/d KF-10)
@@ -34,12 +34,12 @@
    - 5.3 Spesifikasi & Struktur Tabel Relasional
    - 5.4 Integritas Referensial & Kebijakan Cascade
 6. [BAB VI: PERANCANGAN INTERAKSI & PERILAKU SISTEM (BEHAVIORAL DESIGN)](#bab-vi-perancangan-interaksi--perilaku-sistem)
-   - 6.1 Sequence Diagram: Eksplorasi Spasial & Detail Wisatawan
+   - 6.1 Sequence Diagram: Eksplorasi Spasial & Navigasi Per-Titik
    - 6.2 Sequence Diagram: Manajemen Wisata & Coordinate Picker Admin
    - 6.3 State Transition Diagram: Siklus Hidup Status Data Wisata
 7. [BAB VII: PERANCANGAN ANTARMUKA PENGGUNA (UI/UX DESIGN)](#bab-vii-perancangan-antarmuka-pengguna)
    - 7.1 Filosofi Desain Maritim (Oceanic Modern Theme)
-   - 7.2 Struktur Tata Letak Portal Publik
+   - 7.2 Struktur Tata Letak Portal Publik & Bilah Navigasi Per-Titik
    - 7.3 Struktur Tata Letak Dashboard Administrator
    - 7.4 Komponen Peta Interaktif & Coordinate Picker
 8. [BAB VIII: PERANCANGAN KEAMANAN & PENGUJIAN SISTEM (SECURITY & QA)](#bab-viii-perancangan-keamanan--pengujian-sistem)
@@ -52,33 +52,39 @@
 ## BAB I: PENDAHULUAN & PROFIL SISTEM
 
 ### 1.1 Latar Belakang Masalah
-Kawasan pesisir Pantai Jumiang yang terletak di Kabupaten Pamekasan, Pulau Madura, memiliki potensi pariwisata bahari yang unik karena terbagi ke dalam dua zonasi morfologi geografis:
-1. **Zona Jumiang Atas:** Tebing batu karang kokoh setinggi belasan meter yang menghadap langsung ke Selat Madura, gardu pandang matahari terbit (*sunrise*) dan terbenam (*sunset*), ayunan tebing, serta deretan warung kuliner rujak petis Madura.
-2. **Zona Jumiang Bawah:** Pesisir pantai pasir putih yang landai dengan ombak tenang, rute perahu tradisional jukung nelayan Madura, rekreasi air *banana boat*, serta jalur teduh hutan cemara udang pesisir.
+Kabupaten Pamekasan yang terletak di bagian tengah Pulau Madura, Jawa Timur, dianugerahi bentang garis pantai bahari yang sangat kaya dan membentang pada tiga sisi geografis utama:
+1. **Pesisir Selatan (Menghadap Selat Madura):** Meliputi Kecamatan Pademawu dan Kecamatan Tlanakan. Memiliki destinasi unggulan tebing batu karang Pantai Jumiang, pesisir berpasir putih cemara Pantai The Legend Padelegan, perkampungan nelayan Pantai Padelegan, Pelabuhan & Wisata Dermaga Branta Pesisir, serta sentra Eduwisata Garam Rakyat Desa Bunder.
+2. **Pesisir Timur (Jalur Lintas Madura):** Meliputi Kecamatan Larangan dan Kecamatan Galis. Memiliki pesisir batu karang dan gazebo Pantai Talang Siring (Desa Montok) serta bentangan konservasi hutan bakau terluas di Ekowisata Mangrove Lembung (Desa Lembung, Kampoeng Kerapu).
+3. **Pesisir Utara / Pantura (Menghadap Laut Jawa):** Meliputi Kecamatan Pasean. Memiliki keunikan gugusan batuan karang alami seluas 5 hektar yang menyerupai bentuk kerbau di Pantai Batu Kerbuy dengan karakteristik ombak tenang dan air laut biru jernih.
 
-Sebelum adanya sistem ini, calon wisatawan menghadapi berbagai kendala:
-- Informasi lokasi dan koordinat fasilitas publik (pos tiket retribusi, mushola, bilas air tawar, gazebo, pangkalan perahu) tidak terdokumentasi secara spasial digital.
-- Ketidakjelasan rincian tarif retribusi kawasan resmi (Rp 5.000) dan tarif sarana sewa sehingga menimbulkan keraguan pengunjung.
-- Pengelola lokal (Kelompok Sadar Wisata / Pokdarwis Desa Tanjung) kesulitan memperbarui status operasional dan dokumentasi foto fasilitas secara terpusat tanpa bantuan pengembang teknis.
+Sebelum sistem ini dibangun, potensi wisata bahari di Kabupaten Pamekasan belum terpetakan secara terpadu dalam satu platform geospasial:
+- Calon wisatawan dari luar Madura kesulitan mencari letak koordinat akurat, rute jalan, dan tarif retribusi resmi antar destinasi bahari di Pamekasan.
+- Informasi per-titik lokasi wisata seringkali bercampur aduk, tanpa visualisasi citra satelit dan tanpa pengelompokan zona pesisir (Selatan, Timur, Pantura).
+- Pengelola pariwisata daerah (Disporapar Pamekasan dan Pokdarwis) membutuhkan sistem informasi manajemen geografis yang modern, responsif, dan mudah diperbarui secara mandiri.
 
-Oleh karena itu, dirancanglah **Sistem Informasi Geografis (SIG) Wisata Madura Pantai Jumiang** berbasis Web GIS yang modern, ringan, responsif, dan dapat diakses publik baik secara online melalui GitHub Pages maupun secara dinamis melalui server lokal.
+Oleh karena itu, dibangunlah **WebGIS Wisata Bahari Kabupaten Pamekasan (BahariGIS)** dengan fitur pemetaan interaktif per-titik lokasi destinasi secara menyeluruh.
 
 ### 1.2 Identitas & Karakteristik Wilayah Studi Kasus
-- **Nama Wilayah:** Kawasan Wisata Pantai Jumiang
-- **Letak Administratif:** Dusun Jumiang, Desa Tanjung, Kecamatan Pademawu, Kabupaten Pamekasan, Provinsi Jawa Timur, Pulau Madura.
-- **Titik Koordinat Pusat Kawasan:** Lintang `-7.2332000`, Bujur `113.5490000` (Datum WGS84).
-- **Entitas Pengelola:** Pokdarwis Desa Tanjung bekerjasama dengan Dinas Pemuda, Olahraga, dan Pariwisata (Disporapar) Kabupaten Pamekasan.
+- **Nama Wilayah:** Wilayah Pesisir Kabupaten Pamekasan
+- **Cakupan Administratif:** Kecamatan Pademawu, Larangan, Pasean, Galis, dan Tlanakan, Kabupaten Pamekasan, Jawa Timur.
+- **Titik Koordinat Pusat Wilayah:** Lintang `-7.1550000`, Bujur `113.5200000` (Datum WGS84).
+- **Entitas Pengelola:** Dinas Pemuda, Olahraga, dan Pariwisata (Disporapar) Kabupaten Pamekasan bekerja sama dengan Kelompok Sadar Wisata (Pokdarwis) pesisir setempat.
 
 ### 1.3 Tujuan & Manfaat Perancangan
-1. **Tujuan Akademik:** Memenuhi capaian pembelajaran (Sub-CPMK) mata kuliah Manajemen Web GIS dan Manajemen Proyek SI sesuai kerangka Outcome-Based Education (OBE).
-2. **Tujuan Teknis:** Membangun aplikasi WebGIS berskala lokal dengan performa pemuatan data instan, bebas ketergantungan berbayar, dan mendukung arsitektur *dual-mode* (online static JSON + server dynamic SQL).
-3. **Manfaat bagi Wisatawan:** Menjelajahi peta digital interaktif, menemukan rute navigasi terintegrasi Google Maps, melihat galeri foto asli, dan memverifikasi tarif retribusi resmi.
-4. **Manfaat bagi Pengelola/Admin:** Mengelola titik koordinat akurat melalui *map coordinate picker* (klik/geser pin peta), memperbarui data fasilitas, dan menambah/menghapus kategori zona secara mandiri.
+1. **Tujuan Akademik:** Memenuhi standar luaran Outcome-Based Education (OBE) pada mata kuliah Manajemen Web GIS dan Manajemen Proyek Sistem Informasi.
+2. **Tujuan Teknis:** Membangun platform WebGIS berbasis Leaflet.js yang ringan, tanpa dependensi berbayar, dengan performa tinggi dan fitur navigasi spasial per-titik lokasi.
+3. **Manfaat bagi Wisatawan:** Mengeksplorasi peta persebaran titik wisata bahari di Pamekasan, menggunakan fitur *Fly-To smooth zoom* per-titik, menghitung jarak titik terdekat dari lokasi pengunjung, dan memperoleh panduan navigasi Google Maps.
+4. **Manfaat bagi Pengelola/Admin:** Mengelola master data wisata dengan *interactive map coordinate picker*, mengatur 6 kategori bahari, mengelola 10 sarana fasilitas, serta mempublikasikan pembaruan informasi secara real-time.
 
-### 1.4 Ruang Lingkup Sistem
-- **Cakupan Spasial:** Delimitasi wilayah pesisir Desa Tanjung, Pademawu, Pamekasan (radius ±2 km mencakup tebing karang, teluk landai, jalur cemara, dan pos retribusi).
-- **Cakupan Pengguna:** Pengguna publik (wisatawan umum) dan pengguna terotentikasi (administrator pengelola).
-- **Platform:** Web Desktop, Tablet, dan Mobile Smartphone dengan antarmuka adaptif.
+### 1.4 Ruang Lingkup Sistem & Fitur Pemetaan Per-Titik
+- **Delimitasi Spasial:** Seluruh kawasan pesisir Kabupaten Pamekasan (Pesisir Selatan, Timur, dan Pantura) dengan poligon delimitasi zona bahari.
+- **Fitur Pemetaan Per-Titik Wisata:**
+  1. *Per-Point Navigator Bar:* Dropdown seleksi cepat 10 titik destinasi dengan animasi *smooth flyTo* (`zoom 16`) dan auto-open pop-up interaktif.
+  2. *Color-Coded Custom Oceanic Pin:* Penanda peta dengan warna dan ikon berbeda berdasarkan 6 kategori wisata bahari.
+  3. *Zone Quick Filters:* Tombol penyaring zona wilayah (Semua Wilayah, Pesisir Selatan, Pesisir Timur, Pantura Pasean).
+  4. *Nearest Spot Calculator:* Kalkulasi jarak otomatis berbasis rumus Haversine dari koordinat GPS wisatawan ke titik wisata bahari terdekat.
+  5. *Dual Layering Basemap:* Layer Citra Satelit Hybrid Google Maps dan Peta Jalan OpenStreetMap.
+  6. *Rich Popup Card:* Menampilkan foto resolusi tinggi, jam buka, tarif tiket masuk, koordinat presisi 7 desimal, tombol salin koordinat, detail titik, dan rute Google Maps.
 
 ### 1.5 Target Pengguna (Stakeholders)
 | Peran (Role) | Hak Akses | Kebutuhan Utama |

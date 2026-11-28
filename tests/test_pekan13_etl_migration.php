@@ -29,7 +29,7 @@ $db = getDB();
 $rawLegacyData = [
     [
         'nama' => '  Spot Camping Bukit Karang Sunset  ',
-        'kategori_nama' => 'Jumiang Atas (Tebing & Panorama)',
+        'kategori_nama' => 'Tebing Karang & Panorama Laut',
         'deskripsi' => 'Area perkemahan di puncak tebing',
         'alamat' => 'Desa Tanjung, Pademawu',
         'lat' => '-7.234500',
@@ -38,10 +38,10 @@ $rawLegacyData = [
         'status' => 'AKTIF '
     ],
     [
-        'nama' => 'Pusat Oleh-Oleh Keripik Tette Jumiang',
-        'kategori_nama' => 'Kuliner Tradisional & Fasilitas',
-        'deskripsi' => 'Sentra jajanan tradisional',
-        'alamat' => 'Pintu Masuk Wisata Jumiang',
+        'nama' => 'Pusat Oleh-Oleh Keripik Tette Pamekasan',
+        'kategori_nama' => 'Pantai Pasir & Pesisir Landai',
+        'deskripsi' => 'Sentra jajanan tradisional pesisir',
+        'alamat' => 'Pintu Masuk Wisata Pesisir',
         'lat' => '-7.231000',
         'lng' => '113.547100',
         'tiket' => '0',

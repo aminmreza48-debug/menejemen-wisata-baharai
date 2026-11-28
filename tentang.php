@@ -7,8 +7,8 @@ include __DIR__ . '/includes/header.php';
 <!-- Header Banner -->
 <section class="bg-ocean-primary text-white py-5">
     <div class="container text-center">
-        <h2 class="font-serif fw-bold mb-2">Tentang SIG Wisata Madura Pantai Jumiang</h2>
-        <p class="text-white-50 mb-3">Dokumentasi Perancangan Sistem Informasi Geografis Kawasan Pantai Jumiang Pamekasan — Semester 5</p>
+        <h2 class="font-serif fw-bold mb-2">Tentang WebGIS Wisata Bahari Kabupaten Pamekasan</h2>
+        <p class="text-white-50 mb-3">Dokumentasi Perancangan Sistem Informasi Geografis Wisata Bahari Kabupaten Pamekasan — Semester 5</p>
         <div class="d-flex justify-content-center gap-2 flex-wrap">
             <a href="https://github.com/aminmreza48-debug/menejemen-wisata-baharai/blob/main/docs/PERANCANGAN_SISTEM_WEBGIS_BAHARI.md" target="_blank" rel="noopener noreferrer" class="btn btn-warning btn-sm fw-bold rounded-pill px-4 shadow-sm text-dark">
                 <i class="bi bi-file-earmark-richtext-fill me-1 text-dark"></i> Buka Dokumen SDD Lengkap (9 Bab)
@@ -50,16 +50,15 @@ include __DIR__ . '/includes/header.php';
                 </span>
                 <h3 class="font-serif fw-bold text-ocean-primary mb-3">1. Profil & Tujuan Sistem</h3>
                 <p class="text-secondary" style="line-height: 1.8;">
-                    <strong>SIG Wisata Madura Pantai Jumiang</strong> merupakan aplikasi sistem informasi geografis berbasis web (WebGIS) yang dirancang khusus untuk memetakan dan menyajikan informasi komprehensif mengenai objek wisata, spot panorama alam tebing karang, hamparan pasir putih, hutan cemara udang pesisir, sentra kuliner rujak petis Madura, serta fasilitas publik di kawasan <strong>Pantai Jumiang, Desa Tanjung, Kecamatan Pademawu, Kabupaten Pamekasan, Pulau Madura, Jawa Timur</strong>.
+                    <strong>BahariGIS Pamekasan</strong> merupakan aplikasi sistem informasi geografis berbasis web (WebGIS) yang dirancang khusus untuk memetakan dan menyajikan informasi persebaran spasial per-titik objek wisata bahari dan pesisir di seluruh wilayah <strong>Kabupaten Pamekasan, Pulau Madura, Jawa Timur</strong> (mencakup pesisir selatan, timur, dan utara / Pantura).
                 </p>
 
                 <h6 class="fw-bold text-dark mt-4 mb-2">Tujuan Utama Aplikasi:</h6>
                 <ul class="text-secondary small" style="line-height: 1.9;">
-                    <li>Memudahkan wisatawan mengeksplorasi spot-spot menarik di kawasan Pantai Jumiang melalui peta digital interaktif berskala lokal.</li>
-                    <li>Menyediakan informasi detail mengenai daya tarik tebing karang, sunset viewpoint, tiket retribusi kawasan, dan jam operasional.</li>
-                    <li>Menampilkan persebaran spasial titik fasilitas (parkir, musholla, kamar bilas, gazebo, perahu sewa, kuliner) secara presisi.</li>
-                    <li>Membantu kelompok sadar wisata (Pokdarwis) Desa Tanjung dan pengelola dalam memperbarui data fasilitas dan foto secara mandiri.</li>
-                    <li>Mendukung promosi pariwisata daerah Kabupaten Pamekasan dan Pulau Madura ke tingkat nasional.</li>
+                    <li>Memudahkan wisatawan mengeksplorasi destinasi bahari di Kabupaten Pamekasan melalui peta digital spasial interaktif.</li>
+                    <li>Menyajikan pemetaan per-titik lokasi presisi untuk tebing karang (Pantai Jumiang), gugusan karang unik Pantura (Pantai Batu Kerbuy Pasean), hutan cemara (Pantai The Legend), ekowisata mangrove (Talang Siring & Lembung Galis), pelabuhan nelayan (Branta), serta eduwisata garam (Bunder Pademawu).</li>
+                    <li>Menyediakan informasi akurat per-titik mengenai tarif retribusi resmi, jam buka, foto dokumentasi, dan integrasi rute navigasi Google Maps.</li>
+                    <li>Membantu Dinas Pemuda, Olahraga, dan Pariwisata (Disporapar) Pamekasan serta Pokdarwis pesisir dalam mengelola data destinasi secara mandiri.</li>
                 </ul>
 
                 <h6 class="fw-bold text-dark mt-4 mb-2">Target Pengguna:</h6>

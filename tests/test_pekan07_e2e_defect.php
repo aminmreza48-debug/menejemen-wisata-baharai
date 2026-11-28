@@ -28,7 +28,7 @@ $homeHtml = file_get_contents("$baseUrl/");
 e2eAssert("E2E-1: Pengunjung berhasil memuat peta interaktif beranda publik", strpos($homeHtml, 'id="mapWisata"') !== false);
 
 $detailHtml = file_get_contents("$baseUrl/detail-wisata.php?id=1");
-e2eAssert("E2E-2: Pengunjung berhasil membuka halaman detail destinasi #1", strpos($detailHtml, 'Bukit Tebing Karang Jumiang Atas') !== false);
+e2eAssert("E2E-2: Pengunjung berhasil membuka halaman detail destinasi #1", strpos($detailHtml, 'Pantai Jumiang') !== false);
 
 // 2. Admin: Autentikasi
 $ch = curl_init("$baseUrl/api/auth.php?action=login");

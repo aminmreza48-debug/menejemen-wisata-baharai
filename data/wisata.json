@@ -5,431 +5,620 @@
     "data": [
         {
             "id_wisata": 10,
-            "id_kategori": 5,
-            "nama_wisata": "Area Gazebo Santai, Mushola & Kamar Bilas",
-            "deskripsi": "Pusat fasilitas umum di kawasan Pantai Jumiang yang menyediakan deretan saung kayu/bambu sederhana di tepi tebing untuk duduk santai menikmati angin laut, mushola untuk ibadah sholat, serta bilik kamar mandi bilas air tawar bersih setelah bermain di laut.",
-            "alamat": "Zona Fasilitas Tengah Jumiang, Desa Tanjung, Kec. Pademawu, Pamekasan, Madura",
-            "latitude": -7.2322,
-            "longitude": 113.5491,
-            "harga_tiket": 2000,
-            "jam_operasional": "06:00 - 17:30 WIB",
-            "status": "aktif",
-            "id_user": 1,
-            "created_at": "2026-10-26 08:35:51",
-            "nama_kategori": "Kuliner Tradisional & Fasilitas",
-            "deskripsi_kategori": "Sentra warung rujak petis Madura, es kelapa muda, pos retribusi, mushola, dan bilas.",
-            "nama_pengelola": "Administrator BahariGIS",
-            "foto": [
-                {
-                    "id_foto": 13,
-                    "nama_file": "https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1200&q=80",
-                    "keterangan": "Deretan Gazebo Sederhana Tempat Beristirahat Wisatawan"
-                }
-            ],
-            "total_foto": 1,
-            "foto_utama": "https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=1200&q=80",
-            "fasilitas": [
-                {
-                    "id_fasilitas": 1,
-                    "nama_fasilitas": "Gazebo & Saung Bambu Tebing",
-                    "deskripsi": "Deretan saung kayu/bambu di tepi tebing karang untuk berteduh menikmati hembusan angin laut.",
-                    "keterangan": "Deretan gazebo kayu/bambu untuk istirahat keluarga"
-                },
-                {
-                    "id_fasilitas": 3,
-                    "nama_fasilitas": "Kamar Mandi Bilas Air Tawar",
-                    "deskripsi": "Fasilitas kamar bilas air tawar dan toilet umum setelah bermain air di pantai.",
-                    "keterangan": "Kamar mandi bilas air tawar bersih (Rp2.000)"
-                },
-                {
-                    "id_fasilitas": 4,
-                    "nama_fasilitas": "Mushola Wisata",
-                    "deskripsi": "Mushola sederhana yang bersih dan nyaman untuk ibadah pengunjung.",
-                    "keterangan": "Mushola sederhana untuk sholat pengunjung"
-                }
-            ],
-            "harga_tiket_format": "Rp 2.000",
-            "google_maps_url": "https://www.google.com/maps/dir/?api=1&destination=-7.2322,113.5491"
-        },
-        {
-            "id_wisata": 9,
-            "id_kategori": 5,
-            "nama_wisata": "Pos Retribusi Tiket Masuk & Parkir Kendaraan",
-            "deskripsi": "Pintu masuk utama kawasan Wisata Pantai Jumiang yang dijaga petugas pengelola Pokdarwis Desa Tanjung. Tiket masuk sangat terjangkau Rp5.000 per orang, didukung area parkir teduh dan aman untuk sepeda motor (Rp3.000) maupun mobil (Rp5.000).",
-            "alamat": "Pintu Masuk Pantai Jumiang, Dusun Jumiang, Desa Tanjung, Kec. Pademawu, Pamekasan, Madura",
-            "latitude": -7.2308,
-            "longitude": 113.5475,
-            "harga_tiket": 5000,
-            "jam_operasional": "06:00 - 17:30 WIB",
-            "status": "aktif",
-            "id_user": 1,
-            "created_at": "2026-10-26 08:35:51",
-            "nama_kategori": "Kuliner Tradisional & Fasilitas",
-            "deskripsi_kategori": "Sentra warung rujak petis Madura, es kelapa muda, pos retribusi, mushola, dan bilas.",
-            "nama_pengelola": "Administrator BahariGIS",
-            "foto": [
-                {
-                    "id_foto": 12,
-                    "nama_file": "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=1200&q=80",
-                    "keterangan": "Area Parkir Kendaraan yang Rindang dan Pos Masuk Wisata"
-                }
-            ],
-            "total_foto": 1,
-            "foto_utama": "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=1200&q=80",
-            "fasilitas": [
-                {
-                    "id_fasilitas": 7,
-                    "nama_fasilitas": "Area Parkir Motor & Mobil",
-                    "deskripsi": "Lahan parkir aman di bawah pohon rindang yang dikelola warga lokal & Pokdarwis.",
-                    "keterangan": "Area parkir motor Rp3.000 dan mobil Rp5.000"
-                },
-                {
-                    "id_fasilitas": 10,
-                    "nama_fasilitas": "Pos Tiket Masuk & Informasi Pokdarwis",
-                    "deskripsi": "Pintu retribusi tiket masuk resmi yang dikelola Pokdarwis Desa Tanjung, Pademawu.",
-                    "keterangan": "Loket tiket resmi Rp5.000/orang Pokdarwis Desa Tanjung"
-                }
-            ],
-            "harga_tiket_format": "Rp 5.000",
-            "google_maps_url": "https://www.google.com/maps/dir/?api=1&destination=-7.2308,113.5475"
-        },
-        {
-            "id_wisata": 8,
-            "id_kategori": 5,
-            "nama_wisata": "Sentra Warung Rujak Petis Madura & Es Kelapa Muda",
-            "deskripsi": "Deretan warung kuliner tradisional khas pesisir di area Jumiang Atas. Menyajikan kuliner otentik rujak petis Madura ulek dengan bumbu petis ikan gurih pedas khas Pamekasan, es kelapa muda murni segar, keripik tette, mi instan, kopi jahe, dan aneka jajanan lokal.",
-            "alamat": "Sentra Kuliner Pesisir Jumiang Atas, Desa Tanjung, Kec. Pademawu, Pamekasan, Madura",
-            "latitude": -7.23295,
-            "longitude": 113.5478,
-            "harga_tiket": 0,
-            "jam_operasional": "07:00 - 17:30 WIB",
-            "status": "aktif",
-            "id_user": 1,
-            "created_at": "2026-10-26 08:35:51",
-            "nama_kategori": "Kuliner Tradisional & Fasilitas",
-            "deskripsi_kategori": "Sentra warung rujak petis Madura, es kelapa muda, pos retribusi, mushola, dan bilas.",
-            "nama_pengelola": "Administrator BahariGIS",
-            "foto": [
-                {
-                    "id_foto": 11,
-                    "nama_file": "assets/img/rujak_petis_madura.jpg",
-                    "keterangan": "Sajian Otentik Rujak Petis Madura Khas Pamekasan"
-                }
-            ],
-            "total_foto": 1,
-            "foto_utama": "assets/img/rujak_petis_madura.jpg",
-            "fasilitas": [
-                {
-                    "id_fasilitas": 1,
-                    "nama_fasilitas": "Gazebo & Saung Bambu Tebing",
-                    "deskripsi": "Deretan saung kayu/bambu di tepi tebing karang untuk berteduh menikmati hembusan angin laut.",
-                    "keterangan": "Saung makan santai dengan angin sepoi-sepoi tebing"
-                },
-                {
-                    "id_fasilitas": 5,
-                    "nama_fasilitas": "Warung Rujak Petis & Es Kelapa Muda",
-                    "deskripsi": "Deretan warung kuliner tradisional khas pesisir Madura dengan harga ramah di kantong.",
-                    "keterangan": "Rujak petis Madura, es degan murni, dan aneka camilan"
-                }
-            ],
-            "harga_tiket_format": "Gratis / Bebas",
-            "google_maps_url": "https://www.google.com/maps/dir/?api=1&destination=-7.23295,113.5478"
-        },
-        {
-            "id_wisata": 7,
-            "id_kategori": 4,
-            "nama_wisata": "Spot Ayunan Tebing & Dekorasi Swafoto",
-            "deskripsi": "Spot foto instagramable di tepi tebing karang Jumiang Atas berupa ayunan kayu yang menghadap langsung ke laut lepas biru serta hiasan gardu foto berbentuk kapal. Lokasi favorit muda-mudi untuk berfoto dengan latar panorama laut bebas.",
-            "alamat": "Bibir Tebing Jumiang Atas, Desa Tanjung, Kec. Pademawu, Pamekasan, Madura",
-            "latitude": -7.2348,
-            "longitude": 113.5496,
-            "harga_tiket": 0,
-            "jam_operasional": "06:00 - 17:30 WIB",
-            "status": "aktif",
-            "id_user": 1,
-            "created_at": "2026-10-26 08:35:51",
-            "nama_kategori": "Wahana Air & Spot Swafoto",
-            "deskripsi_kategori": "Wahana rekreasi perahu, banana boat, ayunan tebing, dan spot selfie sunrise/sunset.",
-            "nama_pengelola": "Administrator BahariGIS",
-            "foto": [
-                {
-                    "id_foto": 10,
-                    "nama_file": "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1200&q=80",
-                    "keterangan": "Spot Ayunan Kayu di Tepi Tebing dengan Latar Laut Biru"
-                }
-            ],
-            "total_foto": 1,
-            "foto_utama": "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1200&q=80",
-            "fasilitas": [
-                {
-                    "id_fasilitas": 2,
-                    "nama_fasilitas": "Gardu Pandang Sunset & Sunrise",
-                    "deskripsi": "Balkon alami di atas tebing karang tinggi menghadap panorama 360 derajat laut Selat Madura.",
-                    "keterangan": "Pemandangan laut Selat Madura yang membiru"
-                },
-                {
-                    "id_fasilitas": 8,
-                    "nama_fasilitas": "Spot Ayunan Kayu & Dekorasi Foto",
-                    "deskripsi": "Instalasi ayunan kayu di bibir tebing menghadap laut bebas untuk berswafoto.",
-                    "keterangan": "Ayunan kayu di bibir tebing menghadap laut lepas"
-                }
-            ],
-            "harga_tiket_format": "Gratis / Bebas",
-            "google_maps_url": "https://www.google.com/maps/dir/?api=1&destination=-7.2348,113.5496"
-        },
-        {
-            "id_wisata": 6,
-            "id_kategori": 4,
-            "nama_wisata": "Wahana Banana Boat & Sewa Ban Pelampung",
-            "deskripsi": "Wahana permainan air seru di pesisir Jumiang Bawah berupa perahu pisang (banana boat) berkecepatan sedang yang ditarik perahu motor mengelilingi perairan teluk. Tersedia pula penyewaan ban karet pelampung untuk berenang santai di tepi pantai.",
-            "alamat": "Zona Rekreasi Air Pantai Jumiang Bawah, Desa Tanjung, Kec. Pademawu, Pamekasan, Madura",
+            "id_kategori": 1,
+            "nama_wisata": "Zona Rekreasi Air & Pangkalan Banana Boat Jumiang Bawah",
+            "deskripsi": "Titik rekreasi watersport pesisir pantai pasir putih Jumiang dengan wahana banana boat melintasi teluk karang, penyewaan ban renang pelampung, serta perahu motor wisata pesisir keliling gugusan karang tanjung.",
+            "alamat": "Teluk Pasir Putih Jumiang Bawah, Desa Tanjung, Kecamatan Pademawu, Kabupaten Pamekasan, Madura",
             "latitude": -7.2323,
             "longitude": 113.5505,
             "harga_tiket": 30000,
-            "jam_operasional": "07:30 - 16:30 WIB",
+            "jam_operasional": "07:00 - 17:00 WIB",
             "status": "aktif",
             "id_user": 1,
-            "created_at": "2026-10-26 08:35:51",
-            "nama_kategori": "Wahana Air & Spot Swafoto",
-            "deskripsi_kategori": "Wahana rekreasi perahu, banana boat, ayunan tebing, dan spot selfie sunrise/sunset.",
+            "created_at": "2026-11-28 03:50:00",
+            "nama_kategori": "Pantai Pasir & Pesisir Landai",
+            "deskripsi_kategori": "Area pesisir pantai berpasir landai, ombak tenang, dan deretan pohon cemara untuk rekreasi keluarga.",
             "nama_pengelola": "Administrator BahariGIS",
             "foto": [
                 {
-                    "id_foto": 9,
-                    "nama_file": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=80",
-                    "keterangan": "Aktivitas Wahana Air dan Rekreasi di Pesisir Pantai"
+                    "id_foto": 16,
+                    "nama_file": "https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=1200&q=80",
+                    "keterangan": "Keseruan Wahana Banana Boat di Perairan Teluk Pasir Putih"
                 }
             ],
             "total_foto": 1,
-            "foto_utama": "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=1200&q=80",
+            "foto_utama": "https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=1200&q=80",
             "fasilitas": [
                 {
-                    "id_fasilitas": 3,
-                    "nama_fasilitas": "Kamar Mandi Bilas Air Tawar",
-                    "deskripsi": "Fasilitas kamar bilas air tawar dan toilet umum setelah bermain air di pantai.",
-                    "keterangan": "Kamar bilas air tawar setelah bermain basah-basahan"
+                    "id_fasilitas": 1,
+                    "nama_fasilitas": "Gazebo & Saung Santai Tepi Laut",
+                    "deskripsi": "Deretan saung kayu/bambu di tepi pantai untuk berteduh menikmati hembusan angin laut.",
+                    "keterangan": "Tikar dan payung pantai teluk pasir putih"
+                },
+                {
+                    "id_fasilitas": 4,
+                    "nama_fasilitas": "Kamar Mandi & Bilas Air Tawar",
+                    "deskripsi": "Fasilitas kamar mandi bilas air tawar bersih dan toilet umum setelah bermain di pantai.",
+                    "keterangan": "Kamar mandi bilas air tawar"
+                },
+                {
+                    "id_fasilitas": 6,
+                    "nama_fasilitas": "Sentra Kuliner Ikan Bakar & Rujak Petis",
+                    "deskripsi": "Warung kuliner khas pesisir Madura: seafood segar, ikan bakar, rujak petis, & es kelapa muda.",
+                    "keterangan": "Warung es kelapa muda dan jajanan"
+                },
+                {
+                    "id_fasilitas": 7,
+                    "nama_fasilitas": "Sewa Perahu Tradisional Nelayan",
+                    "deskripsi": "Perahu jukung bermesin khas Madura untuk berkeliling tanjung tebing dan pesisir laut.",
+                    "keterangan": "Pangkalan perahu motor wisata pesisir"
                 },
                 {
                     "id_fasilitas": 9,
-                    "nama_fasilitas": "Wahana Banana Boat & Sewa Ban",
-                    "deskripsi": "Wahana permainan air banana boat keliling teluk dan penyewaan ban pelampung renang.",
-                    "keterangan": "Wahana banana boat seru keliling teluk Jumiang"
+                    "nama_fasilitas": "Wahana Rekreasi Air & Banana Boat",
+                    "deskripsi": "Wahana permainan air banana boat, persewaan ban karet pelampung renang, dan kano.",
+                    "keterangan": "Penyewaan banana boat dan ban pelampung renang"
                 }
             ],
             "harga_tiket_format": "Rp 30.000",
             "google_maps_url": "https://www.google.com/maps/dir/?api=1&destination=-7.2323,113.5505"
         },
         {
-            "id_wisata": 5,
+            "id_wisata": 9,
             "id_kategori": 2,
-            "nama_wisata": "Pangkalan Perahu Tradisional Nelayan Madura",
-            "deskripsi": "Pangkalan perahu jukung tradisional nelayan Madura bermotif khas warna-warni yang bersandar di pesisir Jumiang Bawah. Pengunjung dapat menyewa perahu motor nelayan lokal untuk berlayar mengitari tanjung tebing karang dan melihat keindahan batuan karang dari tengah laut.",
-            "alamat": "Pesisir Tambat Perahu Jumiang Bawah, Desa Tanjung, Kec. Pademawu, Pamekasan, Madura",
-            "latitude": -7.2312,
-            "longitude": 113.5468,
-            "harga_tiket": 20000,
-            "jam_operasional": "06:30 - 16:30 WIB",
+            "nama_wisata": "Spot Ayunan Tebing & Gardu Pandang Jumiang Atas",
+            "deskripsi": "Titik ketinggian tebing karang Pantai Jumiang dengan instalasi ayunan swafoto gantung di atas laut lepas, gardu pandang panorama siluet Selat Madura, dan spot favorit muda-mudi menikmati matahari terbenam (sunset).",
+            "alamat": "Bibir Tebing Karang Jumiang, Desa Tanjung, Kecamatan Pademawu, Kabupaten Pamekasan, Madura",
+            "latitude": -7.2348,
+            "longitude": 113.5496,
+            "harga_tiket": 0,
+            "jam_operasional": "05:00 - 18:00 WIB",
             "status": "aktif",
             "id_user": 1,
-            "created_at": "2026-10-26 08:35:50",
-            "nama_kategori": "Jumiang Bawah (Pantai & Pesisir)",
-            "deskripsi_kategori": "Area pesisir pantai landai berpasir putih, air jernih ombak tenang, dan pangkalan perahu.",
+            "created_at": "2026-11-28 03:50:00",
+            "nama_kategori": "Tebing Karang & Panorama Laut",
+            "deskripsi_kategori": "Kawasan tebing batu karang tinggi menghadap Selat Madura dengan spot sunset/sunrise dan gardu pandang.",
             "nama_pengelola": "Administrator BahariGIS",
             "foto": [
                 {
-                    "id_foto": 8,
-                    "nama_file": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
-                    "keterangan": "Perahu Tradisional Nelayan Madura Bersandar di Jumiang Bawah"
+                    "id_foto": 15,
+                    "nama_file": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+                    "keterangan": "Ayunan Kayu Instagramable di Bibir Tebing Karang Jumiang"
                 }
             ],
             "total_foto": 1,
-            "foto_utama": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
+            "foto_utama": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
             "fasilitas": [
                 {
-                    "id_fasilitas": 10,
-                    "nama_fasilitas": "Pos Tiket Masuk & Informasi Pokdarwis",
-                    "deskripsi": "Pintu retribusi tiket masuk resmi yang dikelola Pokdarwis Desa Tanjung, Pademawu.",
-                    "keterangan": "Pemandu nelayan lokal berpengalaman"
+                    "id_fasilitas": 8,
+                    "nama_fasilitas": "Area Parkir Luas & Aman",
+                    "deskripsi": "Lahan parkir kendaraan roda dua dan roda empat dengan pengawasan petugas pengelola.",
+                    "keterangan": "Parkir motor bukit Jumiang"
+                },
+                {
+                    "id_fasilitas": 2,
+                    "nama_fasilitas": "Gardu Pandang Sunset & Sunrise",
+                    "deskripsi": "Balkon elevasi tinggi untuk menikmati panorama cakrawala laut lepas 360 derajat.",
+                    "keterangan": "Gardu pandang panorama matahari terbit/terbenam"
+                },
+                {
+                    "id_fasilitas": 1,
+                    "nama_fasilitas": "Gazebo & Saung Santai Tepi Laut",
+                    "deskripsi": "Deretan saung kayu/bambu di tepi pantai untuk berteduh menikmati hembusan angin laut.",
+                    "keterangan": "Bangku santai bibir tebing karang"
                 },
                 {
                     "id_fasilitas": 6,
-                    "nama_fasilitas": "Sewa Perahu Tradisional Nelayan",
-                    "deskripsi": "Perahu jukung bermesin khas Madura untuk berkeliling tanjung tebing karang dari arah laut.",
-                    "keterangan": "Sewa perahu tradisional nelayan Madura keliling tebing"
+                    "nama_fasilitas": "Sentra Kuliner Ikan Bakar & Rujak Petis",
+                    "deskripsi": "Warung kuliner khas pesisir Madura: seafood segar, ikan bakar, rujak petis, & es kelapa muda.",
+                    "keterangan": "Dekat dengan warung rujak petis Jumiang"
                 }
             ],
-            "harga_tiket_format": "Rp 20.000",
-            "google_maps_url": "https://www.google.com/maps/dir/?api=1&destination=-7.2312,113.5468"
+            "harga_tiket_format": "Gratis / Bebas",
+            "google_maps_url": "https://www.google.com/maps/dir/?api=1&destination=-7.2348,113.5496"
+        },
+        {
+            "id_wisata": 8,
+            "id_kategori": 1,
+            "nama_wisata": "Pantai Padelegan (Sentra Budaya Bahari & Ikan Segar)",
+            "deskripsi": "Pantai pesisir alami dengan pemandangan perahu layar tradisional nelayan Madura, pasar ikan segar hasil tangkapan laut langsung, suasana pantai tenang, dan pemandangan sunrise spektakuler menghadap Selat Madura.",
+            "alamat": "Pesisir Selatan Padelegan, Desa Padelegan, Kecamatan Pademawu, Kabupaten Pamekasan, Madura",
+            "latitude": -7.2285,
+            "longitude": 113.5412,
+            "harga_tiket": 3000,
+            "jam_operasional": "05:00 - 18:00 WIB",
+            "status": "aktif",
+            "id_user": 1,
+            "created_at": "2026-11-28 03:50:00",
+            "nama_kategori": "Pantai Pasir & Pesisir Landai",
+            "deskripsi_kategori": "Area pesisir pantai berpasir landai, ombak tenang, dan deretan pohon cemara untuk rekreasi keluarga.",
+            "nama_pengelola": "Administrator BahariGIS",
+            "foto": [
+                {
+                    "id_foto": 14,
+                    "nama_file": "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1200&q=80",
+                    "keterangan": "Perahu Layar Tradisional Nelayan Madura di Pantai Padelegan"
+                }
+            ],
+            "total_foto": 1,
+            "foto_utama": "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1200&q=80",
+            "fasilitas": [
+                {
+                    "id_fasilitas": 8,
+                    "nama_fasilitas": "Area Parkir Luas & Aman",
+                    "deskripsi": "Lahan parkir kendaraan roda dua dan roda empat dengan pengawasan petugas pengelola.",
+                    "keterangan": "Lahan parkir sepeda motor"
+                },
+                {
+                    "id_fasilitas": 1,
+                    "nama_fasilitas": "Gazebo & Saung Santai Tepi Laut",
+                    "deskripsi": "Deretan saung kayu/bambu di tepi pantai untuk berteduh menikmati hembusan angin laut.",
+                    "keterangan": "Gazebo tepi pantai nelayan"
+                },
+                {
+                    "id_fasilitas": 4,
+                    "nama_fasilitas": "Kamar Mandi & Bilas Air Tawar",
+                    "deskripsi": "Fasilitas kamar mandi bilas air tawar bersih dan toilet umum setelah bermain di pantai.",
+                    "keterangan": "Kamar bilas air tawar"
+                },
+                {
+                    "id_fasilitas": 6,
+                    "nama_fasilitas": "Sentra Kuliner Ikan Bakar & Rujak Petis",
+                    "deskripsi": "Warung kuliner khas pesisir Madura: seafood segar, ikan bakar, rujak petis, & es kelapa muda.",
+                    "keterangan": "Pasar ikan segar tangkapan perahu nelayan"
+                },
+                {
+                    "id_fasilitas": 7,
+                    "nama_fasilitas": "Sewa Perahu Tradisional Nelayan",
+                    "deskripsi": "Perahu jukung bermesin khas Madura untuk berkeliling tanjung tebing dan pesisir laut.",
+                    "keterangan": "Sewa perahu layar tradisional"
+                }
+            ],
+            "harga_tiket_format": "Rp 3.000",
+            "google_maps_url": "https://www.google.com/maps/dir/?api=1&destination=-7.2285,113.5412"
+        },
+        {
+            "id_wisata": 7,
+            "id_kategori": 6,
+            "nama_wisata": "Eduwisata Garam Desa Bunder",
+            "deskripsi": "Kawasan eduwisata bahari terpadu sentra garam rakyat Pamekasan yang menyajikan pemandangan kristalisasi garam putih, teknologi rumah garam prisma geomembran, jembatan pantau tambak, dan edukasi maritim kebudayaan Madura.",
+            "alamat": "Kawasan Tambak Garam Pesisir, Desa Bunder, Kecamatan Pademawu, Kabupaten Pamekasan, Madura",
+            "latitude": -7.2052,
+            "longitude": 113.5186,
+            "harga_tiket": 5000,
+            "jam_operasional": "07:00 - 17:00 WIB",
+            "status": "aktif",
+            "id_user": 1,
+            "created_at": "2026-11-28 03:50:00",
+            "nama_kategori": "Eduwisata Bahari & Tambak Garam",
+            "deskripsi_kategori": "Sentra edukasi pembuatan garam rakyat pesisir Madura dengan teknologi prisma geomembran dan kristalisasi.",
+            "nama_pengelola": "Administrator BahariGIS",
+            "foto": [
+                {
+                    "id_foto": 13,
+                    "nama_file": "https://images.unsplash.com/photo-1528164344705-475426879c0d?auto=format&fit=crop&w=1200&q=80",
+                    "keterangan": "Hamparan Kristal Putih Tambak Garam Eduwisata Desa Bunder"
+                }
+            ],
+            "total_foto": 1,
+            "foto_utama": "https://images.unsplash.com/photo-1528164344705-475426879c0d?auto=format&fit=crop&w=1200&q=80",
+            "fasilitas": [
+                {
+                    "id_fasilitas": 8,
+                    "nama_fasilitas": "Area Parkir Luas & Aman",
+                    "deskripsi": "Lahan parkir kendaraan roda dua dan roda empat dengan pengawasan petugas pengelola.",
+                    "keterangan": "Area parkir kendaraan roda 2 dan roda 4"
+                },
+                {
+                    "id_fasilitas": 1,
+                    "nama_fasilitas": "Gazebo & Saung Santai Tepi Laut",
+                    "deskripsi": "Deretan saung kayu/bambu di tepi pantai untuk berteduh menikmati hembusan angin laut.",
+                    "keterangan": "Gazebo pengamatan tambak garam"
+                },
+                {
+                    "id_fasilitas": 4,
+                    "nama_fasilitas": "Kamar Mandi & Bilas Air Tawar",
+                    "deskripsi": "Fasilitas kamar mandi bilas air tawar bersih dan toilet umum setelah bermain di pantai.",
+                    "keterangan": "Toilet umum bersih"
+                },
+                {
+                    "id_fasilitas": 5,
+                    "nama_fasilitas": "Mushola Wisata Pesisir",
+                    "deskripsi": "Tempat ibadah bersih dan nyaman bagi pengunjung muslim di kawasan wisata.",
+                    "keterangan": "Mushola"
+                },
+                {
+                    "id_fasilitas": 10,
+                    "nama_fasilitas": "Pusat Informasi & Pos Retribusi Resmi",
+                    "deskripsi": "Pos tiket resmi Disporapar/Pokdarwis setempat dan informasi panduan wisata bahari.",
+                    "keterangan": "Pusat edukasi pembuatan garam prisma Madura"
+                }
+            ],
+            "harga_tiket_format": "Rp 5.000",
+            "google_maps_url": "https://www.google.com/maps/dir/?api=1&destination=-7.2052,113.5186"
+        },
+        {
+            "id_wisata": 6,
+            "id_kategori": 5,
+            "nama_wisata": "Pantai & Dermaga Wisata Branta Pesisir",
+            "deskripsi": "Kawasan pesisir dan pelabuhan nelayan terbesar di barat daya Pamekasan dengan dermaga panjang menjorok ke Selat Madura, pusat sandar ratusan perahu jukung nelayan Madura berwarna-warni, serta sentra kuliner ikan bakar pesisir lezat.",
+            "alamat": "Desa Branta Pesisir, Kecamatan Tlanakan, Kabupaten Pamekasan, Madura",
+            "latitude": -7.217268,
+            "longitude": 113.437829,
+            "harga_tiket": 2000,
+            "jam_operasional": "05:30 - 21:00 WIB",
+            "status": "aktif",
+            "id_user": 1,
+            "created_at": "2026-11-28 03:50:00",
+            "nama_kategori": "Dermaga & Pangkalan Nelayan",
+            "deskripsi_kategori": "Pelabuhan perikanan tradisional, dermaga pesisir, perahu jukung Madura, dan sentra kuliner ikan bakar.",
+            "nama_pengelola": "Administrator BahariGIS",
+            "foto": [
+                {
+                    "id_foto": 11,
+                    "nama_file": "https://images.unsplash.com/photo-1513553404607-988bf2703777?auto=format&fit=crop&w=1200&q=80",
+                    "keterangan": "Dermaga Branta Pesisir dan Kapal Nelayan Madura"
+                },
+                {
+                    "id_foto": 12,
+                    "nama_file": "https://images.unsplash.com/photo-1559827291-72ee739d0d9a?auto=format&fit=crop&w=1200&q=80",
+                    "keterangan": "Sunset Spektakuler di Pelabuhan Branta Pamekasan"
+                }
+            ],
+            "total_foto": 2,
+            "foto_utama": "https://images.unsplash.com/photo-1513553404607-988bf2703777?auto=format&fit=crop&w=1200&q=80",
+            "fasilitas": [
+                {
+                    "id_fasilitas": 8,
+                    "nama_fasilitas": "Area Parkir Luas & Aman",
+                    "deskripsi": "Lahan parkir kendaraan roda dua dan roda empat dengan pengawasan petugas pengelola.",
+                    "keterangan": "Area parkir dermaga pelabuhan"
+                },
+                {
+                    "id_fasilitas": 1,
+                    "nama_fasilitas": "Gazebo & Saung Santai Tepi Laut",
+                    "deskripsi": "Deretan saung kayu/bambu di tepi pantai untuk berteduh menikmati hembusan angin laut.",
+                    "keterangan": "Gazebo santai di tepi dermaga laut"
+                },
+                {
+                    "id_fasilitas": 4,
+                    "nama_fasilitas": "Kamar Mandi & Bilas Air Tawar",
+                    "deskripsi": "Fasilitas kamar mandi bilas air tawar bersih dan toilet umum setelah bermain di pantai.",
+                    "keterangan": "Kamar mandi dan toilet umum nelayan"
+                },
+                {
+                    "id_fasilitas": 5,
+                    "nama_fasilitas": "Mushola Wisata Pesisir",
+                    "deskripsi": "Tempat ibadah bersih dan nyaman bagi pengunjung muslim di kawasan wisata.",
+                    "keterangan": "Masjid dan mushola pesisir"
+                },
+                {
+                    "id_fasilitas": 10,
+                    "nama_fasilitas": "Pusat Informasi & Pos Retribusi Resmi",
+                    "deskripsi": "Pos tiket resmi Disporapar/Pokdarwis setempat dan informasi panduan wisata bahari.",
+                    "keterangan": "Pos jaga pelabuhan dan retribusi"
+                },
+                {
+                    "id_fasilitas": 6,
+                    "nama_fasilitas": "Sentra Kuliner Ikan Bakar & Rujak Petis",
+                    "deskripsi": "Warung kuliner khas pesisir Madura: seafood segar, ikan bakar, rujak petis, & es kelapa muda.",
+                    "keterangan": "Sentra kuliner ikan bakar segar dan seafood khas Madura"
+                },
+                {
+                    "id_fasilitas": 7,
+                    "nama_fasilitas": "Sewa Perahu Tradisional Nelayan",
+                    "deskripsi": "Perahu jukung bermesin khas Madura untuk berkeliling tanjung tebing dan pesisir laut.",
+                    "keterangan": "Sewa perahu nelayan jukung bermesin"
+                }
+            ],
+            "harga_tiket_format": "Rp 2.000",
+            "google_maps_url": "https://www.google.com/maps/dir/?api=1&destination=-7.217268,113.437829"
+        },
+        {
+            "id_wisata": 5,
+            "id_kategori": 4,
+            "nama_wisata": "Ekowisata Hutan Mangrove Lembung (Kampoeng Kerapu)",
+            "deskripsi": "Kawasan konservasi pesisir dan ekowisata hutan bakau terluas di Pamekasan yang dilengkapi jembatan kayu titian sepanjang ratusan meter di atas perairan pasang surut, menara pantau burung, dan sentra budidaya kepiting bakau serta ikan kerapu.",
+            "alamat": "Pesisir Lembung, Desa Lembung, Kecamatan Galis, Kabupaten Pamekasan, Madura",
+            "latitude": -7.1650476,
+            "longitude": 113.5737476,
+            "harga_tiket": 3000,
+            "jam_operasional": "07:00 - 17:00 WIB",
+            "status": "aktif",
+            "id_user": 1,
+            "created_at": "2026-11-28 03:50:00",
+            "nama_kategori": "Ekowisata Mangrove & Konservasi",
+            "deskripsi_kategori": "Hutan bakau pesisir dengan jembatan titian kayu, menara pantau burung, dan budidaya kepiting/kerapu.",
+            "nama_pengelola": "Administrator BahariGIS",
+            "foto": [
+                {
+                    "id_foto": 9,
+                    "nama_file": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80",
+                    "keterangan": "Jembatan Titian Kayu Melintasi Hutan Mangrove Lembung"
+                },
+                {
+                    "id_foto": 10,
+                    "nama_file": "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1200&q=80",
+                    "keterangan": "Keasrian Konservasi Bakau dan Sentra Budidaya Kepiting Galis"
+                }
+            ],
+            "total_foto": 2,
+            "foto_utama": "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1200&q=80",
+            "fasilitas": [
+                {
+                    "id_fasilitas": 8,
+                    "nama_fasilitas": "Area Parkir Luas & Aman",
+                    "deskripsi": "Lahan parkir kendaraan roda dua dan roda empat dengan pengawasan petugas pengelola.",
+                    "keterangan": "Area parkir pengunjung"
+                },
+                {
+                    "id_fasilitas": 1,
+                    "nama_fasilitas": "Gazebo & Saung Santai Tepi Laut",
+                    "deskripsi": "Deretan saung kayu/bambu di tepi pantai untuk berteduh menikmati hembusan angin laut.",
+                    "keterangan": "Gazebo istirahat di tengah rimbunnya pohon bakau"
+                },
+                {
+                    "id_fasilitas": 3,
+                    "nama_fasilitas": "Jembatan Titian Kayu / Trek Mangrove",
+                    "deskripsi": "Jalur titian jembatan kayu di atas air payau melintasi rimbunnya hutan mangrove pesisir.",
+                    "keterangan": "Jembatan titian kayu sepanjang 400 meter"
+                },
+                {
+                    "id_fasilitas": 4,
+                    "nama_fasilitas": "Kamar Mandi & Bilas Air Tawar",
+                    "deskripsi": "Fasilitas kamar mandi bilas air tawar bersih dan toilet umum setelah bermain di pantai.",
+                    "keterangan": "Toilet umum"
+                },
+                {
+                    "id_fasilitas": 5,
+                    "nama_fasilitas": "Mushola Wisata Pesisir",
+                    "deskripsi": "Tempat ibadah bersih dan nyaman bagi pengunjung muslim di kawasan wisata.",
+                    "keterangan": "Mushola wisata ekologi"
+                },
+                {
+                    "id_fasilitas": 10,
+                    "nama_fasilitas": "Pusat Informasi & Pos Retribusi Resmi",
+                    "deskripsi": "Pos tiket resmi Disporapar/Pokdarwis setempat dan informasi panduan wisata bahari.",
+                    "keterangan": "Pusat edukasi pembibitan mangrove dan kepiting"
+                }
+            ],
+            "harga_tiket_format": "Rp 3.000",
+            "google_maps_url": "https://www.google.com/maps/dir/?api=1&destination=-7.1650476,113.5737476"
         },
         {
             "id_wisata": 4,
-            "id_kategori": 3,
-            "nama_wisata": "Hutan Cemara Udang Pesisir Jumiang",
-            "deskripsi": "Kawasan rindang pepohonan cemara udang khas pesisir Madura yang tumbuh lebat di sepanjang bibir pantai. Menghadirkan udara sejuk dan suasana teduh alami, menjadi lokasi favorit pengunjung untuk menggelar tikar piknik keluarga sambil menikmati camilan pesisir.",
-            "alamat": "Jalur Cemara Pesisir Jumiang, Desa Tanjung, Kec. Pademawu, Pamekasan, Madura",
-            "latitude": -7.2319,
-            "longitude": 113.5482,
-            "harga_tiket": 0,
+            "id_kategori": 1,
+            "nama_wisata": "Pantai The Legend (Pesisir Cemara Padelegan)",
+            "deskripsi": "Pantai pesisir selatan Pamekasan yang asri dengan ribuan pepohonan cemara udang rindang, hamparan pasir putih bersih yang landai, spot swafoto tepi pantai, serta sejuk untuk rekreasi piknik keluarga dan berkemah.",
+            "alamat": "Dusun Laok Tambak, Desa Padelegan, Kecamatan Pademawu, Kabupaten Pamekasan, Madura",
+            "latitude": -7.2389322,
+            "longitude": 113.5307488,
+            "harga_tiket": 5000,
             "jam_operasional": "06:00 - 17:30 WIB",
             "status": "aktif",
             "id_user": 1,
-            "created_at": "2026-10-26 08:35:50",
-            "nama_kategori": "Hutan Cemara & Jalur Teduh",
-            "deskripsi_kategori": "Kawasan rindang ribuan pohon cemara udang pesisir yang sejuk untuk bersantai dan piknik.",
+            "created_at": "2026-11-28 03:50:00",
+            "nama_kategori": "Pantai Pasir & Pesisir Landai",
+            "deskripsi_kategori": "Area pesisir pantai berpasir landai, ombak tenang, dan deretan pohon cemara untuk rekreasi keluarga.",
             "nama_pengelola": "Administrator BahariGIS",
             "foto": [
                 {
                     "id_foto": 7,
-                    "nama_file": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
-                    "keterangan": "Suasana Sejuk dan Teduh di Bawah Pohon Cemara Udang"
+                    "nama_file": "https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=1200&q=80",
+                    "keterangan": "Deretan Ribuan Pohon Cemara Udang Pantai The Legend Padelegan"
+                },
+                {
+                    "id_foto": 8,
+                    "nama_file": "https://images.unsplash.com/photo-1509233725247-49e657c54213?auto=format&fit=crop&w=1200&q=80",
+                    "keterangan": "Hamparan Pasir Putih Bersih Pesisir Pademawu"
                 }
             ],
-            "total_foto": 1,
-            "foto_utama": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1200&q=80",
+            "total_foto": 2,
+            "foto_utama": "https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=1200&q=80",
             "fasilitas": [
                 {
-                    "id_fasilitas": 7,
-                    "nama_fasilitas": "Area Parkir Motor & Mobil",
-                    "deskripsi": "Lahan parkir aman di bawah pohon rindang yang dikelola warga lokal & Pokdarwis.",
-                    "keterangan": "Jalur jalan setapak teduh"
+                    "id_fasilitas": 8,
+                    "nama_fasilitas": "Area Parkir Luas & Aman",
+                    "deskripsi": "Lahan parkir kendaraan roda dua dan roda empat dengan pengawasan petugas pengelola.",
+                    "keterangan": "Lahan parkir luas untuk bus dan mobil pribadi"
                 },
                 {
                     "id_fasilitas": 1,
-                    "nama_fasilitas": "Gazebo & Saung Bambu Tebing",
-                    "deskripsi": "Deretan saung kayu/bambu di tepi tebing karang untuk berteduh menikmati hembusan angin laut.",
-                    "keterangan": "Gazebo sejuk di bawah naungan pohon cemara udang"
+                    "nama_fasilitas": "Gazebo & Saung Santai Tepi Laut",
+                    "deskripsi": "Deretan saung kayu/bambu di tepi pantai untuk berteduh menikmati hembusan angin laut.",
+                    "keterangan": "Saung kayu dan deretan bangku santai di bawah cemara"
                 },
                 {
-                    "id_fasilitas": 8,
-                    "nama_fasilitas": "Spot Ayunan Kayu & Dekorasi Foto",
-                    "deskripsi": "Instalasi ayunan kayu di bibir tebing menghadap laut bebas untuk berswafoto.",
-                    "keterangan": "Spot foto lorong pohon cemara pesisir"
+                    "id_fasilitas": 4,
+                    "nama_fasilitas": "Kamar Mandi & Bilas Air Tawar",
+                    "deskripsi": "Fasilitas kamar mandi bilas air tawar bersih dan toilet umum setelah bermain di pantai.",
+                    "keterangan": "Toilet dan kamar bilas air tawar bersih"
+                },
+                {
+                    "id_fasilitas": 5,
+                    "nama_fasilitas": "Mushola Wisata Pesisir",
+                    "deskripsi": "Tempat ibadah bersih dan nyaman bagi pengunjung muslim di kawasan wisata.",
+                    "keterangan": "Mushola tepi pantai"
+                },
+                {
+                    "id_fasilitas": 10,
+                    "nama_fasilitas": "Pusat Informasi & Pos Retribusi Resmi",
+                    "deskripsi": "Pos tiket resmi Disporapar/Pokdarwis setempat dan informasi panduan wisata bahari.",
+                    "keterangan": "Pos tiket dan pusat informasi"
+                },
+                {
+                    "id_fasilitas": 6,
+                    "nama_fasilitas": "Sentra Kuliner Ikan Bakar & Rujak Petis",
+                    "deskripsi": "Warung kuliner khas pesisir Madura: seafood segar, ikan bakar, rujak petis, & es kelapa muda.",
+                    "keterangan": "Warung jajanan pesisir dan kelapa muda"
                 }
             ],
-            "harga_tiket_format": "Gratis / Bebas",
-            "google_maps_url": "https://www.google.com/maps/dir/?api=1&destination=-7.2319,113.5482"
+            "harga_tiket_format": "Rp 5.000",
+            "google_maps_url": "https://www.google.com/maps/dir/?api=1&destination=-7.2389322,113.5307488"
         },
         {
             "id_wisata": 3,
-            "id_kategori": 1,
-            "nama_wisata": "Gardu Pandang Puncak Tebing Sunset & Sunrise",
-            "deskripsi": "Titik elevasi tertinggi di atas bukit karang Jumiang Atas. Menjadi lokasi terbaik dan paling ramai dikunjungi saat pagi hari untuk melihat indahnya matahari terbit (sunrise) serta sore hari untuk menikmati matahari terbenam (sunset) dengan latar siluet Selat Madura.",
-            "alamat": "Puncak Bukit Karang Jumiang, Desa Tanjung, Kec. Pademawu, Pamekasan, Madura",
-            "latitude": -7.23385,
-            "longitude": 113.5489,
-            "harga_tiket": 0,
-            "jam_operasional": "05:30 - 17:30 WIB",
+            "id_kategori": 3,
+            "nama_wisata": "Pantai Batu Kerbuy (Pantura Pamekasan)",
+            "deskripsi": "Wisata bahari pesisir pantai utara (Pantura) Pamekasan yang terkenal dengan hamparan gugusan batu karang alami seluas 5 hektar yang menyerupai bentuk kerbau, deburan ombak khas Laut Jawa, dan air laut jernih yang asri.",
+            "alamat": "Pesisir Laut Jawa, Desa Batu Kerbuy, Kecamatan Pasean, Kabupaten Pamekasan, Madura",
+            "latitude": -6.90057,
+            "longitude": 113.59951,
+            "harga_tiket": 5000,
+            "jam_operasional": "06:00 - 18:00 WIB",
             "status": "aktif",
             "id_user": 1,
-            "created_at": "2026-10-26 08:35:50",
-            "nama_kategori": "Jumiang Atas (Tebing & Panorama)",
-            "deskripsi_kategori": "Kawasan atas bukit dan tebing batu karang terjal dengan balkon alami menghadap Selat Madura.",
+            "created_at": "2026-11-28 03:50:00",
+            "nama_kategori": "Pantai Karang Unik Pantura",
+            "deskripsi_kategori": "Kawasan pesisir utara Pamekasan dengan gugusan batuan karang alami eksotis di tepi Laut Jawa.",
             "nama_pengelola": "Administrator BahariGIS",
             "foto": [
                 {
                     "id_foto": 5,
                     "nama_file": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
-                    "keterangan": "Pemandangan Sunset Keemasan dari Gardu Pandang Tebing Jumiang"
+                    "keterangan": "Gugusan Batu Karang Eksotis Pantai Batu Kerbuy Pantura"
                 },
                 {
                     "id_foto": 6,
-                    "nama_file": "https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&w=1200&q=80",
-                    "keterangan": "Siluet Senja di Atas Bukit Tebing Selat Madura"
+                    "nama_file": "https://images.unsplash.com/photo-1468413253725-0d5181091126?auto=format&fit=crop&w=1200&q=80",
+                    "keterangan": "Hamparan Pantai dan Ombak Jernih Laut Jawa"
                 }
             ],
             "total_foto": 2,
             "foto_utama": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80",
             "fasilitas": [
                 {
+                    "id_fasilitas": 8,
+                    "nama_fasilitas": "Area Parkir Luas & Aman",
+                    "deskripsi": "Lahan parkir kendaraan roda dua dan roda empat dengan pengawasan petugas pengelola.",
+                    "keterangan": "Area parkir pesisir"
+                },
+                {
                     "id_fasilitas": 2,
                     "nama_fasilitas": "Gardu Pandang Sunset & Sunrise",
-                    "deskripsi": "Balkon alami di atas tebing karang tinggi menghadap panorama 360 derajat laut Selat Madura.",
-                    "keterangan": "Pemandangan 360 derajat cakrawala Selat Madura"
+                    "deskripsi": "Balkon elevasi tinggi untuk menikmati panorama cakrawala laut lepas 360 derajat.",
+                    "keterangan": "Spot bebatuan karang tinggi untuk panorama laut Jawa"
                 },
                 {
                     "id_fasilitas": 1,
-                    "nama_fasilitas": "Gazebo & Saung Bambu Tebing",
-                    "deskripsi": "Deretan saung kayu/bambu di tepi tebing karang untuk berteduh menikmati hembusan angin laut.",
-                    "keterangan": "Bangku kayu santai di puncak bukit"
+                    "nama_fasilitas": "Gazebo & Saung Santai Tepi Laut",
+                    "deskripsi": "Deretan saung kayu/bambu di tepi pantai untuk berteduh menikmati hembusan angin laut.",
+                    "keterangan": "Gazebo santai di bawah rindang pepohonan pesisir"
                 },
                 {
-                    "id_fasilitas": 8,
-                    "nama_fasilitas": "Spot Ayunan Kayu & Dekorasi Foto",
-                    "deskripsi": "Instalasi ayunan kayu di bibir tebing menghadap laut bebas untuk berswafoto.",
-                    "keterangan": "Spot foto sunrise dan sunset terbaik di Pamekasan"
+                    "id_fasilitas": 4,
+                    "nama_fasilitas": "Kamar Mandi & Bilas Air Tawar",
+                    "deskripsi": "Fasilitas kamar mandi bilas air tawar bersih dan toilet umum setelah bermain di pantai.",
+                    "keterangan": "Kamar bilas air tawar sederhana"
+                },
+                {
+                    "id_fasilitas": 10,
+                    "nama_fasilitas": "Pusat Informasi & Pos Retribusi Resmi",
+                    "deskripsi": "Pos tiket resmi Disporapar/Pokdarwis setempat dan informasi panduan wisata bahari.",
+                    "keterangan": "Pos retribusi tiket kawasan"
+                },
+                {
+                    "id_fasilitas": 6,
+                    "nama_fasilitas": "Sentra Kuliner Ikan Bakar & Rujak Petis",
+                    "deskripsi": "Warung kuliner khas pesisir Madura: seafood segar, ikan bakar, rujak petis, & es kelapa muda.",
+                    "keterangan": "Warung es kelapa muda dan ikan bakar khas pantura"
                 }
             ],
-            "harga_tiket_format": "Gratis / Bebas",
-            "google_maps_url": "https://www.google.com/maps/dir/?api=1&destination=-7.23385,113.5489"
+            "harga_tiket_format": "Rp 5.000",
+            "google_maps_url": "https://www.google.com/maps/dir/?api=1&destination=-6.90057,113.59951"
         },
         {
             "id_wisata": 2,
-            "id_kategori": 2,
-            "nama_wisata": "Pantai Pasir Putih Jumiang Bawah",
-            "deskripsi": "Area pesisir landai berpasir putih alami di bagian bawah tebing Jumiang. Memiliki deburan ombak yang relatif tenang dan perairan jernih, sangat disukai anak-anak dan keluarga untuk bermain pasir pantai, berenang, serta berjalan-jalan di tepi air laut.",
-            "alamat": "Pesisir Teluk Jumiang Bawah, Dusun Jumiang, Desa Tanjung, Kec. Pademawu, Pamekasan, Madura",
-            "latitude": -7.23258,
-            "longitude": 113.5512,
+            "id_kategori": 4,
+            "nama_wisata": "Pantai Talang Siring (Karang & Mangrove)",
+            "deskripsi": "Destinasi wisata bahari di jalur utama lintas selatan-timur Madura yang menyuguhkan pemandangan batu karang eksotis, gazebo santai tepi laut, serta rimbunnya kawasan hutan mangrove di sisi selatan dengan perahu nelayan tradisional.",
+            "alamat": "Jalan Raya Pamekasan - Sumenep, Desa Montok, Kecamatan Larangan, Kabupaten Pamekasan, Madura",
+            "latitude": -7.1384095,
+            "longitude": 113.5894057,
             "harga_tiket": 5000,
-            "jam_operasional": "06:00 - 17:30 WIB",
+            "jam_operasional": "06:30 - 17:30 WIB",
             "status": "aktif",
             "id_user": 1,
-            "created_at": "2026-10-26 08:35:50",
-            "nama_kategori": "Jumiang Bawah (Pantai & Pesisir)",
-            "deskripsi_kategori": "Area pesisir pantai landai berpasir putih, air jernih ombak tenang, dan pangkalan perahu.",
+            "created_at": "2026-11-28 03:50:00",
+            "nama_kategori": "Ekowisata Mangrove & Konservasi",
+            "deskripsi_kategori": "Hutan bakau pesisir dengan jembatan titian kayu, menara pantau burung, dan budidaya kepiting/kerapu.",
             "nama_pengelola": "Administrator BahariGIS",
             "foto": [
                 {
                     "id_foto": 3,
-                    "nama_file": "https://images.unsplash.com/photo-1509233725247-49e657c54213?auto=format&fit=crop&w=1200&q=80",
-                    "keterangan": "Hamparan Pasir Putih dan Perairan Tenang Jumiang Bawah"
+                    "nama_file": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
+                    "keterangan": "Keindahan Pantai Talang Siring Larangan Pamekasan"
                 },
                 {
                     "id_foto": 4,
-                    "nama_file": "https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&fit=crop&w=1200&q=80",
-                    "keterangan": "Pesisir Pantai Landai Cocok untuk Rekreasi Keluarga"
+                    "nama_file": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80",
+                    "keterangan": "Rimbunnya Hutan Mangrove dan Bebatuan Karang Talang Siring"
                 }
             ],
             "total_foto": 2,
-            "foto_utama": "https://images.unsplash.com/photo-1509233725247-49e657c54213?auto=format&fit=crop&w=1200&q=80",
+            "foto_utama": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80",
             "fasilitas": [
                 {
+                    "id_fasilitas": 8,
+                    "nama_fasilitas": "Area Parkir Luas & Aman",
+                    "deskripsi": "Lahan parkir kendaraan roda dua dan roda empat dengan pengawasan petugas pengelola.",
+                    "keterangan": "Parkir motor dan mobil di pinggir jalan raya"
+                },
+                {
                     "id_fasilitas": 1,
-                    "nama_fasilitas": "Gazebo & Saung Bambu Tebing",
-                    "deskripsi": "Deretan saung kayu/bambu di tepi tebing karang untuk berteduh menikmati hembusan angin laut.",
-                    "keterangan": "Tikar santai dan saung teduh di pinggir pasir putih"
+                    "nama_fasilitas": "Gazebo & Saung Santai Tepi Laut",
+                    "deskripsi": "Deretan saung kayu/bambu di tepi pantai untuk berteduh menikmati hembusan angin laut.",
+                    "keterangan": "Gazebo payung dan saung kayu tepi pantai"
                 },
                 {
                     "id_fasilitas": 3,
-                    "nama_fasilitas": "Kamar Mandi Bilas Air Tawar",
-                    "deskripsi": "Fasilitas kamar bilas air tawar dan toilet umum setelah bermain air di pantai.",
-                    "keterangan": "Dekat dengan bilas air tawar"
+                    "nama_fasilitas": "Jembatan Titian Kayu / Trek Mangrove",
+                    "deskripsi": "Jalur titian jembatan kayu di atas air payau melintasi rimbunnya hutan mangrove pesisir.",
+                    "keterangan": "Trek jembatan titian di kawasan mangrove"
                 },
                 {
-                    "id_fasilitas": 9,
-                    "nama_fasilitas": "Wahana Banana Boat & Sewa Ban",
-                    "deskripsi": "Wahana permainan air banana boat keliling teluk dan penyewaan ban pelampung renang.",
-                    "keterangan": "Area aman bermain air dan sewa ban pelampung"
+                    "id_fasilitas": 4,
+                    "nama_fasilitas": "Kamar Mandi & Bilas Air Tawar",
+                    "deskripsi": "Fasilitas kamar mandi bilas air tawar bersih dan toilet umum setelah bermain di pantai.",
+                    "keterangan": "Toilet dan kamar mandi umum"
+                },
+                {
+                    "id_fasilitas": 5,
+                    "nama_fasilitas": "Mushola Wisata Pesisir",
+                    "deskripsi": "Tempat ibadah bersih dan nyaman bagi pengunjung muslim di kawasan wisata.",
+                    "keterangan": "Mushola pesisir"
+                },
+                {
+                    "id_fasilitas": 10,
+                    "nama_fasilitas": "Pusat Informasi & Pos Retribusi Resmi",
+                    "deskripsi": "Pos tiket resmi Disporapar/Pokdarwis setempat dan informasi panduan wisata bahari.",
+                    "keterangan": "Loket informasi dan tiket masuk"
+                },
+                {
+                    "id_fasilitas": 6,
+                    "nama_fasilitas": "Sentra Kuliner Ikan Bakar & Rujak Petis",
+                    "deskripsi": "Warung kuliner khas pesisir Madura: seafood segar, ikan bakar, rujak petis, & es kelapa muda.",
+                    "keterangan": "Deretan warung kopi dan kuliner seafood"
                 }
             ],
             "harga_tiket_format": "Rp 5.000",
-            "google_maps_url": "https://www.google.com/maps/dir/?api=1&destination=-7.23258,113.5512"
+            "google_maps_url": "https://www.google.com/maps/dir/?api=1&destination=-7.1384095,113.5894057"
         },
         {
             "id_wisata": 1,
-            "id_kategori": 1,
-            "nama_wisata": "Bukit Tebing Karang Jumiang Atas",
-            "deskripsi": "Ikon utama Pantai Jumiang berupa tebing batu karang kokoh setinggi belasan meter yang menjorok langsung ke deburan ombak Selat Madura. Berfungsi sebagai balkon alam terbuka untuk menikmati panorama laut lepas membiru dan pemandangan eksotis pesisir selatan Pamekasan.",
-            "alamat": "Kawasan Tebing Karang Jumiang Atas, Dusun Jumiang, Desa Tanjung, Kec. Pademawu, Pamekasan, Madura",
-            "latitude": -7.23412,
-            "longitude": 113.55015,
+            "id_kategori": 2,
+            "nama_wisata": "Pantai Jumiang (Tebing Karang & Pasir Putih)",
+            "deskripsi": "Destinasi bahari ikonik Pamekasan yang memadukan tebing batu karang terjal dengan panorama lepas Selat Madura (Jumiang Atas) dan pesisir pantai landai berpasir putih untuk berenang dan wahana air (Jumiang Bawah). Terkenal dengan spot sunrise dan sunset terbaik di Madura.",
+            "alamat": "Dusun Jumiang, Desa Tanjung, Kecamatan Pademawu, Kabupaten Pamekasan, Madura",
+            "latitude": -7.2335225,
+            "longitude": 113.5492742,
             "harga_tiket": 5000,
-            "jam_operasional": "06:00 - 17:30 WIB",
+            "jam_operasional": "06:00 - 18:00 WIB",
             "status": "aktif",
             "id_user": 1,
-            "created_at": "2026-10-26 08:35:50",
-            "nama_kategori": "Jumiang Atas (Tebing & Panorama)",
-            "deskripsi_kategori": "Kawasan atas bukit dan tebing batu karang terjal dengan balkon alami menghadap Selat Madura.",
+            "created_at": "2026-11-28 03:50:00",
+            "nama_kategori": "Tebing Karang & Panorama Laut",
+            "deskripsi_kategori": "Kawasan tebing batu karang tinggi menghadap Selat Madura dengan spot sunset/sunrise dan gardu pandang.",
             "nama_pengelola": "Administrator BahariGIS",
             "foto": [
                 {
@@ -439,34 +628,70 @@
                 },
                 {
                     "id_foto": 2,
-                    "nama_file": "assets/img/pantai_jumiang_hero.jpg",
-                    "keterangan": "Pemandangan Ombak Menghempas Tebing Karang Alami"
+                    "nama_file": "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=80",
+                    "keterangan": "Deburan Ombak Menghempas Batuan Karang Jumiang"
                 }
             ],
             "total_foto": 2,
             "foto_utama": "assets/img/pantai_jumiang_hero.jpg",
             "fasilitas": [
                 {
+                    "id_fasilitas": 8,
+                    "nama_fasilitas": "Area Parkir Luas & Aman",
+                    "deskripsi": "Lahan parkir kendaraan roda dua dan roda empat dengan pengawasan petugas pengelola.",
+                    "keterangan": "Area parkir kendaraan roda 2 dan 4"
+                },
+                {
                     "id_fasilitas": 2,
                     "nama_fasilitas": "Gardu Pandang Sunset & Sunrise",
-                    "deskripsi": "Balkon alami di atas tebing karang tinggi menghadap panorama 360 derajat laut Selat Madura.",
+                    "deskripsi": "Balkon elevasi tinggi untuk menikmati panorama cakrawala laut lepas 360 derajat.",
                     "keterangan": "Gardu pandang alami menghadap deburan ombak Selat Madura"
                 },
                 {
                     "id_fasilitas": 1,
-                    "nama_fasilitas": "Gazebo & Saung Bambu Tebing",
-                    "deskripsi": "Deretan saung kayu/bambu di tepi tebing karang untuk berteduh menikmati hembusan angin laut.",
-                    "keterangan": "Gazebo bambu sederhana di tepi tebing karang"
+                    "nama_fasilitas": "Gazebo & Saung Santai Tepi Laut",
+                    "deskripsi": "Deretan saung kayu/bambu di tepi pantai untuk berteduh menikmati hembusan angin laut.",
+                    "keterangan": "Gazebo bambu santai di tepi tebing karang"
                 },
                 {
-                    "id_fasilitas": 8,
-                    "nama_fasilitas": "Spot Ayunan Kayu & Dekorasi Foto",
-                    "deskripsi": "Instalasi ayunan kayu di bibir tebing menghadap laut bebas untuk berswafoto.",
-                    "keterangan": "Spot foto panorama tebing batu karang"
+                    "id_fasilitas": 4,
+                    "nama_fasilitas": "Kamar Mandi & Bilas Air Tawar",
+                    "deskripsi": "Fasilitas kamar mandi bilas air tawar bersih dan toilet umum setelah bermain di pantai.",
+                    "keterangan": "Kamar mandi bilas air tawar bersih"
+                },
+                {
+                    "id_fasilitas": 5,
+                    "nama_fasilitas": "Mushola Wisata Pesisir",
+                    "deskripsi": "Tempat ibadah bersih dan nyaman bagi pengunjung muslim di kawasan wisata.",
+                    "keterangan": "Mushola wisata di area tengah"
+                },
+                {
+                    "id_fasilitas": 10,
+                    "nama_fasilitas": "Pusat Informasi & Pos Retribusi Resmi",
+                    "deskripsi": "Pos tiket resmi Disporapar/Pokdarwis setempat dan informasi panduan wisata bahari.",
+                    "keterangan": "Pos tiket masuk resmi Pokdarwis Desa Tanjung"
+                },
+                {
+                    "id_fasilitas": 6,
+                    "nama_fasilitas": "Sentra Kuliner Ikan Bakar & Rujak Petis",
+                    "deskripsi": "Warung kuliner khas pesisir Madura: seafood segar, ikan bakar, rujak petis, & es kelapa muda.",
+                    "keterangan": "Sentra warung rujak petis Madura dan es kelapa muda"
+                },
+                {
+                    "id_fasilitas": 7,
+                    "nama_fasilitas": "Sewa Perahu Tradisional Nelayan",
+                    "deskripsi": "Perahu jukung bermesin khas Madura untuk berkeliling tanjung tebing dan pesisir laut.",
+                    "keterangan": "Sewa perahu tradisional keliling tanjung karang"
+                },
+                {
+                    "id_fasilitas": 9,
+                    "nama_fasilitas": "Wahana Rekreasi Air & Banana Boat",
+                    "deskripsi": "Wahana permainan air banana boat, persewaan ban karet pelampung renang, dan kano.",
+                    "keterangan": "Wahana banana boat dan sewa ban pelampung renang"
                 }
             ],
             "harga_tiket_format": "Rp 5.000",
-            "google_maps_url": "https://www.google.com/maps/dir/?api=1&destination=-7.23412,113.55015"
+            "google_maps_url": "https://www.google.com/maps/dir/?api=1&destination=-7.2335225,113.5492742"
         }
     ]
 }

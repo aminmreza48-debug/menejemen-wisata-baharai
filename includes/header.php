@@ -11,12 +11,12 @@ $isLoggedIn = !empty($_SESSION['user_id']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= isset($pageTitle) ? htmlspecialchars($pageTitle) . ' — ' : '' ?>Wisata Madura Pantai Jumiang | Web GIS Spasial</title>
+    <title><?= isset($pageTitle) ? htmlspecialchars($pageTitle) . ' — ' : '' ?>WebGIS Wisata Bahari Pamekasan | Pemetaan Spasial Pesisir Madura</title>
     
     <!-- Meta SEO -->
-    <meta name="description" content="Sistem Informasi Geografis Web (WebGIS) Wisata Madura Pantai Jumiang — Pemetaan spasial interaktif objek wisata tebing karang, pantai pasir putih, hutan cemara, kuliner khas rujak petis, dan fasilitas di Desa Tanjung, Pademawu, Pamekasan, Madura.">
-    <meta name="keywords" content="wisata pantai jumiang, pantai jumiang madura, pamekasan madura, webgis jumiang, peta pantai jumiang, gis wisata madura, leaflet js">
-    <meta name="author" content="Tim Manajemen Web GIS — Wisata Pantai Jumiang Madura">
+    <meta name="description" content="Sistem Informasi Geografis Web (WebGIS) Wisata Bahari Kabupaten Pamekasan — Pemetaan persebaran spasial interaktif objek wisata pantai, tebing karang, ekowisata mangrove, dermaga nelayan, dan eduwisata garam di Kabupaten Pamekasan, Madura.">
+    <meta name="keywords" content="wisata bahari pamekasan, pantai jumiang, pantai talang siring, pantai batu kerbuy, mangrove lembung, dermaga branta, pantai the legend, eduwisata garam bunder, webgis pamekasan, gis madura">
+    <meta name="author" content="Tim Manajemen Web GIS — Wisata Bahari Kabupaten Pamekasan">
 
     <!-- Bootstrap 5.3 & Icons CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -33,15 +33,15 @@ $isLoggedIn = !empty($_SESSION['user_id']);
 </head>
 <body>
 
-<!-- Navbar Wisata Madura Pantai Jumiang -->
+<!-- Navbar WebGIS Wisata Bahari Kabupaten Pamekasan -->
 <nav class="navbar navbar-expand-lg navbar-bahari sticky-top">
     <div class="container">
         <a class="navbar-brand d-flex align-items-center gap-2" href="index.php">
-            <img src="assets/img/logo_pantai_jumiang.jpg" alt="Logo Wisata Pantai Jumiang" class="brand-logo-img">
+            <img src="assets/img/logo_pantai_jumiang.jpg" alt="Logo WebGIS Wisata Bahari Pamekasan" class="brand-logo-img">
             <div class="d-flex flex-column justify-content-center">
-                <span class="brand-title-text lh-1">Pantai<span class="text-ocean-accent">Jumiang</span></span>
+                <span class="brand-title-text lh-1">Bahari<span class="text-ocean-accent">GIS</span> <span class="badge bg-primary text-white rounded-pill px-2 py-1 fs-6 ms-1">Pamekasan</span></span>
                 <span class="brand-location-text d-flex align-items-center gap-1 mt-1">
-                    <i class="bi bi-geo-alt-fill text-danger"></i> Pademawu, Pamekasan
+                    <i class="bi bi-geo-alt-fill text-danger"></i> Wisata Bahari Kab. Pamekasan, Madura
                 </span>
             </div>
         </a>

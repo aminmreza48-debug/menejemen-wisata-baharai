@@ -14,7 +14,7 @@ $userRole = $_SESSION['role'] ?? 'admin';
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= isset($pageTitle) ? htmlspecialchars($pageTitle) . ' — ' : '' ?>Admin Wisata Madura Pantai Jumiang</title>
+    <title><?= isset($pageTitle) ? htmlspecialchars($pageTitle) . ' — ' : '' ?>Admin BahariGIS Pamekasan</title>
 
     <!-- Bootstrap 5.3 & Icons CDN -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -35,11 +35,11 @@ $userRole = $_SESSION['role'] ?? 'admin';
 <!-- Sidebar Navigasi Admin -->
 <aside class="admin-sidebar" id="adminSidebar">
     <div class="admin-sidebar-header d-flex align-items-center">
-        <img src="../assets/img/logo_pantai_jumiang.png" alt="Logo Wisata Pantai Jumiang" class="brand-logo-img me-2">
+        <img src="../assets/img/logo_pantai_jumiang.jpg" alt="Logo WebGIS Wisata Bahari Pamekasan" class="brand-logo-img me-2">
         <div class="flex-grow-1">
-            <h5 class="mb-0 text-white font-serif fw-bold">Pantai<span class="text-info">Jumiang</span></h5>
+            <h5 class="mb-0 text-white font-serif fw-bold">Bahari<span class="text-info">GIS</span></h5>
             <small class="text-white-50 d-flex align-items-center gap-1" style="font-size: 0.72rem;">
-                <i class="bi bi-geo-alt-fill text-warning"></i> Pademawu, Pamekasan
+                <i class="bi bi-geo-alt-fill text-warning"></i> Wisata Bahari Pamekasan
             </small>
         </div>
         <button type="button" class="btn-close btn-close-white d-lg-none ms-2" id="btnCloseSidebar" aria-label="Tutup"></button>

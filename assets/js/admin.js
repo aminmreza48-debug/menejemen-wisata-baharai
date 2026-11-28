@@ -12,8 +12,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const pickerContainer = document.getElementById('mapPicker');
         if (!pickerContainer || pickerMap) return;
 
-        // Default center Pantai Jumiang Pamekasan Madura Jawa Timur
-        pickerMap = L.map('mapPicker').setView([-7.2332, 113.5490], 16);
+        // Default center Kabupaten Pamekasan Madura Jawa Timur
+        pickerMap = L.map('mapPicker').setView([-7.1550, 113.5200], 11);
 
         const satPicker = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {
             maxZoom: 20,
@@ -32,7 +32,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }, null, { position: 'topright' }).addTo(pickerMap);
 
         // Marker draggable untuk memilih koordinat
-        pickerMarker = L.marker([-7.2332, 113.5490], {
+        pickerMarker = L.marker([-7.2335, 113.5492], {
             draggable: true
         }).addTo(pickerMap);
 

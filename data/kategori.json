@@ -3,33 +3,39 @@
     "data": [
         {
             "id_kategori": 1,
-            "nama_kategori": "Jumiang Atas (Tebing & Panorama)",
-            "deskripsi": "Kawasan atas bukit dan tebing batu karang terjal dengan balkon alami menghadap Selat Madura.",
-            "total": 2
+            "nama_kategori": "Pantai Pasir & Pesisir Landai",
+            "deskripsi": "Area pesisir pantai berpasir landai, ombak tenang, dan deretan pohon cemara untuk rekreasi keluarga.",
+            "total": 3
         },
         {
             "id_kategori": 2,
-            "nama_kategori": "Jumiang Bawah (Pantai & Pesisir)",
-            "deskripsi": "Area pesisir pantai landai berpasir putih, air jernih ombak tenang, dan pangkalan perahu.",
+            "nama_kategori": "Tebing Karang & Panorama Laut",
+            "deskripsi": "Kawasan tebing batu karang tinggi menghadap Selat Madura dengan spot sunset/sunrise dan gardu pandang.",
             "total": 2
         },
         {
             "id_kategori": 3,
-            "nama_kategori": "Hutan Cemara & Jalur Teduh",
-            "deskripsi": "Kawasan rindang ribuan pohon cemara udang pesisir yang sejuk untuk bersantai dan piknik.",
+            "nama_kategori": "Pantai Karang Unik Pantura",
+            "deskripsi": "Kawasan pesisir utara Pamekasan dengan gugusan batuan karang alami eksotis di tepi Laut Jawa.",
             "total": 1
         },
         {
             "id_kategori": 4,
-            "nama_kategori": "Wahana Air & Spot Swafoto",
-            "deskripsi": "Wahana rekreasi perahu, banana boat, ayunan tebing, dan spot selfie sunrise/sunset.",
+            "nama_kategori": "Ekowisata Mangrove & Konservasi",
+            "deskripsi": "Hutan bakau pesisir dengan jembatan titian kayu, menara pantau burung, dan budidaya kepiting/kerapu.",
             "total": 2
         },
         {
             "id_kategori": 5,
-            "nama_kategori": "Kuliner Tradisional & Fasilitas",
-            "deskripsi": "Sentra warung rujak petis Madura, es kelapa muda, pos retribusi, mushola, dan bilas.",
-            "total": 3
+            "nama_kategori": "Dermaga & Pangkalan Nelayan",
+            "deskripsi": "Pelabuhan perikanan tradisional, dermaga pesisir, perahu jukung Madura, dan sentra kuliner ikan bakar.",
+            "total": 1
+        },
+        {
+            "id_kategori": 6,
+            "nama_kategori": "Eduwisata Bahari & Tambak Garam",
+            "deskripsi": "Sentra edukasi pembuatan garam rakyat pesisir Madura dengan teknologi prisma geomembran dan kristalisasi.",
+            "total": 1
         }
     ]
 }

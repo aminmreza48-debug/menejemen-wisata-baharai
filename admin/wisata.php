@@ -317,11 +317,11 @@ include __DIR__ . '/../includes/admin_header.php';
                             <div class="row g-2 mt-2">
                                 <div class="col-6">
                                     <label class="form-label small fw-semibold">Latitude <span class="text-danger">*</span></label>
-                                    <input type="text" name="latitude" id="inputLatitude" class="form-control" placeholder="-2.5701389" required>
+                                    <input type="text" name="latitude" id="inputLatitude" class="form-control" placeholder="-7.2335225" required>
                                 </div>
                                 <div class="col-6">
                                     <label class="form-label small fw-semibold">Longitude <span class="text-danger">*</span></label>
-                                    <input type="text" name="longitude" id="inputLongitude" class="form-control" placeholder="107.7121667" required>
+                                    <input type="text" name="longitude" id="inputLongitude" class="form-control" placeholder="113.5492742" required>
                                 </div>
                             </div>
 

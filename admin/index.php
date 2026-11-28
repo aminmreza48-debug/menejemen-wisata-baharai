@@ -30,7 +30,7 @@ include __DIR__ . '/../includes/admin_header.php';
 <div class="d-flex justify-content-between align-items-sm-center flex-column flex-sm-row mb-3 mb-md-4 gap-3 flex-wrap">
     <div>
         <h3 class="font-serif fw-bold text-ocean-primary mb-1 admin-welcome-title">Selamat Datang, <?= htmlspecialchars($userName) ?>! 👋</h3>
-        <p class="text-muted small mb-0 admin-welcome-sub">Kelola koordinat GPS, fasilitas, kategori, & galeri Wisata Pantai Jumiang.</p>
+        <p class="text-muted small mb-0 admin-welcome-sub">Kelola koordinat GPS, fasilitas, kategori, & galeri Wisata Bahari Kabupaten Pamekasan.</p>
     </div>
     <div class="d-flex gap-2 flex-wrap">
         <a href="wisata.php" class="btn btn-primary rounded-pill px-3 btn-sm shadow-sm">

@@ -2,54 +2,54 @@
     "status": true,
     "data": [
         {
-            "id_fasilitas": 7,
-            "nama_fasilitas": "Area Parkir Motor & Mobil",
-            "deskripsi": "Lahan parkir aman di bawah pohon rindang yang dikelola warga lokal & Pokdarwis."
+            "id_fasilitas": 8,
+            "nama_fasilitas": "Area Parkir Luas & Aman",
+            "deskripsi": "Lahan parkir kendaraan roda dua dan roda empat dengan pengawasan petugas pengelola."
         },
         {
             "id_fasilitas": 2,
             "nama_fasilitas": "Gardu Pandang Sunset & Sunrise",
-            "deskripsi": "Balkon alami di atas tebing karang tinggi menghadap panorama 360 derajat laut Selat Madura."
+            "deskripsi": "Balkon elevasi tinggi untuk menikmati panorama cakrawala laut lepas 360 derajat."
         },
         {
             "id_fasilitas": 1,
-            "nama_fasilitas": "Gazebo & Saung Bambu Tebing",
-            "deskripsi": "Deretan saung kayu/bambu di tepi tebing karang untuk berteduh menikmati hembusan angin laut."
+            "nama_fasilitas": "Gazebo & Saung Santai Tepi Laut",
+            "deskripsi": "Deretan saung kayu/bambu di tepi pantai untuk berteduh menikmati hembusan angin laut."
         },
         {
             "id_fasilitas": 3,
-            "nama_fasilitas": "Kamar Mandi Bilas Air Tawar",
-            "deskripsi": "Fasilitas kamar bilas air tawar dan toilet umum setelah bermain air di pantai."
+            "nama_fasilitas": "Jembatan Titian Kayu / Trek Mangrove",
+            "deskripsi": "Jalur titian jembatan kayu di atas air payau melintasi rimbunnya hutan mangrove pesisir."
         },
         {
             "id_fasilitas": 4,
-            "nama_fasilitas": "Mushola Wisata",
-            "deskripsi": "Mushola sederhana yang bersih dan nyaman untuk ibadah pengunjung."
-        },
-        {
-            "id_fasilitas": 10,
-            "nama_fasilitas": "Pos Tiket Masuk & Informasi Pokdarwis",
-            "deskripsi": "Pintu retribusi tiket masuk resmi yang dikelola Pokdarwis Desa Tanjung, Pademawu."
-        },
-        {
-            "id_fasilitas": 6,
-            "nama_fasilitas": "Sewa Perahu Tradisional Nelayan",
-            "deskripsi": "Perahu jukung bermesin khas Madura untuk berkeliling tanjung tebing karang dari arah laut."
-        },
-        {
-            "id_fasilitas": 8,
-            "nama_fasilitas": "Spot Ayunan Kayu & Dekorasi Foto",
-            "deskripsi": "Instalasi ayunan kayu di bibir tebing menghadap laut bebas untuk berswafoto."
-        },
-        {
-            "id_fasilitas": 9,
-            "nama_fasilitas": "Wahana Banana Boat & Sewa Ban",
-            "deskripsi": "Wahana permainan air banana boat keliling teluk dan penyewaan ban pelampung renang."
+            "nama_fasilitas": "Kamar Mandi & Bilas Air Tawar",
+            "deskripsi": "Fasilitas kamar mandi bilas air tawar bersih dan toilet umum setelah bermain di pantai."
         },
         {
             "id_fasilitas": 5,
-            "nama_fasilitas": "Warung Rujak Petis & Es Kelapa Muda",
-            "deskripsi": "Deretan warung kuliner tradisional khas pesisir Madura dengan harga ramah di kantong."
+            "nama_fasilitas": "Mushola Wisata Pesisir",
+            "deskripsi": "Tempat ibadah bersih dan nyaman bagi pengunjung muslim di kawasan wisata."
+        },
+        {
+            "id_fasilitas": 10,
+            "nama_fasilitas": "Pusat Informasi & Pos Retribusi Resmi",
+            "deskripsi": "Pos tiket resmi Disporapar/Pokdarwis setempat dan informasi panduan wisata bahari."
+        },
+        {
+            "id_fasilitas": 6,
+            "nama_fasilitas": "Sentra Kuliner Ikan Bakar & Rujak Petis",
+            "deskripsi": "Warung kuliner khas pesisir Madura: seafood segar, ikan bakar, rujak petis, & es kelapa muda."
+        },
+        {
+            "id_fasilitas": 7,
+            "nama_fasilitas": "Sewa Perahu Tradisional Nelayan",
+            "deskripsi": "Perahu jukung bermesin khas Madura untuk berkeliling tanjung tebing dan pesisir laut."
+        },
+        {
+            "id_fasilitas": 9,
+            "nama_fasilitas": "Wahana Rekreasi Air & Banana Boat",
+            "deskripsi": "Wahana permainan air banana boat, persewaan ban karet pelampung renang, dan kano."
         }
     ]
 }

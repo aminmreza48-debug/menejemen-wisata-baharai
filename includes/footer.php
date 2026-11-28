@@ -9,14 +9,14 @@
         <div class="row gy-4">
             <div class="col-lg-4 col-md-6">
                 <div class="footer-brand d-flex align-items-center gap-2">
-                    <img src="assets/img/logo_pantai_jumiang.jpg" alt="Logo Wisata Pantai Jumiang" class="brand-logo-img">
+                    <img src="assets/img/logo_pantai_jumiang.jpg" alt="Logo WebGIS Wisata Bahari Pamekasan" class="brand-logo-img">
                     <div class="d-flex flex-column">
-                        <span class="fs-4 fw-bold text-white lh-1">Pantai<span class="text-info">Jumiang</span></span>
-                        <small class="text-white-50 mt-1" style="font-size: 0.72rem;"><i class="bi bi-geo-alt-fill text-warning me-1"></i>Pademawu, Pamekasan, Madura</small>
+                        <span class="fs-4 fw-bold text-white lh-1">Bahari<span class="text-info">GIS</span> Pamekasan</span>
+                        <small class="text-white-50 mt-1" style="font-size: 0.72rem;"><i class="bi bi-geo-alt-fill text-warning me-1"></i>Kabupaten Pamekasan, Pulau Madura</small>
                     </div>
                 </div>
                 <p class="text-secondary small" style="line-height: 1.8;">
-                    Sistem Informasi Geografis Wisata Madura Pantai Jumiang interaktif berbasis web untuk memetakan panorama tebing karang, pantai pasir putih, hutan cemara, kuliner rujak petis Madura, dan fasilitas di Desa Tanjung, Pademawu, Pamekasan.
+                    Sistem Informasi Geografis (WebGIS) pemetaan spasial komprehensif seluruh titik destinasi wisata bahari dan pesisir di Kabupaten Pamekasan, Madura: Pantai Jumiang, Pantai Talang Siring, Pantai Batu Kerbuy (Pantura), Pantai The Legend, Ekowisata Mangrove Lembung, Pelabuhan Branta, dan Eduwisata Garam Bunder.
                 </p>
                 <div class="d-flex gap-2 mt-3">
                     <span class="badge bg-secondary bg-opacity-25 text-light px-3 py-2 rounded-pill small">
@@ -28,39 +28,40 @@
             <div class="col-lg-2 col-md-3 col-6">
                 <h6 class="text-white fw-bold mb-3">Eksplorasi</h6>
                 <a href="index.php" class="footer-link">Beranda</a>
-                <a href="index.php#sectionPeta" class="footer-link">Peta Jumiang</a>
-                <a href="daftar-wisata.php" class="footer-link">Katalog Spot</a>
-                <a href="tentang.php" class="footer-link">Dokumentasi</a>
+                <a href="index.php#sectionPeta" class="footer-link">Peta Persebaran</a>
+                <a href="daftar-wisata.php" class="footer-link">Katalog Destinasi</a>
+                <a href="tentang.php" class="footer-link">Dokumentasi SDD</a>
             </div>
 
             <div class="col-lg-3 col-md-3 col-6">
-                <h6 class="text-white fw-bold mb-3">Zona & Kategori</h6>
-                <a href="daftar-wisata.php?kategori=1" class="footer-link">Jumiang Atas (Tebing)</a>
-                <a href="daftar-wisata.php?kategori=2" class="footer-link">Jumiang Bawah (Pantai)</a>
-                <a href="daftar-wisata.php?kategori=3" class="footer-link">Hutan Cemara Udang</a>
-                <a href="daftar-wisata.php?kategori=4" class="footer-link">Wahana Air & Spot Foto</a>
-                <a href="daftar-wisata.php?kategori=5" class="footer-link">Warung Rujak & Fasilitas</a>
+                <h6 class="text-white fw-bold mb-3">Kategori Wisata Bahari</h6>
+                <a href="daftar-wisata.php?kategori=1" class="footer-link">Pantai Pasir & Pesisir</a>
+                <a href="daftar-wisata.php?kategori=2" class="footer-link">Tebing Karang & Panorama</a>
+                <a href="daftar-wisata.php?kategori=3" class="footer-link">Karang Pantura (Pasean)</a>
+                <a href="daftar-wisata.php?kategori=4" class="footer-link">Ekowisata Mangrove</a>
+                <a href="daftar-wisata.php?kategori=5" class="footer-link">Dermaga & Nelayan</a>
+                <a href="daftar-wisata.php?kategori=6" class="footer-link">Eduwisata Garam</a>
             </div>
 
             <div class="col-lg-3 col-md-12">
                 <h6 class="text-white fw-bold mb-3">Teknologi Web GIS</h6>
-                <p class="text-secondary small mb-2">Dibangun untuk Tugas Semester 5 — Manajemen Web GIS.</p>
+                <p class="text-secondary small mb-2">Tugas Akademik S1 Sistem Informasi — Manajemen Web GIS.</p>
                 <div class="d-flex flex-wrap gap-2">
                     <span class="badge bg-dark border border-secondary text-info">Leaflet.js 1.9</span>
-                    <span class="badge bg-dark border border-secondary text-light">OpenStreetMap</span>
+                    <span class="badge bg-dark border border-secondary text-light">OpenStreetMap & Esri</span>
                     <span class="badge bg-dark border border-secondary text-warning">PHP <?= PHP_MAJOR_VERSION . '.' . PHP_MINOR_VERSION ?></span>
-                    <span class="badge bg-dark border border-secondary text-primary">MySQL / SQLite</span>
-                    <span class="badge bg-dark border border-secondary text-danger">Bootstrap 5</span>
+                    <span class="badge bg-dark border border-secondary text-primary">MySQL / SQLite WAL</span>
+                    <span class="badge bg-dark border border-secondary text-danger">Bootstrap 5.3</span>
                 </div>
             </div>
         </div>
 
         <div class="footer-bottom d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
             <div>
-                &copy; <?= date('Y') ?> <strong>Wisata Madura Pantai Jumiang GIS</strong>. Hak Cipta Dilindungi.
+                &copy; <?= date('Y') ?> <strong>BahariGIS Pamekasan</strong> — SIG Wisata Bahari Kabupaten Pamekasan. Hak Cipta Dilindungi.
             </div>
             <div class="text-secondary small">
-                Pokdarwis Dusun Jumiang, Desa Tanjung, Pademawu, Pamekasan, Madura
+                Disporapar Kabupaten Pamekasan & Pokdarwis Pesisir Madura
             </div>
         </div>
     </div>
@@ -72,7 +73,7 @@
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             <div class="modal-header modal-wisata-header border-0 py-3">
                 <h5 class="modal-title font-serif text-white d-flex align-items-center gap-2" id="detailWisataModalLabel">
-                    <i class="bi bi-geo-alt-fill text-warning"></i> Detail Spot Wisata Pantai Jumiang Madura
+                    <i class="bi bi-geo-alt-fill text-warning"></i> Detail Titik Lokasi Wisata Bahari Pamekasan
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
@@ -83,13 +84,13 @@
     </div>
 </div>
 
-<!-- Modal Informasi Tiket Masuk & Retribusi Kawasan Pantai Jumiang -->
+<!-- Modal Informasi Tiket Masuk & Tarif Wisata Bahari Pamekasan -->
 <div class="modal fade" id="modalInfoTiket" tabindex="-1" aria-labelledby="modalInfoTiketLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content border-0 shadow-lg rounded-4 overflow-hidden">
             <div class="modal-header bg-ocean-gradient text-white border-0 py-3">
                 <h5 class="modal-title font-serif d-flex align-items-center gap-2" id="modalInfoTiketLabel">
-                    <i class="bi bi-ticket-perforated-fill text-warning"></i> Rincian Harga Tiket & Tarif Pantai Jumiang
+                    <i class="bi bi-ticket-perforated-fill text-warning"></i> Rincian Tarif Tiket Wisata Bahari Pamekasan
                 </h5>
                 <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
@@ -97,77 +98,72 @@
                 <div class="alert alert-info border-0 rounded-3 d-flex align-items-center gap-3 mb-3">
                     <i class="bi bi-info-circle-fill fs-3 text-primary"></i>
                     <div class="small">
-                        <strong>Tiket Masuk Kawasan Resmi:</strong> Hanya <strong>Rp 5.000 / orang</strong>, sudah mencakup akses ke area <strong>Jumiang Atas</strong> (tebing karang) dan <strong>Jumiang Bawah</strong> (pantai pasir putih).
+                        <strong>Tarif Wisata Bahari Resmi:</strong> Tarif retribusi berkisar antara <strong>Rp 2.000 s/d Rp 5.000 / orang</strong> sesuai ketentuan Pokdarwis dan Dinas Pariwisata Pamekasan.
                     </div>
                 </div>
 
-                <h6 class="fw-bold text-ocean-primary mb-2"><i class="bi bi-card-checklist me-1"></i> Rincian Tarif & Layanan:</h6>
+                <h6 class="fw-bold text-ocean-primary mb-2"><i class="bi bi-card-checklist me-1"></i> Rincian Tarif per Destinasi:</h6>
                 <div class="table-responsive">
                     <table class="table table-bordered table-hover align-middle mb-3 small">
                         <thead class="table-light">
                             <tr>
-                                <th>Kategori / Layanan</th>
-                                <th class="text-end">Tarif</th>
-                                <th>Keterangan</th>
+                                <th>Objek Wisata Bahari</th>
+                                <th>Kecamatan</th>
+                                <th class="text-end">Tarif Tiket</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Tiket Masuk Utama</strong></td>
+                                <td><strong>Pantai Jumiang (Tebing & Pasir)</strong></td>
+                                <td>Pademawu</td>
                                 <td class="text-end text-success fw-bold">Rp 5.000</td>
-                                <td>Per orang (Pokdarwis Desa Tanjung)</td>
                             </tr>
                             <tr>
-                                <td><strong>Parkir Sepeda Motor</strong></td>
-                                <td class="text-end text-primary fw-bold">Rp 3.000</td>
-                                <td>Lahan parkir teduh & aman</td>
+                                <td><strong>Pantai Talang Siring</strong></td>
+                                <td>Larangan</td>
+                                <td class="text-end text-success fw-bold">Rp 5.000</td>
                             </tr>
                             <tr>
-                                <td><strong>Parkir Mobil Pribadi</strong></td>
-                                <td class="text-end text-primary fw-bold">Rp 5.000</td>
-                                <td>Lahan parkir roda empat</td>
+                                <td><strong>Pantai Batu Kerbuy</strong></td>
+                                <td>Pasean (Pantura)</td>
+                                <td class="text-end text-success fw-bold">Rp 5.000</td>
                             </tr>
                             <tr>
-                                <td><strong>Parkir Minibus / Bus</strong></td>
-                                <td class="text-end text-primary fw-bold">Rp 10.000 - Rp 15.000</td>
-                                <td>Rombongan wisatawan</td>
+                                <td><strong>Pantai The Legend Padelegan</strong></td>
+                                <td>Pademawu</td>
+                                <td class="text-end text-success fw-bold">Rp 5.000</td>
                             </tr>
                             <tr>
-                                <td><strong>Kamar Bilas / Toilet</strong></td>
-                                <td class="text-end text-secondary fw-bold">Rp 2.000</td>
-                                <td>Bilas air tawar setelah renang</td>
+                                <td><strong>Ekowisata Mangrove Lembung</strong></td>
+                                <td>Galis</td>
+                                <td class="text-end text-success fw-bold">Rp 3.000</td>
                             </tr>
                             <tr>
-                                <td><strong>Wahana Banana Boat</strong></td>
-                                <td class="text-end text-danger fw-bold">Rp 30.000</td>
-                                <td>Per orang (keliling teluk pesisir)</td>
+                                <td><strong>Pantai & Dermaga Branta</strong></td>
+                                <td>Tlanakan</td>
+                                <td class="text-end text-success fw-bold">Rp 2.000</td>
                             </tr>
                             <tr>
-                                <td><strong>Sewa Perahu Tradisional</strong></td>
-                                <td class="text-end text-danger fw-bold">Rp 20.000</td>
-                                <td>Per orang (tur tebing dari laut)</td>
+                                <td><strong>Eduwisata Garam Bunder</strong></td>
+                                <td>Pademawu</td>
+                                <td class="text-end text-success fw-bold">Rp 5.000</td>
                             </tr>
                             <tr>
-                                <td><strong>Spot Sunset & Ayunan Tebing</strong></td>
-                                <td class="text-end text-success fw-bold">Gratis</td>
-                                <td>Termasuk tiket masuk kawasan</td>
-                            </tr>
-                            <tr>
-                                <td><strong>Gazebo Santai & Mushola</strong></td>
-                                <td class="text-end text-success fw-bold">Gratis</td>
-                                <td>Bebas untuk istirahat & ibadah</td>
+                                <td><strong>Pantai Padelegan</strong></td>
+                                <td>Pademawu</td>
+                                <td class="text-end text-success fw-bold">Rp 3.000</td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
                 <div class="p-3 bg-light rounded-3 text-muted small">
-                    <i class="bi bi-clock-fill text-primary me-1"></i> <strong>Jam Operasional:</strong> Setiap hari pukul <strong>06:00 - 17:30 WIB</strong>.
+                    <i class="bi bi-clock-fill text-primary me-1"></i> <strong>Jam Operasional Umum:</strong> Setiap hari mulai pukul <strong>06:00 - 18:00 WIB</strong>.
                 </div>
             </div>
             <div class="modal-footer border-0 bg-light py-2 px-4">
                 <button type="button" class="btn btn-secondary rounded-pill px-4 btn-sm" data-bs-dismiss="modal">Tutup</button>
-                <a href="index.php#sectionPeta" class="btn btn-primary rounded-pill px-4 btn-sm" data-bs-dismiss="modal">Buka Peta Lokasi</a>
+                <a href="index.php#sectionPeta" class="btn btn-primary rounded-pill px-4 btn-sm" data-bs-dismiss="modal">Buka Peta Spasial</a>
             </div>
         </div>
     </div>
