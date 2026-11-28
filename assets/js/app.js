@@ -13,10 +13,14 @@ document.addEventListener('DOMContentLoaded', function () {
     let baseLayers = {};
     let markerInstances = {}; // Menyimpan referensi marker berdasarkan id_wisata
     let userLocationMarker = null;
+    let routePolylineLayer = null;
+    let routeWaypointMarkers = null;
+    let currentUserCoords = null; // [lat, lng]
 
-    // Titik pusat Kabupaten Pamekasan, Madura
+    // Titik pusat Kabupaten Pamekasan & Arek Lancor (Pusat Kota Pamekasan)
     const PAMEKASAN_CENTER = [-7.1550, 113.5200];
     const PAMEKASAN_DEFAULT_ZOOM = 11;
+    const AREK_LANCOR_COORDS = [-7.1607, 113.4816]; // Monumen Arek Lancor Pamekasan
 
     // 1. Inisialisasi Peta Leaflet (KF-01, KF-05)
     function initMap() {
@@ -191,7 +195,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // 4. Per-Titik Navigator Dropdown Setup
+    // 4. Per-Titik Navigator Dropdown Setup & Route Module Init
     function setupPointNavigator() {
         const selectTitik = document.getElementById('selectTitikLokasi');
         if (!selectTitik) return;
@@ -205,6 +209,20 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
 
+        // Tombol Siklus Titik Sebelumnya / Berikutnya
+        const btnPrev = document.getElementById('btnPrevSpot');
+        const btnNext = document.getElementById('btnNextSpot');
+        if (btnPrev) {
+            btnPrev.addEventListener('click', function () {
+                cycleWisataSpot(-1);
+            });
+        }
+        if (btnNext) {
+            btnNext.addEventListener('click', function () {
+                cycleWisataSpot(1);
+            });
+        }
+
         // Zone filter buttons
         document.querySelectorAll('.zone-pill-btn').forEach(btn => {
             btn.addEventListener('click', function () {
@@ -214,44 +232,456 @@ document.addEventListener('DOMContentLoaded', function () {
                 filterDataByZoneAndCategory();
             });
         });
+
+        // Inisialisasi Modul Rute Jalan Raya
+        setupRouteNavigationModule();
+    }
+
+    function cycleWisataSpot(step) {
+        const selectTitik = document.getElementById('selectTitikLokasi');
+        if (!selectTitik) return;
+
+        const options = Array.from(selectTitik.querySelectorAll('option')).filter(o => parseInt(o.value) > 0);
+        if (options.length === 0) return;
+
+        const currentVal = parseInt(selectTitik.value) || 0;
+        let currentIndex = options.findIndex(o => parseInt(o.value) === currentVal);
+
+        if (currentIndex === -1) {
+            currentIndex = step > 0 ? 0 : options.length - 1;
+        } else {
+            currentIndex = (currentIndex + step + options.length) % options.length;
+        }
+
+        const targetId = parseInt(options[currentIndex].value);
+        selectTitik.value = targetId;
+        window.focusWisataPoint(targetId);
     }
 
     function populatePointDropdown(items) {
         const selectTitik = document.getElementById('selectTitikLokasi');
         if (!selectTitik) return;
 
-        let html = '<option value="0">-- Pilih Titik Lokasi Wisata Bahari Pamekasan (' + items.length + ' Titik Terpetakan) --</option>';
+        let html = '<option value="0">📍 Pilih Titik Lokasi Wisata Bahari Pamekasan (' + items.length + ' Spot)...</option>';
 
         // Kelompokkan berdasarkan zona wilayah
         const groups = {
-            'Pesisir Selatan (Pademawu & Tlanakan)': [],
-            'Pesisir Timur (Larangan & Galis)': [],
-            'Pesisir Utara / Pantura (Pasean)': []
+            '🌊 Pesisir Selatan — Pademawu & Tlanakan': [],
+            '🌿 Pesisir Timur — Larangan & Galis': [],
+            '🪨 Pantura — Pasean': []
         };
 
         items.forEach(item => {
+            const wil = (item.wilayah || '').toLowerCase();
             const alamat = (item.alamat || '').toLowerCase();
-            if (alamat.includes('pasean') || item.id_kategori == 3) {
-                groups['Pesisir Utara / Pantura (Pasean)'].push(item);
-            } else if (alamat.includes('larangan') || alamat.includes('galis')) {
-                groups['Pesisir Timur (Larangan & Galis)'].push(item);
+            if (wil.includes('pantura') || alamat.includes('pasean') || item.id_kategori == 3) {
+                groups['🪨 Pantura — Pasean'].push(item);
+            } else if (wil.includes('timur') || alamat.includes('larangan') || alamat.includes('galis')) {
+                groups['🌿 Pesisir Timur — Larangan & Galis'].push(item);
             } else {
-                groups['Pesisir Selatan (Pademawu & Tlanakan)'].push(item);
+                groups['🌊 Pesisir Selatan — Pademawu & Tlanakan'].push(item);
             }
         });
 
+        let counter = 1;
         for (const [zoneName, spotList] of Object.entries(groups)) {
             if (spotList.length > 0) {
                 html += `<optgroup label="${zoneName} (${spotList.length} Titik)">`;
                 spotList.forEach(spot => {
-                    html += `<option value="${spot.id_wisata}">${spot.nama_wisata} (${spot.nama_kategori})</option>`;
+                    html += `<option value="${spot.id_wisata}">${counter++}. ${spot.nama_wisata}</option>`;
                 });
                 html += `</optgroup>`;
             }
         }
 
         selectTitik.innerHTML = html;
+
+        // Isi juga daftar destinasi pada panel panduan rute
+        populateRouteSelectors(items);
     }
+
+    // -------------------------------------------------------------
+    // MODUL PANDUAN RUTE JALAN RAYA WISATA BAHARI PAMEKASAN
+    // -------------------------------------------------------------
+    function setupRouteNavigationModule() {
+        const btnToggleRoute = document.getElementById('btnToggleRoutePanel');
+        const btnCloseRoute = document.getElementById('btnCloseRoutePanel');
+        const routeOverlay = document.getElementById('routeNavOverlay');
+        const btnCalculate = document.getElementById('btnCalculateRoute');
+        const btnClear = document.getElementById('btnClearRoute');
+
+        if (btnToggleRoute && routeOverlay) {
+            btnToggleRoute.addEventListener('click', function () {
+                routeOverlay.classList.toggle('d-none');
+            });
+        }
+
+        if (btnCloseRoute && routeOverlay) {
+            btnCloseRoute.addEventListener('click', function () {
+                routeOverlay.classList.add('d-none');
+            });
+        }
+
+        if (btnCalculate) {
+            btnCalculate.addEventListener('click', function () {
+                executeSelectedRoute();
+            });
+        }
+
+        if (btnClear) {
+            btnClear.addEventListener('click', function () {
+                clearRouteLayer();
+            });
+        }
+    }
+
+    function populateRouteSelectors(items) {
+        const destSelect = document.getElementById('selectRouteDestination');
+        const originSelect = document.getElementById('selectRouteOrigin');
+        if (!destSelect) return;
+
+        let destHtml = '<option value="">-- Pilih Destinasi Wisata Bahari --</option>';
+        items.forEach(w => {
+            destHtml += `<option value="${w.id_wisata}">${w.nama_wisata} (${w.wilayah || 'Pamekasan'})</option>`;
+        });
+        destSelect.innerHTML = destHtml;
+
+        if (originSelect) {
+            let optGroup = originSelect.querySelector('optgroup');
+            if (!optGroup) {
+                optGroup = document.createElement('optgroup');
+                optGroup.label = 'Atau Berangkat dari Titik Wisata Bahari:';
+                originSelect.appendChild(optGroup);
+            }
+            let originSpotsHtml = '';
+            items.forEach(w => {
+                originSpotsHtml += `<option value="spot_${w.id_wisata}">${w.nama_wisata}</option>`;
+            });
+            optGroup.innerHTML = originSpotsHtml;
+        }
+    }
+
+    function executeSelectedRoute() {
+        const originSelect = document.getElementById('selectRouteOrigin');
+        const destSelect = document.getElementById('selectRouteDestination');
+        if (!originSelect || !destSelect) return;
+
+        const destId = parseInt(destSelect.value);
+        if (!destId) {
+            alert('Silakan pilih destinasi tujuan wisata bahari terlebih dahulu.');
+            return;
+        }
+
+        const allItems = window.masterWisataData || currentData || [];
+        const destItem = allItems.find(w => w.id_wisata == destId);
+        if (!destItem || !destItem.latitude || !destItem.longitude) {
+            alert('Koordinat destinasi tidak valid.');
+            return;
+        }
+
+        const originVal = originSelect.value;
+        if (originVal === 'gps') {
+            if (currentUserCoords) {
+                drawRoadRouteBetweenPoints(
+                    currentUserCoords[0], currentUserCoords[1],
+                    destItem.latitude, destItem.longitude,
+                    'Lokasi Anda Saat Ini (GPS)', destItem.nama_wisata
+                );
+            } else if (navigator.geolocation) {
+                const btnCalc = document.getElementById('btnCalculateRoute');
+                if (btnCalc) btnCalc.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Mendeteksi GPS...';
+                navigator.geolocation.getCurrentPosition(
+                    function (pos) {
+                        currentUserCoords = [pos.coords.latitude, pos.coords.longitude];
+                        drawRoadRouteBetweenPoints(
+                            currentUserCoords[0], currentUserCoords[1],
+                            destItem.latitude, destItem.longitude,
+                            'Lokasi Anda Saat Ini (GPS)', destItem.nama_wisata
+                        );
+                    },
+                    function () {
+                        // Fallback ke Arek Lancor jika GPS ditolak/gagal
+                        alert('Akses GPS tidak tersedia. Rute diarahkan dari Pusat Kota Pamekasan (Arek Lancor).');
+                        drawRoadRouteBetweenPoints(
+                            AREK_LANCOR_COORDS[0], AREK_LANCOR_COORDS[1],
+                            destItem.latitude, destItem.longitude,
+                            'Pusat Kota Pamekasan (Arek Lancor)', destItem.nama_wisata
+                        );
+                    },
+                    { enableHighAccuracy: true, timeout: 6000 }
+                );
+            } else {
+                drawRoadRouteBetweenPoints(
+                    AREK_LANCOR_COORDS[0], AREK_LANCOR_COORDS[1],
+                    destItem.latitude, destItem.longitude,
+                    'Pusat Kota Pamekasan (Arek Lancor)', destItem.nama_wisata
+                );
+            }
+        } else if (originVal.startsWith('spot_')) {
+            const originSpotId = parseInt(originVal.replace('spot_', ''));
+            const originItem = allItems.find(w => w.id_wisata == originSpotId);
+            if (!originItem) {
+                alert('Titik asal wisata tidak ditemukan.');
+                return;
+            }
+            drawRoadRouteBetweenPoints(
+                originItem.latitude, originItem.longitude,
+                destItem.latitude, destItem.longitude,
+                originItem.nama_wisata, destItem.nama_wisata
+            );
+        } else {
+            // Default: Arek Lancor / Alun-alun
+            drawRoadRouteBetweenPoints(
+                AREK_LANCOR_COORDS[0], AREK_LANCOR_COORDS[1],
+                destItem.latitude, destItem.longitude,
+                'Pusat Kota Pamekasan (Arek Lancor)', destItem.nama_wisata
+            );
+        }
+    }
+
+    function clearRouteLayer() {
+        if (routePolylineLayer && map) {
+            map.removeLayer(routePolylineLayer);
+            routePolylineLayer = null;
+        }
+        if (routeWaypointMarkers && map) {
+            map.removeLayer(routeWaypointMarkers);
+            routeWaypointMarkers = null;
+        }
+        const resultBox = document.getElementById('routeResultBox');
+        if (resultBox) resultBox.classList.add('d-none');
+    }
+
+    function drawRoadRouteBetweenPoints(startLat, startLng, destLat, destLng, startLabel, destLabel) {
+        clearRouteLayer();
+
+        const btnCalc = document.getElementById('btnCalculateRoute');
+        if (btnCalc) btnCalc.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Mengkalkulasi Rute...';
+
+        // Panggil OSRM API Driving Service (Jalan Raya)
+        const osrmUrl = `https://router.project-osrm.org/route/v1/driving/${startLng},${startLat};${destLng},${destLat}?overview=full&geometries=geojson`;
+
+        fetch(osrmUrl)
+            .then(res => res.json())
+            .then(data => {
+                if (btnCalc) btnCalc.innerHTML = '<i class="bi bi-play-circle-fill me-1"></i> Tampilkan Rute Jalan';
+
+                if (data.code === 'Ok' && data.routes && data.routes.length > 0) {
+                    const route = data.routes[0];
+                    renderGeoJsonRoute(route.geometry.coordinates, route.distance, route.duration, startLat, startLng, destLat, destLng, startLabel, destLabel);
+                } else {
+                    renderFallbackRoute(startLat, startLng, destLat, destLng, startLabel, destLabel);
+                }
+            })
+            .catch(err => {
+                console.warn('OSRM routing API fallback:', err);
+                if (btnCalc) btnCalc.innerHTML = '<i class="bi bi-play-circle-fill me-1"></i> Tampilkan Rute Jalan';
+                renderFallbackRoute(startLat, startLng, destLat, destLng, startLabel, destLabel);
+            });
+    }
+
+    function renderGeoJsonRoute(coords, distanceMeters, durationSecs, startLat, startLng, destLat, destLng, startLabel, destLabel) {
+        if (!map) return;
+
+        // Ubah urutan [lng, lat] GeoJSON ke [lat, lng] Leaflet
+        const latlngs = coords.map(c => [c[1], c[0]]);
+
+        const outerGlow = L.polyline(latlngs, {
+            color: '#0369a1',
+            weight: 7,
+            opacity: 0.75,
+            lineCap: 'round',
+            lineJoin: 'round'
+        });
+
+        const innerLine = L.polyline(latlngs, {
+            color: '#38bdf8',
+            weight: 3.5,
+            opacity: 1,
+            lineCap: 'round',
+            lineJoin: 'round'
+        });
+
+        routePolylineLayer = L.featureGroup([outerGlow, innerLine]).addTo(map);
+
+        addWaypointMarkers(startLat, startLng, destLat, destLng, startLabel, destLabel);
+
+        const distKm = (distanceMeters / 1000).toFixed(1);
+        const durMin = Math.max(1, Math.round(durationSecs / 60));
+
+        showRouteResultInfo(distKm, durMin, startLat, startLng, destLat, destLng, startLabel, destLabel);
+
+        map.fitBounds(routePolylineLayer.getBounds().pad(0.18), { maxZoom: 15 });
+    }
+
+    function renderFallbackRoute(startLat, startLng, destLat, destLng, startLabel, destLabel) {
+        if (!map) return;
+
+        const distKm = calculateDistance(startLat, startLng, destLat, destLng);
+        // Estimasi kecepatan berkendara rata-rata 40 km/jam di jalur pantai
+        const durMin = Math.max(1, Math.round((distKm / 40) * 60));
+
+        const polyline = L.polyline([
+            [startLat, startLng],
+            [destLat, destLng]
+        ], {
+            color: '#0284c7',
+            weight: 4,
+            dashArray: '8, 8',
+            opacity: 0.9
+        });
+
+        routePolylineLayer = L.featureGroup([polyline]).addTo(map);
+
+        addWaypointMarkers(startLat, startLng, destLat, destLng, startLabel, destLabel);
+
+        showRouteResultInfo(distKm.toFixed(1), durMin, startLat, startLng, destLat, destLng, startLabel, destLabel);
+
+        map.fitBounds(routePolylineLayer.getBounds().pad(0.2), { maxZoom: 15 });
+    }
+
+    function addWaypointMarkers(startLat, startLng, destLat, destLng, startLabel, destLabel) {
+        if (!map) return;
+
+        const startPinHtml = `
+            <div style="background: #10b981; color: white; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 2px solid white; box-shadow: 0 3px 8px rgba(0,0,0,0.3); font-size: 13px;">
+                <i class="bi bi-geo-alt-fill"></i>
+            </div>
+        `;
+        const destPinHtml = `
+            <div style="background: #ef4444; color: white; border-radius: 50%; width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 2px solid white; box-shadow: 0 3px 8px rgba(0,0,0,0.3); font-size: 14px;">
+                <i class="bi bi-flag-fill"></i>
+            </div>
+        `;
+
+        const startMarker = L.marker([startLat, startLng], {
+            icon: L.divIcon({ html: startPinHtml, className: 'start-route-pin', iconSize: [28, 28], iconAnchor: [14, 28] })
+        }).bindPopup(`<b>Titik Awal:</b><br>${startLabel}`);
+
+        const destMarker = L.marker([destLat, destLng], {
+            icon: L.divIcon({ html: destPinHtml, className: 'dest-route-pin', iconSize: [30, 30], iconAnchor: [15, 30] })
+        }).bindPopup(`<b>Destinasi Tujuan:</b><br>${destLabel}`);
+
+        routeWaypointMarkers = L.featureGroup([startMarker, destMarker]).addTo(map);
+    }
+
+    function showRouteResultInfo(distKm, durMin, startLat, startLng, destLat, destLng, startLabel, destLabel) {
+        const resultBox = document.getElementById('routeResultBox');
+        const distBadge = document.getElementById('routeDistanceBadge');
+        const durBadge = document.getElementById('routeDurationBadge');
+        const summaryText = document.getElementById('routeSummaryText');
+        const btnGmaps = document.getElementById('btnExternalGmapsRoute');
+
+        if (distBadge) distBadge.innerHTML = `<i class="bi bi-speedometer2 me-1"></i>${distKm} km`;
+        if (durBadge) durBadge.innerHTML = `<i class="bi bi-clock-history me-1"></i>${durMin} Menit (Mobil/Motor)`;
+        if (summaryText) summaryText.innerHTML = `Rute dari <strong>${startLabel}</strong> menuju <strong>${destLabel}</strong>`;
+
+        if (btnGmaps) {
+            btnGmaps.href = `https://www.google.com/maps/dir/?api=1&origin=${startLat},${startLng}&destination=${destLat},${destLng}&travelmode=driving`;
+        }
+
+        if (resultBox) resultBox.classList.remove('d-none');
+    }
+
+    // 1-Klik Rute Langsung dari Popup Marker
+    window.calculateDirectRouteTo = function (idWisata) {
+        const allItems = window.masterWisataData || currentData || [];
+        const item = allItems.find(w => w.id_wisata == idWisata);
+        if (!item || !item.latitude || !item.longitude) return;
+
+        // Buka panel rute
+        const routeOverlay = document.getElementById('routeNavOverlay');
+        if (routeOverlay) routeOverlay.classList.remove('d-none');
+
+        // Pilih destinasi di select
+        const destSelect = document.getElementById('selectRouteDestination');
+        if (destSelect) destSelect.value = idWisata;
+
+        // Hitung rute langsung
+        executeSelectedRoute();
+    };
+
+    // 1-Klik Preset Tur Wisata Bahari Pamekasan
+    window.loadPresetTourRoute = function (zone) {
+        clearRouteLayer();
+        const allItems = window.masterWisataData || currentData || [];
+
+        let waypoints = [];
+        let tourTitle = '';
+
+        if (zone === 'selatan') {
+            tourTitle = 'Jelajah Pesisir Selatan Pamekasan';
+            waypoints = [
+                { name: 'Pusat Kota Pamekasan (Arek Lancor)', lat: AREK_LANCOR_COORDS[0], lng: AREK_LANCOR_COORDS[1] },
+                { name: 'Pantai & Dermaga Branta', lat: -7.2172680, lng: 113.4378290 },
+                { name: 'Eduwisata Garam Bunder', lat: -7.2052000, lng: 113.5186000 },
+                { name: 'Pantai The Legend Padelegan', lat: -7.2389322, lng: 113.5307488 },
+                { name: 'Pantai Jumiang', lat: -7.2335225, lng: 113.5492742 }
+            ];
+        } else if (zone === 'timur') {
+            tourTitle = 'Jelajah Pesisir Timur Pamekasan';
+            waypoints = [
+                { name: 'Pusat Kota Pamekasan (Arek Lancor)', lat: AREK_LANCOR_COORDS[0], lng: AREK_LANCOR_COORDS[1] },
+                { name: 'Ekowisata Mangrove Lembung', lat: -7.1650476, lng: 113.5737476 },
+                { name: 'Pantai Talang Siring', lat: -7.1384095, lng: 113.5894057 }
+            ];
+        } else if (zone === 'pantura') {
+            tourTitle = 'Ekspedisi Pantura Madura';
+            waypoints = [
+                { name: 'Pusat Kota Pamekasan (Arek Lancor)', lat: AREK_LANCOR_COORDS[0], lng: AREK_LANCOR_COORDS[1] },
+                { name: 'Pantai Batu Kerbuy Pantura', lat: -6.9005700, lng: 113.5995100 }
+            ];
+        }
+
+        // Buka panel rute
+        const routeOverlay = document.getElementById('routeNavOverlay');
+        if (routeOverlay) routeOverlay.classList.remove('d-none');
+
+        // Bentuk koordinat OSRM
+        const coordsStr = waypoints.map(w => `${w.lng},${w.lat}`).join(';');
+        const osrmTourUrl = `https://router.project-osrm.org/route/v1/driving/${coordsStr}?overview=full&geometries=geojson`;
+
+        fetch(osrmTourUrl)
+            .then(res => res.json())
+            .then(data => {
+                if (data.code === 'Ok' && data.routes && data.routes.length > 0) {
+                    const route = data.routes[0];
+                    const latlngs = route.geometry.coordinates.map(c => [c[1], c[0]]);
+                    
+                    const outerGlow = L.polyline(latlngs, { color: '#0369a1', weight: 8, opacity: 0.75, lineCap: 'round', lineJoin: 'round' });
+                    const innerLine = L.polyline(latlngs, { color: '#38bdf8', weight: 4, opacity: 1, lineCap: 'round', lineJoin: 'round' });
+                    routePolylineLayer = L.featureGroup([outerGlow, innerLine]).addTo(map);
+
+                    // Beri penanda untuk setiap perhentian tur
+                    const markers = [];
+                    waypoints.forEach((wp, idx) => {
+                        const mHtml = `
+                            <div style="background: ${idx === 0 ? '#10b981' : (idx === waypoints.length-1 ? '#ef4444' : '#0284c7')}; color: white; border-radius: 50%; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 2px solid white; box-shadow: 0 3px 8px rgba(0,0,0,0.3); font-size: 12px;">
+                                ${idx + 1}
+                            </div>
+                        `;
+                        const m = L.marker([wp.lat, wp.lng], {
+                            icon: L.divIcon({ html: mHtml, className: 'tour-stop-pin', iconSize: [28, 28], iconAnchor: [14, 14] })
+                        }).bindPopup(`<b>Stop ${idx + 1}:</b><br>${wp.name}`);
+                        markers.push(m);
+                    });
+                    routeWaypointMarkers = L.featureGroup(markers).addTo(map);
+
+                    const distKm = (route.distance / 1000).toFixed(1);
+                    const durMin = Math.round(route.duration / 60);
+
+                    showRouteResultInfo(distKm, durMin, waypoints[0].lat, waypoints[0].lng, waypoints[waypoints.length-1].lat, waypoints[waypoints.length-1].lng, waypoints[0].name, `${tourTitle} (${waypoints.length} Titik)`);
+                    map.fitBounds(routePolylineLayer.getBounds().pad(0.18));
+                }
+            })
+            .catch(() => {
+                // Fallback jika offline
+                const latlngs = waypoints.map(w => [w.lat, w.lng]);
+                const poly = L.polyline(latlngs, { color: '#0284c7', weight: 4, dashArray: '6, 6' });
+                routePolylineLayer = L.featureGroup([poly]).addTo(map);
+                map.fitBounds(routePolylineLayer.getBounds().pad(0.2));
+            });
+    };
 
     function resetMapView() {
         if (!map) return;
@@ -580,12 +1010,15 @@ document.addEventListener('DOMContentLoaded', function () {
                             <span><i class="bi bi-clock me-1"></i>${item.jam_operasional || '06:00 - 17:30 WIB'}</span>
                             <code>${parseFloat(item.latitude).toFixed(4)}, ${parseFloat(item.longitude).toFixed(4)}</code>
                         </div>
-                        <div class="popup-actions">
-                            <button onclick="window.viewDetailWisata(${item.id_wisata})" class="btn-popup-detail">
-                                <i class="bi bi-info-circle me-1"></i> Detail Titik
+                        <div class="popup-actions d-flex gap-1 align-items-center">
+                            <button onclick="window.viewDetailWisata(${item.id_wisata})" class="btn-popup-detail flex-grow-1">
+                                <i class="bi bi-info-circle me-1"></i> Detail
+                            </button>
+                            <button onclick="window.calculateDirectRouteTo(${item.id_wisata})" class="btn-popup-route flex-grow-1" title="Panduan Rute Jalan Raya WebGIS">
+                                <i class="bi bi-sign-turn-right-fill text-warning me-1"></i> Rute
                             </button>
                             <a href="${item.google_maps_url}" target="_blank" rel="noopener" class="btn-popup-direction" title="Buka Petunjuk Arah Google Maps">
-                                <i class="bi bi-sign-turn-right-fill text-primary"></i>
+                                <i class="bi bi-map-fill text-primary"></i>
                             </a>
                         </div>
                     </div>
@@ -647,8 +1080,11 @@ document.addEventListener('DOMContentLoaded', function () {
                                 <button onclick="window.focusWisataPoint(${item.id_wisata})" class="btn-card-map" title="Fokuskan Titik di Peta">
                                     <i class="bi bi-pin-map-fill"></i>
                                 </button>
-                                <a href="${item.google_maps_url}" target="_blank" rel="noopener" class="btn-card-map text-success" title="Petunjuk Arah Navigasi">
+                                <button onclick="window.calculateDirectRouteTo(${item.id_wisata})" class="btn-card-map text-warning" title="Buka Panduan Rute WebGIS">
                                     <i class="bi bi-sign-turn-right-fill"></i>
+                                </button>
+                                <a href="${item.google_maps_url}" target="_blank" rel="noopener" class="btn-card-map text-success" title="Petunjuk Arah Google Maps">
+                                    <i class="bi bi-geo-alt-fill"></i>
                                 </a>
                             </div>
                         </div>
@@ -805,10 +1241,13 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 <div class="d-flex gap-2 mt-4 pt-3 border-top flex-wrap">
                     <button type="button" class="btn btn-warning rounded-pill px-4 text-dark fw-bold" onclick="bootstrap.Modal.getInstance(document.getElementById('detailWisataModal')).hide(); window.focusWisataPoint(${w.id_wisata});">
-                        <i class="bi bi-pin-map-fill me-1"></i> Tampilkan Titik di Peta
+                        <i class="bi bi-pin-map-fill me-1"></i> Titik di Peta
                     </button>
-                    <a href="${w.google_maps_url || 'https://www.google.com/maps/dir/?api=1&destination=' + w.latitude + ',' + w.longitude}" target="_blank" rel="noopener" class="btn btn-primary rounded-pill px-4 flex-grow-1">
-                        <i class="bi bi-sign-turn-right-fill me-1"></i> Rute Navigasi Google Maps
+                    <button type="button" class="btn btn-ocean-primary rounded-pill px-4 text-white" onclick="bootstrap.Modal.getInstance(document.getElementById('detailWisataModal')).hide(); window.calculateDirectRouteTo(${w.id_wisata});">
+                        <i class="bi bi-sign-turn-right-fill text-warning me-1"></i> Rute WebGIS
+                    </button>
+                    <a href="${w.google_maps_url || 'https://www.google.com/maps/dir/?api=1&destination=' + w.latitude + ',' + w.longitude}" target="_blank" rel="noopener" class="btn btn-outline-primary rounded-pill px-3 flex-grow-1">
+                        <i class="bi bi-geo-alt me-1"></i> Google Maps
                     </a>
                     <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">
                         Tutup

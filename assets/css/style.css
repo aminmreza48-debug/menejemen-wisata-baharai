@@ -1031,3 +1031,95 @@ h1, h2, h3, .font-serif {
     height: 190px;
   }
 }
+
+/* -------------------------------------------------------------
+   Route Navigation Panel (Interactive Road Routing)
+   ------------------------------------------------------------- */
+.btn-ocean-route {
+  background: linear-gradient(135deg, var(--ocean-700), var(--ocean-900));
+  color: #ffffff;
+  border: 1px solid var(--ocean-600);
+  transition: var(--transition);
+}
+.btn-ocean-route:hover {
+  background: linear-gradient(135deg, var(--ocean-600), var(--ocean-800));
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(15, 76, 129, 0.3);
+}
+
+.route-nav-overlay {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 360px;
+  max-width: calc(100% - 28px);
+  max-height: calc(100% - 28px);
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(16px);
+  border: 1.5px solid rgba(15, 76, 129, 0.2);
+  border-radius: var(--radius-md);
+  z-index: 800;
+  box-shadow: 0 12px 36px rgba(4, 28, 50, 0.25);
+  animation: fadeInRight 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.route-nav-header {
+  background: linear-gradient(135deg, #072a48 0%, #0f4c81 100%);
+  color: #ffffff;
+  border-top-left-radius: calc(var(--radius-md) - 1px);
+  border-top-right-radius: calc(var(--radius-md) - 1px);
+}
+
+.route-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 4px;
+}
+.origin-dot {
+  background-color: #10b981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+}
+.destination-dot {
+  background-color: #ef4444;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.25);
+}
+
+.btn-popup-route {
+  background: linear-gradient(135deg, #0f4c81, #0284c7);
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  padding: 5px 11px;
+  font-size: 0.77rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  transition: var(--transition);
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-popup-route:hover {
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Pulsing route line animation */
+.animated-route-line {
+  stroke-dasharray: 8, 8;
+  animation: routeDash 1.2s linear infinite;
+}
+@keyframes routeDash {
+  to {
+    stroke-dashoffset: -16;
+  }
+}

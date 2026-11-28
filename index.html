@@ -169,32 +169,49 @@
 
     <!-- Bilah Navigasi Per-Titik Lokasi Cepat (Point Navigator Bar) -->
     <div class="point-navigator-box">
-        <div class="row g-3 align-items-center">
-            <div class="col-md-6 col-lg-5">
-                <div class="d-flex align-items-center gap-2">
-                    <i class="bi bi-compass-fill text-primary fs-5"></i>
-                    <select id="selectTitikLokasi" class="form-select select-titik-bahari shadow-none">
-                        <option value="0">Memuat titik wisata bahari...</option>
+        <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+            <!-- Pilihan Titik Lokasi & Tombol Siklus Titik (Kiri) -->
+            <div class="d-flex align-items-center gap-2 flex-grow-1" style="max-width: 580px;">
+                <span class="badge bg-primary bg-opacity-10 text-primary p-2 rounded-circle flex-shrink-0" title="Navigasi Spasial Per-Titik">
+                    <i class="bi bi-compass-fill fs-5"></i>
+                </span>
+                <div class="flex-grow-1 position-relative" style="min-width: 0;">
+                    <select id="selectTitikLokasi" class="form-select select-titik-bahari shadow-sm text-truncate">
+                        <option value="0">📍 Pilih Titik Lokasi Wisata Bahari Pamekasan...</option>
                     </select>
                 </div>
+                <!-- Tombol Siklus Titik Prev / Next -->
+                <div class="btn-group btn-group-sm flex-shrink-0" role="group" aria-label="Siklus Titik Lokasi">
+                    <button type="button" class="btn btn-outline-primary px-2" id="btnPrevSpot" title="Spot Sebelumnya">
+                        <i class="bi bi-chevron-left"></i>
+                    </button>
+                    <button type="button" class="btn btn-outline-primary px-2" id="btnNextSpot" title="Spot Berikutnya">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
             </div>
-            <div class="col-md-6 col-lg-7">
-                <div class="d-flex align-items-center justify-content-md-end gap-2 flex-wrap">
-                    <span class="small fw-semibold text-muted d-none d-sm-inline"><i class="bi bi-funnel me-1"></i>Filter Wilayah:</span>
-                    <div class="zone-filter-container">
-                        <button type="button" class="zone-pill-btn active" data-zone="all">
-                            Semua Wilayah
-                        </button>
-                        <button type="button" class="zone-pill-btn" data-zone="selatan">
-                            Pesisir Selatan
-                        </button>
-                        <button type="button" class="zone-pill-btn" data-zone="timur">
-                            Pesisir Timur
-                        </button>
-                        <button type="button" class="zone-pill-btn" data-zone="pantura">
-                            Pantura (Pasean)
-                        </button>
-                    </div>
+
+            <!-- Tombol Panduan Rute & Filter Wilayah (Kanan) -->
+            <div class="d-flex align-items-center gap-2 flex-wrap justify-content-lg-end">
+                <!-- Tombol Buka Panel Panduan Rute -->
+                <button type="button" class="btn btn-sm btn-ocean-route rounded-pill px-3 shadow-sm fw-semibold" id="btnToggleRoutePanel">
+                    <i class="bi bi-signpost-2-fill text-warning me-1"></i> Panduan Rute
+                </button>
+
+                <!-- Filter Wilayah Pills -->
+                <div class="zone-filter-container">
+                    <button type="button" class="zone-pill-btn active" data-zone="all">
+                        Semua Wilayah
+                    </button>
+                    <button type="button" class="zone-pill-btn" data-zone="selatan">
+                        Pesisir Selatan
+                    </button>
+                    <button type="button" class="zone-pill-btn" data-zone="timur">
+                        Pesisir Timur
+                    </button>
+                    <button type="button" class="zone-pill-btn" data-zone="pantura">
+                        Pantura (Pasean)
+                    </button>
                 </div>
             </div>
         </div>
@@ -203,6 +220,87 @@
     <!-- Map Canvas Container -->
     <div class="map-wrapper">
         <div id="mapWisata"></div>
+
+        <!-- Panel Terapung Panduan Rute Jalan Raya (Floating Route Navigation Panel) -->
+        <div id="routeNavOverlay" class="route-nav-overlay shadow-lg d-none">
+            <div class="route-nav-header d-flex justify-content-between align-items-center p-3">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="bi bi-signpost-split-fill text-warning fs-5"></i>
+                    <div>
+                        <h6 class="fw-bold mb-0 text-white">Panduan Rute Wisata Bahari</h6>
+                        <small class="text-white-50" style="font-size: 0.72rem;">Navigasi Rute Jalan Raya Kab. Pamekasan</small>
+                    </div>
+                </div>
+                <button type="button" class="btn-close btn-close-white" id="btnCloseRoutePanel" aria-label="Tutup"></button>
+            </div>
+
+            <div class="route-nav-body p-3">
+                <!-- Pilihan Titik Asal (Titik Keberangkatan) -->
+                <div class="mb-2">
+                    <label class="form-label small fw-semibold text-muted mb-1 d-flex align-items-center gap-1">
+                        <span class="route-dot origin-dot"></span> Titik Keberangkatan (Asal):
+                    </label>
+                    <select id="selectRouteOrigin" class="form-select form-select-sm bg-light">
+                        <option value="gps">📡 Posisi Anda Saat Ini (Deteksi GPS)</option>
+                        <option value="alun-alun" selected>🏛️ Pusat Kota Pamekasan (Arek Lancor / Alun-Alun)</option>
+                    </select>
+                </div>
+
+                <!-- Pilihan Titik Tujuan (Wisata Bahari) -->
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold text-muted mb-1 d-flex align-items-center gap-1">
+                        <span class="route-dot destination-dot"></span> Destinasi Tujuan Wisata Bahari:
+                    </label>
+                    <select id="selectRouteDestination" class="form-select form-select-sm bg-light">
+                        <option value="">-- Pilih Destinasi Wisata Bahari --</option>
+                    </select>
+                </div>
+
+                <!-- Tur Rute Tematik Pesisir (1-Klik Jelajah) -->
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold text-muted mb-1">Jelajah Rute Tematik Pesisir (1-Klik):</label>
+                    <div class="d-flex gap-1 flex-wrap">
+                        <button type="button" class="btn btn-xs btn-outline-primary rounded-pill py-1 px-2" style="font-size: 0.73rem;" onclick="window.loadPresetTourRoute('selatan')">
+                            🌊 Tur Pesisir Selatan
+                        </button>
+                        <button type="button" class="btn btn-xs btn-outline-success rounded-pill py-1 px-2" style="font-size: 0.73rem;" onclick="window.loadPresetTourRoute('timur')">
+                            🌿 Tur Pesisir Timur
+                        </button>
+                        <button type="button" class="btn btn-xs btn-outline-purple rounded-pill py-1 px-2" style="font-size: 0.73rem; border-color: #7c3aed; color: #7c3aed;" onclick="window.loadPresetTourRoute('pantura')">
+                            🪨 Ekspedisi Pantura
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Tombol Eksekusi & Clear Rute -->
+                <div class="d-flex gap-2 mb-2">
+                    <button type="button" id="btnCalculateRoute" class="btn btn-primary btn-sm rounded-pill flex-grow-1 fw-semibold shadow-sm">
+                        <i class="bi bi-play-circle-fill me-1"></i> Tampilkan Rute Jalan
+                    </button>
+                    <button type="button" id="btnClearRoute" class="btn btn-outline-danger btn-sm rounded-pill px-3" title="Hapus Rute">
+                        <i class="bi bi-trash"></i>
+                    </button>
+                </div>
+
+                <!-- Hasil Informasi Rute (Jarak, Waktu, Link Google Maps) -->
+                <div id="routeResultBox" class="route-result-box d-none mt-2 p-2 bg-light rounded-3 border">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="badge bg-success bg-opacity-10 text-success fw-bold" id="routeDistanceBadge">
+                            <i class="bi bi-speedometer2 me-1"></i>0 km
+                        </span>
+                        <span class="badge bg-primary bg-opacity-10 text-primary fw-bold" id="routeDurationBadge">
+                            <i class="bi bi-clock-history me-1"></i>0 menit
+                        </span>
+                    </div>
+                    <div class="small text-muted mb-2" id="routeSummaryText" style="font-size: 0.78rem;">
+                        Melalui jaringan jalan raya utama Kabupaten Pamekasan.
+                    </div>
+                    <a id="btnExternalGmapsRoute" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-success rounded-pill w-100 fw-semibold" style="font-size: 0.78rem;">
+                        <i class="bi bi-google me-1"></i> Buka Navigasi Suara di Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
 
         <!-- Floating Controls Inside Map -->
         <div class="map-floating-overlay">
@@ -498,7 +596,7 @@
 <!-- JavaScript Dependencies -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="assets/js/app.js?v=1795838732"></script>
+<script src="assets/js/app.js?v=1795840730"></script>
 
 </body>
 </html>
@@ -697,7 +795,7 @@
 <!-- JavaScript Dependencies -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="assets/js/app.js?v=1795838732"></script>
+<script src="assets/js/app.js?v=1795840730"></script>
 
 </body>
 </html>
