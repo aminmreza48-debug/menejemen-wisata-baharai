@@ -8,7 +8,15 @@ include __DIR__ . '/includes/header.php';
 <section class="bg-ocean-primary text-white py-5">
     <div class="container text-center">
         <h2 class="font-serif fw-bold mb-2">Tentang SIG Wisata Madura Pantai Jumiang</h2>
-        <p class="text-white-50 mb-0">Dokumentasi Perancangan Sistem Informasi Geografis Kawasan Pantai Jumiang Pamekasan — Semester 5</p>
+        <p class="text-white-50 mb-3">Dokumentasi Perancangan Sistem Informasi Geografis Kawasan Pantai Jumiang Pamekasan — Semester 5</p>
+        <div class="d-flex justify-content-center gap-2 flex-wrap">
+            <a href="https://github.com/aminmreza48-debug/menejemen-wisata-baharai/blob/main/docs/PERANCANGAN_SISTEM_WEBGIS_BAHARI.md" target="_blank" rel="noopener noreferrer" class="btn btn-warning btn-sm fw-bold rounded-pill px-4 shadow-sm text-dark">
+                <i class="bi bi-file-earmark-richtext-fill me-1 text-dark"></i> Buka Dokumen SDD Lengkap (9 Bab)
+            </a>
+            <a href="https://github.com/aminmreza48-debug/menejemen-wisata-baharai" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light btn-sm rounded-pill px-3">
+                <i class="bi bi-github me-1"></i> Repositori GitHub
+            </a>
+        </div>
     </div>
 </section>
 
@@ -25,6 +33,10 @@ include __DIR__ . '/includes/header.php';
                     <a href="#dfd" class="nav-link text-dark py-2 px-3 small rounded-3 hover-bg-light">4. Aliran Data (DFD)</a>
                     <a href="#aturan-bisnis" class="nav-link text-dark py-2 px-3 small rounded-3 hover-bg-light">5. Aturan Bisnis (BR)</a>
                     <a href="#teknologi" class="nav-link text-dark py-2 px-3 small rounded-3 hover-bg-light">6. Spesifikasi Teknologi</a>
+                    <hr class="my-2">
+                    <a href="https://github.com/aminmreza48-debug/menejemen-wisata-baharai/blob/main/docs/PERANCANGAN_SISTEM_WEBGIS_BAHARI.md" target="_blank" rel="noopener noreferrer" class="nav-link text-primary py-2 px-3 small rounded-3 bg-primary bg-opacity-10 fw-semibold">
+                        <i class="bi bi-box-arrow-up-right me-1"></i> Buka File SDD (.md)
+                    </a>
                 </div>
             </div>
         </div>
