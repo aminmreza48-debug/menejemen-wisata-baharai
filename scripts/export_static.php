@@ -77,24 +77,28 @@ $pages = [
 
 $clientScriptDaftar = <<<'JS'
 <script>
-// Client-side search and category filtering for static GitHub Pages hosting
+// Client-side search, category, and regional filtering for static GitHub Pages hosting
 document.addEventListener('DOMContentLoaded', function() {
     const urlParams = new URLSearchParams(window.location.search);
     const searchParam = (urlParams.get('search') || '').toLowerCase().trim();
     const katParam = parseInt(urlParams.get('kategori')) || 0;
+    const wilayahParam = (urlParams.get('wilayah') || '').trim();
     const sortParam = urlParams.get('sort') || 'terbaru';
 
     const searchInput = document.querySelector('input[name="search"]');
     const katSelect = document.querySelector('select[name="kategori"]');
+    const wilayahSelect = document.querySelector('select[name="wilayah"]');
     const sortSelect = document.querySelector('select[name="sort"]');
 
     if (searchInput && searchParam) searchInput.value = searchParam;
     if (katSelect && katParam) katSelect.value = katParam;
+    if (wilayahSelect && wilayahParam) wilayahSelect.value = wilayahParam;
     if (sortSelect && sortParam) sortSelect.value = sortParam;
 
     function runFilter() {
         const q = (searchInput ? searchInput.value : '').toLowerCase().trim();
         const k = katSelect ? parseInt(katSelect.value) : 0;
+        const wVal = (wilayahSelect ? wilayahSelect.value : '').toLowerCase().trim();
         const cards = document.querySelectorAll('.card-wisata');
         let visibleCount = 0;
 
@@ -104,6 +108,7 @@ document.addEventListener('DOMContentLoaded', function() {
             const desc = (card.querySelector('.card-wisata-desc')?.textContent || '').toLowerCase();
             const loc = (card.querySelector('.card-wisata-location')?.textContent || '').toLowerCase();
             const categoryText = (card.querySelector('.card-wisata-category')?.textContent || '').toLowerCase();
+            const zoneText = (card.querySelector('.badge-zone-tag')?.textContent || '').toLowerCase();
 
             let matchKeyword = !q || title.includes(q) || desc.includes(q) || loc.includes(q);
             let matchCat = true;
@@ -113,7 +118,18 @@ document.addEventListener('DOMContentLoaded', function() {
                 matchCat = prefix && categoryText.includes(prefix);
             }
 
-            if (matchKeyword && matchCat) {
+            let matchWilayah = true;
+            if (wVal) {
+                if (wVal.includes('pantura')) {
+                    matchWilayah = zoneText.includes('pantura') || loc.includes('pasean');
+                } else if (wVal.includes('timur')) {
+                    matchWilayah = zoneText.includes('timur') || loc.includes('galis') || loc.includes('larangan');
+                } else if (wVal.includes('selatan')) {
+                    matchWilayah = zoneText.includes('selatan') || loc.includes('pademawu') || loc.includes('tlanakan');
+                }
+            }
+
+            if (matchKeyword && matchCat && matchWilayah) {
                 parent.style.display = '';
                 visibleCount++;
             } else {
@@ -125,7 +141,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (countEl) countEl.textContent = visibleCount;
     }
 
-    if (searchParam || katParam) {
+    if (searchParam || katParam || wilayahParam) {
         runFilter();
     }
 
@@ -136,8 +152,9 @@ document.addEventListener('DOMContentLoaded', function() {
             runFilter();
             const q = searchInput ? searchInput.value.trim() : '';
             const k = katSelect ? katSelect.value : 0;
+            const w = wilayahSelect ? wilayahSelect.value : '';
             const s = sortSelect ? sortSelect.value : 'terbaru';
-            const newUrl = 'daftar-wisata.html?search=' + encodeURIComponent(q) + '&kategori=' + k + '&sort=' + s;
+            const newUrl = 'daftar-wisata.html?search=' + encodeURIComponent(q) + '&wilayah=' + encodeURIComponent(w) + '&kategori=' + k + '&sort=' + s;
             window.history.pushState({}, '', newUrl);
         });
     }

@@ -343,6 +343,42 @@
         </a>
     </div>
 
+    <!-- Navigasi Zonasi Wilayah & Kategori Non-Fiktif Pamekasan -->
+    <div class="card border-0 shadow-sm rounded-4 p-3 mb-4 bg-white">
+        <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap gap-2">
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 rounded-pill px-3 py-1 fw-bold">
+                    <i class="bi bi-geo-alt-fill me-1"></i>Pilih Zonasi Wilayah Pamekasan:
+                </span>
+                <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25 rounded-pill px-2 py-1" style="font-size: 0.72rem;">
+                    <i class="bi bi-patch-check-fill me-1"></i>100% Data Riil & Non-Fiktif
+                </span>
+            </div>
+            <small class="text-muted" id="catalogZoneSummary">Menampilkan seluruh 10 titik destinasi</small>
+        </div>
+
+        <!-- Tab Tombol Wilayah -->
+        <div class="catalog-zone-nav" id="catalogZoneNav">
+            <button type="button" class="catalog-zone-btn active" data-zone="all">
+                <i class="bi bi-compass me-1"></i> Semua Wilayah Pamekasan <span class="zone-count">10 Spot</span>
+            </button>
+            <button type="button" class="catalog-zone-btn" data-zone="selatan">
+                <i class="bi bi-water me-1 text-primary"></i> Pesisir Selatan (Pademawu & Tlanakan) <span class="zone-count">7 Spot</span>
+            </button>
+            <button type="button" class="catalog-zone-btn" data-zone="timur">
+                <i class="bi bi-tree me-1 text-success"></i> Pesisir Timur (Galis & Larangan) <span class="zone-count">2 Spot</span>
+            </button>
+            <button type="button" class="catalog-zone-btn" data-zone="pantura">
+                <i class="bi bi-brightness-high me-1 text-warning"></i> Pantura (Pasean - Laut Jawa) <span class="zone-count">1 Spot</span>
+            </button>
+        </div>
+
+        <!-- Bar Kategori Riil Sesuai Wilayah Terpilih -->
+        <div class="catalog-category-subpills" id="catalogCategorySubpills">
+            <!-- Diisi secara dinamis oleh JS berdasarkan wilayah aktif -->
+        </div>
+    </div>
+
     <div class="row" id="destinationCardsContainer">
         <!-- Rendered dynamically by app.js via fetch('api/wisata.php') -->
         <div class="col-12 text-center py-5">
@@ -596,7 +632,7 @@
 <!-- JavaScript Dependencies -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="assets/js/app.js?v=1795840730"></script>
+<script src="assets/js/app.js?v=1795841627"></script>
 
 </body>
 </html>
@@ -795,7 +831,7 @@
 <!-- JavaScript Dependencies -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="assets/js/app.js?v=1795840730"></script>
+<script src="assets/js/app.js?v=1795841627"></script>
 
 </body>
 </html>

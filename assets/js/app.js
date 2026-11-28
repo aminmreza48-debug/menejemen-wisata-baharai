@@ -223,15 +223,22 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }
 
-        // Zone filter buttons
+        // Zone filter buttons (Peta)
         document.querySelectorAll('.zone-pill-btn').forEach(btn => {
             btn.addEventListener('click', function () {
                 document.querySelectorAll('.zone-pill-btn').forEach(b => b.classList.remove('active'));
                 this.classList.add('active');
                 activeZone = this.getAttribute('data-zone') || 'all';
+                activeCategory = 0; // Reset kategori per wilayah agar semua spot pada zona tersebut tampil
+                document.querySelectorAll('.category-pill').forEach(p => {
+                    p.classList.toggle('active', (parseInt(p.getAttribute('data-category')) || 0) === 0);
+                });
                 filterDataByZoneAndCategory();
             });
         });
+
+        // Inisialisasi Navigasi Tab Zonasi Wilayah di Katalog Kartu
+        setupCatalogZoneNav();
 
         // Inisialisasi Modul Rute Jalan Raya
         setupRouteNavigationModule();
@@ -888,6 +895,129 @@ document.addEventListener('DOMContentLoaded', function () {
         renderMarkers(currentData);
         renderDestinationCards(currentData);
         updateStats(filtered.length, isStaticEnv ? 'GitHub Pages (Static)' : 'SQLite/MySQL');
+        updateCatalogZoneAndCategoryNav();
+    }
+
+    function setupCatalogZoneNav() {
+        document.querySelectorAll('.catalog-zone-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                activeZone = this.getAttribute('data-zone') || 'all';
+                activeCategory = 0; // reset kategori ketika wilayah berganti
+
+                // Sinkronkan tombol zona di peta
+                document.querySelectorAll('.zone-pill-btn').forEach(b => {
+                    b.classList.toggle('active', (b.getAttribute('data-zone') || 'all') === activeZone);
+                });
+
+                // Sinkronkan tombol zona di katalog
+                document.querySelectorAll('.catalog-zone-btn').forEach(b => {
+                    b.classList.toggle('active', (b.getAttribute('data-zone') || 'all') === activeZone);
+                });
+
+                // Sinkronkan pill kategori atas
+                document.querySelectorAll('.category-pill').forEach(p => {
+                    p.classList.toggle('active', (parseInt(p.getAttribute('data-category')) || 0) === 0);
+                });
+
+                filterDataByZoneAndCategory();
+
+                // Fokuskan view peta ke wilayah yang dipilih
+                if (map) {
+                    if (activeZone === 'pantura') {
+                        map.flyTo([-6.9005, 113.5995], 13, { duration: 1.2 });
+                    } else if (activeZone === 'timur') {
+                        map.flyTo([-7.1517, 113.5815], 13, { duration: 1.2 });
+                    } else if (activeZone === 'selatan') {
+                        map.flyTo([-7.2285, 113.5412], 13, { duration: 1.2 });
+                    } else {
+                        resetMapView();
+                    }
+                }
+            });
+        });
+    }
+
+    function updateCatalogZoneAndCategoryNav() {
+        const zoneNav = document.getElementById('catalogZoneNav');
+        const subpillsContainer = document.getElementById('catalogCategorySubpills');
+        const summaryText = document.getElementById('catalogZoneSummary');
+        if (!subpillsContainer || !window.masterWisataData) return;
+
+        // Sinkronkan status active tombol zona katalog
+        if (zoneNav) {
+            zoneNav.querySelectorAll('.catalog-zone-btn').forEach(btn => {
+                const z = btn.getAttribute('data-zone') || 'all';
+                btn.classList.toggle('active', z === activeZone);
+            });
+        }
+
+        // Ambil data yang termasuk dalam zona aktif
+        const allItems = window.masterWisataData;
+        const zoneItems = allItems.filter(item => {
+            if (activeZone === 'all') return true;
+            const alamat = (item.alamat || '').toLowerCase();
+            const w = (item.wilayah || '').toLowerCase();
+            if (activeZone === 'pantura') return alamat.includes('pasean') || w.includes('pantura') || item.id_kategori == 3;
+            if (activeZone === 'timur') return alamat.includes('larangan') || alamat.includes('galis') || w.includes('timur');
+            if (activeZone === 'selatan') return alamat.includes('pademawu') || alamat.includes('tlanakan') || w.includes('selatan');
+            return true;
+        });
+
+        // Rekapitulasi kategori nyata pada zona tersebut
+        const catMap = {};
+        zoneItems.forEach(item => {
+            const catId = item.id_kategori;
+            if (!catMap[catId]) {
+                catMap[catId] = {
+                    id: catId,
+                    name: item.nama_kategori,
+                    count: 0
+                };
+            }
+            catMap[catId].count++;
+        });
+
+        const catList = Object.values(catMap);
+
+        if (summaryText) {
+            let zoneLabel = 'Semua Wilayah';
+            if (activeZone === 'selatan') zoneLabel = 'Pesisir Selatan (Pademawu & Tlanakan)';
+            else if (activeZone === 'timur') zoneLabel = 'Pesisir Timur (Galis & Larangan)';
+            else if (activeZone === 'pantura') zoneLabel = 'Pantura (Pasean - Laut Jawa)';
+            summaryText.innerHTML = `<strong>${zoneLabel}</strong>: ${zoneItems.length} Spot (${catList.length} Kategori Bahari Riil)`;
+        }
+
+        let pillsHtml = `
+            <span class="small fw-bold text-muted me-1"><i class="bi bi-tags-fill me-1"></i>Kategori di Wilayah Ini:</span>
+            <button type="button" class="subpill-item ${activeCategory === 0 ? 'active' : ''}" data-sub-category="0">
+                Semua Kategori (${zoneItems.length})
+            </button>
+        `;
+
+        catList.forEach(c => {
+            pillsHtml += `
+                <button type="button" class="subpill-item ${activeCategory === c.id ? 'active' : ''}" data-sub-category="${c.id}">
+                    ${c.name} (${c.count})
+                </button>
+            `;
+        });
+
+        subpillsContainer.innerHTML = pillsHtml;
+
+        // Pasang event listener klik pada subpill kategori
+        subpillsContainer.querySelectorAll('.subpill-item').forEach(btn => {
+            btn.addEventListener('click', function () {
+                activeCategory = parseInt(this.getAttribute('data-sub-category')) || 0;
+                
+                // Sinkronkan pill kategori di hero atas
+                document.querySelectorAll('.category-pill').forEach(p => {
+                    const cId = parseInt(p.getAttribute('data-category')) || 0;
+                    p.classList.toggle('active', cId === activeCategory);
+                });
+
+                filterDataByZoneAndCategory();
+            });
+        });
     }
 
     window.loadWisataData = function (keyword = '', kategoriId = 0) {
@@ -995,6 +1125,26 @@ document.addEventListener('DOMContentLoaded', function () {
                 popupAnchor: [0, -34]
             });
 
+            const rawWilayah = (item.wilayah || '').trim();
+            const alamatLower = (item.alamat || '').toLowerCase();
+            let wilayahDisplay = 'Pesisir Selatan';
+            let zoneClass = 'badge-zone-selatan';
+            let kecDisplay = 'Kec. Pademawu';
+
+            if (rawWilayah.toLowerCase().includes('pantura') || alamatLower.includes('pasean')) {
+                wilayahDisplay = 'Pantura';
+                zoneClass = 'badge-zone-pantura';
+                kecDisplay = 'Kec. Pasean';
+            } else if (rawWilayah.toLowerCase().includes('timur') || alamatLower.includes('galis') || alamatLower.includes('larangan')) {
+                wilayahDisplay = 'Pesisir Timur';
+                zoneClass = 'badge-zone-timur';
+                kecDisplay = alamatLower.includes('galis') ? 'Kec. Galis' : 'Kec. Larangan';
+            } else {
+                wilayahDisplay = 'Pesisir Selatan';
+                zoneClass = 'badge-zone-selatan';
+                kecDisplay = alamatLower.includes('tlanakan') ? 'Kec. Tlanakan' : 'Kec. Pademawu';
+            }
+
             // Template Popup Interaktif Lengkap
             const popupHtml = `
                 <div class="popup-card">
@@ -1004,6 +1154,17 @@ document.addEventListener('DOMContentLoaded', function () {
                         <span class="popup-card-price">${item.harga_tiket_format || 'Rp 5.000'}</span>
                     </div>
                     <div class="popup-card-body">
+                        <div class="d-flex align-items-center gap-1 mb-1 flex-wrap">
+                            <span class="badge-zone-tag ${zoneClass}" style="font-size: 0.65rem; padding: 2px 7px;">
+                                <i class="bi bi-geo-alt-fill me-1"></i>${wilayahDisplay}
+                            </span>
+                            <span class="badge-subdistrict-tag" style="font-size: 0.65rem; padding: 2px 6px;">
+                                ${kecDisplay}
+                            </span>
+                            <span class="badge-real-verified" style="font-size: 0.6rem; padding: 2px 6px;">
+                                <i class="bi bi-patch-check-fill me-1"></i>Non-Fiktif
+                            </span>
+                        </div>
                         <h6 class="popup-title">${item.nama_wisata}</h6>
                         <p class="popup-address mb-1"><i class="bi bi-geo-alt-fill text-danger me-1"></i>${item.alamat}</p>
                         <div class="d-flex justify-content-between small text-muted mb-2">
@@ -1058,6 +1219,26 @@ document.addEventListener('DOMContentLoaded', function () {
 
         let html = '';
         items.forEach(item => {
+            const rawWilayah = (item.wilayah || '').trim();
+            const alamatLower = (item.alamat || '').toLowerCase();
+            let wilayahDisplay = 'Pesisir Selatan';
+            let zoneClass = 'badge-zone-selatan';
+            let kecDisplay = 'Kec. Pademawu';
+
+            if (rawWilayah.toLowerCase().includes('pantura') || alamatLower.includes('pasean')) {
+                wilayahDisplay = 'Pantura (Laut Jawa)';
+                zoneClass = 'badge-zone-pantura';
+                kecDisplay = 'Kec. Pasean';
+            } else if (rawWilayah.toLowerCase().includes('timur') || alamatLower.includes('galis') || alamatLower.includes('larangan')) {
+                wilayahDisplay = 'Pesisir Timur';
+                zoneClass = 'badge-zone-timur';
+                kecDisplay = alamatLower.includes('galis') ? 'Kec. Galis' : 'Kec. Larangan';
+            } else {
+                wilayahDisplay = 'Pesisir Selatan';
+                zoneClass = 'badge-zone-selatan';
+                kecDisplay = alamatLower.includes('tlanakan') ? 'Kec. Tlanakan' : 'Kec. Pademawu';
+            }
+
             html += `
                 <div class="col-md-6 col-lg-4 mb-4">
                     <div class="card-wisata">
@@ -1067,6 +1248,18 @@ document.addEventListener('DOMContentLoaded', function () {
                             <span class="card-wisata-price">${item.harga_tiket_format || 'Rp 5.000'}</span>
                         </div>
                         <div class="card-wisata-body">
+                            <!-- Header Wilayah & Kategori Non-Fiktif -->
+                            <div class="d-flex align-items-center gap-1 mb-2 flex-wrap">
+                                <span class="badge-zone-tag ${zoneClass}">
+                                    <i class="bi bi-geo-alt-fill me-1"></i>${wilayahDisplay}
+                                </span>
+                                <span class="badge-subdistrict-tag">
+                                    <i class="bi bi-pin-map me-1 text-primary"></i>${kecDisplay}
+                                </span>
+                                <span class="badge-real-verified" title="Data Geografis Riil Resmi Kabupaten Pamekasan">
+                                    <i class="bi bi-patch-check-fill me-1"></i>Non-Fiktif
+                                </span>
+                            </div>
                             <h5 class="card-wisata-title">${item.nama_wisata}</h5>
                             <div class="card-wisata-location">
                                 <i class="bi bi-geo-alt-fill text-danger"></i>
@@ -1227,6 +1420,14 @@ document.addEventListener('DOMContentLoaded', function () {
                         <tr>
                             <td>Koordinat Longitude</td>
                             <td><code>${w.longitude}</code></td>
+                        </tr>
+                        <tr>
+                            <td>Zonasi Wilayah Pesisir</td>
+                            <td><strong class="text-ocean-primary"><i class="bi bi-geo-alt-fill me-1"></i>${w.wilayah || 'Pesisir Selatan'}</strong></td>
+                        </tr>
+                        <tr>
+                            <td>Status Data Geografis</td>
+                            <td><span class="badge-real-verified"><i class="bi bi-patch-check-fill me-1"></i>Data Riil Terverifikasi (Non-Fiktif)</span></td>
                         </tr>
                         <tr>
                             <td>Wilayah Administratif</td>

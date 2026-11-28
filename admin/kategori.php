@@ -5,7 +5,8 @@ require_once __DIR__ . '/../config/db.php';
 $db = getDB();
 
 $stmt = $db->query("
-    SELECT k.*, COUNT(w.id_wisata) AS total_wisata
+    SELECT k.*, COUNT(w.id_wisata) AS total_wisata,
+           GROUP_CONCAT(DISTINCT w.wilayah) AS daftar_wilayah
     FROM kategori_wisata k
     LEFT JOIN wisata w ON k.id_kategori = w.id_kategori
     GROUP BY k.id_kategori, k.nama_kategori, k.deskripsi
@@ -66,9 +67,22 @@ include __DIR__ . '/../includes/admin_header.php';
                         <div>
                             <div class="fw-bold text-ocean-primary small mb-1"><?= htmlspecialchars($k['nama_kategori']) ?></div>
                             <small class="text-muted d-block mb-1" style="font-size: 0.75rem;"><?= htmlspecialchars($k['deskripsi'] ?: 'Tanpa deskripsi') ?></small>
-                            <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25" style="font-size: 0.65rem;">
-                                <?= $k['total_wisata'] ?> Destinasi
-                            </span>
+                            <div class="d-flex align-items-center gap-1 flex-wrap mt-1">
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25" style="font-size: 0.65rem;">
+                                    <?= $k['total_wisata'] ?> Destinasi
+                                </span>
+                                <?php
+                                    $wList = array_filter(array_map('trim', explode(',', $k['daftar_wilayah'] ?? '')));
+                                    foreach ($wList as $wItem):
+                                        $bCls = 'bg-primary bg-opacity-10 text-primary border-primary';
+                                        if (stripos($wItem, 'timur') !== false) $bCls = 'bg-success bg-opacity-10 text-success border-success';
+                                        elseif (stripos($wItem, 'pantura') !== false) $bCls = 'bg-warning bg-opacity-10 text-dark border-warning';
+                                ?>
+                                    <span class="badge <?= $bCls ?> border" style="font-size: 0.65rem;">
+                                        <i class="bi bi-geo-alt-fill me-1"></i><?= htmlspecialchars($wItem) ?>
+                                    </span>
+                                <?php endforeach; ?>
+                            </div>
                         </div>
                         <div class="d-flex gap-1 flex-shrink-0">
                             <button type="button" 
@@ -95,17 +109,18 @@ include __DIR__ . '/../includes/admin_header.php';
         <table class="table table-hover align-middle mb-0" id="tableKategori">
             <thead class="table-light">
                 <tr>
-                    <th style="width: 60px;">ID</th>
-                    <th style="width: 260px;">Nama Kategori</th>
+                    <th style="width: 50px;">ID</th>
+                    <th style="width: 240px;">Nama Kategori</th>
+                    <th style="width: 200px;">Wilayah Terkait</th>
                     <th>Deskripsi Kategori</th>
-                    <th style="width: 160px;">Jumlah Wisata</th>
+                    <th style="width: 140px;">Jumlah Wisata</th>
                     <th class="text-end" style="width: 140px;">Aksi</th>
                 </tr>
             </thead>
             <tbody id="kategoriTableBody">
                 <?php if (empty($kategoriList)): ?>
                     <tr class="empty-kategori-msg">
-                        <td colspan="5" class="text-center py-5 text-muted">Belum ada data kategori.</td>
+                        <td colspan="6" class="text-center py-5 text-muted">Belum ada data kategori.</td>
                     </tr>
                 <?php else: ?>
                     <?php foreach ($kategoriList as $k): ?>
@@ -115,6 +130,23 @@ include __DIR__ . '/../includes/admin_header.php';
                             <td class="text-muted small">#<?= $k['id_kategori'] ?></td>
                             <td>
                                 <span class="fw-bold text-ocean-primary d-block"><?= htmlspecialchars($k['nama_kategori']) ?></span>
+                            </td>
+                            <td>
+                                <div class="d-flex align-items-center gap-1 flex-wrap">
+                                    <?php
+                                        $wList = array_filter(array_map('trim', explode(',', $k['daftar_wilayah'] ?? '')));
+                                        if (empty($wList)) {
+                                            echo '<span class="text-muted small fst-italic">Belum ada spot</span>';
+                                        } else {
+                                            foreach ($wList as $wItem) {
+                                                $bCls = 'bg-primary bg-opacity-10 text-primary border-primary';
+                                                if (stripos($wItem, 'timur') !== false) $bCls = 'bg-success bg-opacity-10 text-success border-success';
+                                                elseif (stripos($wItem, 'pantura') !== false) $bCls = 'bg-warning bg-opacity-10 text-dark border-warning';
+                                                echo '<span class="badge ' . $bCls . ' border" style="font-size:0.68rem;"><i class="bi bi-geo-alt-fill me-1"></i>' . htmlspecialchars($wItem) . '</span> ';
+                                            }
+                                        }
+                                    ?>
+                                </div>
                             </td>
                             <td class="text-muted small"><?= htmlspecialchars($k['deskripsi'] ?: '-') ?></td>
                             <td>

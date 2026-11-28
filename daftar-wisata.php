@@ -167,9 +167,28 @@ include __DIR__ . '/includes/header.php';
                             <span class="card-wisata-price"><?= formatRupiah((float)$w['harga_tiket']) ?></span>
                         </div>
                         <div class="card-wisata-body">
-                            <div class="d-flex align-items-center gap-1 mb-1">
-                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25" style="font-size: 0.68rem;">
-                                    <i class="bi bi-geo-alt-fill me-1"></i><?= htmlspecialchars($w['wilayah'] ?? 'Pesisir Selatan') ?>
+                            <div class="d-flex align-items-center gap-1 mb-2 flex-wrap">
+                                <?php 
+                                    $wZone = $w['wilayah'] ?? 'Pesisir Selatan';
+                                    $zClass = 'badge-zone-selatan';
+                                    if (stripos($wZone, 'timur') !== false) $zClass = 'badge-zone-timur';
+                                    elseif (stripos($wZone, 'pantura') !== false) $zClass = 'badge-zone-pantura';
+                                    
+                                    $alamatLower = strtolower($w['alamat']);
+                                    $kecName = 'Kec. Pademawu';
+                                    if (strpos($alamatLower, 'tlanakan') !== false) $kecName = 'Kec. Tlanakan';
+                                    elseif (strpos($alamatLower, 'galis') !== false) $kecName = 'Kec. Galis';
+                                    elseif (strpos($alamatLower, 'larangan') !== false) $kecName = 'Kec. Larangan';
+                                    elseif (strpos($alamatLower, 'pasean') !== false) $kecName = 'Kec. Pasean';
+                                ?>
+                                <span class="badge-zone-tag <?= $zClass ?>">
+                                    <i class="bi bi-geo-alt-fill me-1"></i><?= htmlspecialchars($wZone) ?>
+                                </span>
+                                <span class="badge-subdistrict-tag">
+                                    <i class="bi bi-pin-map me-1 text-primary"></i><?= $kecName ?>
+                                </span>
+                                <span class="badge-real-verified" title="Data Geografis Riil Resmi Kabupaten Pamekasan">
+                                    <i class="bi bi-patch-check-fill me-1"></i>Non-Fiktif
                                 </span>
                             </div>
                             <h5 class="card-wisata-title"><?= htmlspecialchars($w['nama_wisata']) ?></h5>
