@@ -91,6 +91,8 @@ class Database {
 
                 if ($needInit) {
                     self::initSQLiteDatabase($pdo);
+                } else {
+                    self::migrateSQLiteDatabase($pdo);
                 }
 
                 self::$pdo = $pdo;
@@ -144,6 +146,7 @@ class Database {
             nama_wisata TEXT NOT NULL,
             deskripsi TEXT NOT NULL,
             alamat TEXT NOT NULL,
+            wilayah TEXT DEFAULT 'Pesisir Selatan',
             latitude REAL NOT NULL,
             longitude REAL NOT NULL,
             harga_tiket REAL DEFAULT 0,
@@ -203,17 +206,17 @@ class Database {
             (10, 'Pusat Informasi & Pos Retribusi Resmi', 'Pos tiket resmi Disporapar/Pokdarwis setempat dan informasi panduan wisata bahari.');");
 
         // Seed Wisata Bahari Kabupaten Pamekasan
-        $pdo->exec("INSERT INTO wisata (id_wisata, id_kategori, nama_wisata, deskripsi, alamat, latitude, longitude, harga_tiket, jam_operasional, status, id_user) VALUES
-            (1, 2, 'Pantai Jumiang (Tebing Karang & Pasir Putih)', 'Destinasi bahari ikonik Pamekasan yang memadukan tebing batu karang terjal dengan panorama lepas Selat Madura (Jumiang Atas) dan pesisir pantai landai berpasir putih untuk berenang dan wahana air (Jumiang Bawah). Terkenal dengan spot sunrise dan sunset terbaik di Madura.', 'Dusun Jumiang, Desa Tanjung, Kecamatan Pademawu, Kabupaten Pamekasan, Madura', -7.2335225, 113.5492742, 5000.00, '06:00 - 18:00 WIB', 'aktif', 1),
-            (2, 4, 'Pantai Talang Siring (Karang & Mangrove)', 'Destinasi wisata bahari di jalur utama lintas selatan-timur Madura yang menyuguhkan pemandangan batu karang eksotis, gazebo santai tepi laut, serta rimbunnya kawasan hutan mangrove di sisi selatan dengan perahu nelayan tradisional.', 'Jalan Raya Pamekasan - Sumenep, Desa Montok, Kecamatan Larangan, Kabupaten Pamekasan, Madura', -7.1384095, 113.5894057, 5000.00, '06:30 - 17:30 WIB', 'aktif', 1),
-            (3, 3, 'Pantai Batu Kerbuy (Pantura Pamekasan)', 'Wisata bahari pesisir pantai utara (Pantura) Pamekasan yang terkenal dengan hamparan gugusan batu karang alami seluas 5 hektar yang menyerupai bentuk kerbau, deburan ombak khas Laut Jawa, dan air laut jernih yang asri.', 'Pesisir Laut Jawa, Desa Batu Kerbuy, Kecamatan Pasean, Kabupaten Pamekasan, Madura', -6.9005700, 113.5995100, 5000.00, '06:00 - 18:00 WIB', 'aktif', 1),
-            (4, 1, 'Pantai The Legend (Pesisir Cemara Padelegan)', 'Pantai pesisir selatan Pamekasan yang asri dengan ribuan pepohonan cemara udang rindang, hamparan pasir putih bersih yang landai, spot swafoto tepi pantai, serta sejuk untuk rekreasi piknik keluarga dan berkemah.', 'Dusun Laok Tambak, Desa Padelegan, Kecamatan Pademawu, Kabupaten Pamekasan, Madura', -7.2389322, 113.5307488, 5000.00, '06:00 - 17:30 WIB', 'aktif', 1),
-            (5, 4, 'Ekowisata Hutan Mangrove Lembung (Kampoeng Kerapu)', 'Kawasan konservasi pesisir dan ekowisata hutan bakau terluas di Pamekasan yang dilengkapi jembatan kayu titian sepanjang ratusan meter di atas perairan pasang surut, menara pantau burung, dan sentra budidaya kepiting bakau serta ikan kerapu.', 'Pesisir Lembung, Desa Lembung, Kecamatan Galis, Kabupaten Pamekasan, Madura', -7.1650476, 113.5737476, 3000.00, '07:00 - 17:00 WIB', 'aktif', 1),
-            (6, 5, 'Pantai & Dermaga Wisata Branta Pesisir', 'Kawasan pesisir dan pelabuhan nelayan terbesar di barat daya Pamekasan dengan dermaga panjang menjorok ke Selat Madura, pusat sandar ratusan perahu jukung nelayan Madura berwarna-warni, serta sentra kuliner ikan bakar pesisir lezat.', 'Desa Branta Pesisir, Kecamatan Tlanakan, Kabupaten Pamekasan, Madura', -7.2172680, 113.4378290, 2000.00, '05:30 - 21:00 WIB', 'aktif', 1),
-            (7, 6, 'Eduwisata Garam Desa Bunder', 'Kawasan eduwisata bahari terpadu sentra garam rakyat Pamekasan yang menyajikan pemandangan kristalisasi garam putih, teknologi rumah garam prisma geomembran, jembatan pantau tambak, dan edukasi maritim kebudayaan Madura.', 'Kawasan Tambak Garam Pesisir, Desa Bunder, Kecamatan Pademawu, Kabupaten Pamekasan, Madura', -7.2052000, 113.5186000, 5000.00, '07:00 - 17:00 WIB', 'aktif', 1),
-            (8, 1, 'Pantai Padelegan (Sentra Budaya Bahari & Ikan Segar)', 'Pantai pesisir alami dengan pemandangan perahu layar tradisional nelayan Madura, pasar ikan segar hasil tangkapan laut langsung, suasana pantai tenang, dan pemandangan sunrise spektakuler menghadap Selat Madura.', 'Pesisir Selatan Padelegan, Desa Padelegan, Kecamatan Pademawu, Kabupaten Pamekasan, Madura', -7.2285000, 113.5412000, 3000.00, '05:00 - 18:00 WIB', 'aktif', 1),
-            (9, 2, 'Spot Ayunan Tebing & Gardu Pandang Jumiang Atas', 'Titik ketinggian tebing karang Pantai Jumiang dengan instalasi ayunan swafoto gantung di atas laut lepas, gardu pandang panorama siluet Selat Madura, dan spot favorit muda-mudi menikmati matahari terbenam (sunset).', 'Bibir Tebing Karang Jumiang, Desa Tanjung, Kecamatan Pademawu, Kabupaten Pamekasan, Madura', -7.2348000, 113.5496000, 0.00, '05:00 - 18:00 WIB', 'aktif', 1),
-            (10, 1, 'Zona Rekreasi Air & Pangkalan Banana Boat Jumiang Bawah', 'Titik rekreasi watersport pesisir pantai pasir putih Jumiang dengan wahana banana boat melintasi teluk karang, penyewaan ban renang pelampung, serta perahu motor wisata pesisir keliling gugusan karang tanjung.', 'Teluk Pasir Putih Jumiang Bawah, Desa Tanjung, Kecamatan Pademawu, Kabupaten Pamekasan, Madura', -7.2323000, 113.5505000, 30000.00, '07:00 - 17:00 WIB', 'aktif', 1);");
+        $pdo->exec("INSERT INTO wisata (id_wisata, id_kategori, nama_wisata, deskripsi, alamat, wilayah, latitude, longitude, harga_tiket, jam_operasional, status, id_user) VALUES
+            (1, 2, 'Pantai Jumiang (Tebing Karang & Pasir Putih)', 'Destinasi bahari ikonik Pamekasan yang memadukan tebing batu karang terjal dengan panorama lepas Selat Madura (Jumiang Atas) dan pesisir pantai landai berpasir putih untuk berenang dan wahana air (Jumiang Bawah). Terkenal dengan spot sunrise dan sunset terbaik di Madura.', 'Dusun Jumiang, Desa Tanjung, Kecamatan Pademawu, Kabupaten Pamekasan, Madura', 'Pesisir Selatan', -7.2335225, 113.5492742, 5000.00, '06:00 - 18:00 WIB', 'aktif', 1),
+            (2, 4, 'Pantai Talang Siring (Karang & Mangrove)', 'Destinasi wisata bahari di jalur utama lintas selatan-timur Madura yang menyuguhkan pemandangan batu karang eksotis, gazebo santai tepi laut, serta rimbunnya kawasan hutan mangrove di sisi selatan dengan perahu nelayan tradisional.', 'Jalan Raya Pamekasan - Sumenep, Desa Montok, Kecamatan Larangan, Kabupaten Pamekasan, Madura', 'Pesisir Timur', -7.1384095, 113.5894057, 5000.00, '06:30 - 17:30 WIB', 'aktif', 1),
+            (3, 3, 'Pantai Batu Kerbuy (Pantura Pamekasan)', 'Wisata bahari pesisir pantai utara (Pantura) Pamekasan yang terkenal dengan hamparan gugusan batu karang alami seluas 5 hektar yang menyerupai bentuk kerbau, deburan ombak khas Laut Jawa, dan air laut jernih yang asri.', 'Pesisir Laut Jawa, Desa Batu Kerbuy, Kecamatan Pasean, Kabupaten Pamekasan, Madura', 'Pantura', -6.9005700, 113.5995100, 5000.00, '06:00 - 18:00 WIB', 'aktif', 1),
+            (4, 1, 'Pantai The Legend (Pesisir Cemara Padelegan)', 'Pantai pesisir selatan Pamekasan yang asri dengan ribuan pepohonan cemara udang rindang, hamparan pasir putih bersih yang landai, spot swafoto tepi pantai, serta sejuk untuk rekreasi piknik keluarga dan berkemah.', 'Dusun Laok Tambak, Desa Padelegan, Kecamatan Pademawu, Kabupaten Pamekasan, Madura', 'Pesisir Selatan', -7.2389322, 113.5307488, 5000.00, '06:00 - 17:30 WIB', 'aktif', 1),
+            (5, 4, 'Ekowisata Hutan Mangrove Lembung (Kampoeng Kerapu)', 'Kawasan konservasi pesisir dan ekowisata hutan bakau terluas di Pamekasan yang dilengkapi jembatan kayu titian sepanjang ratusan meter di atas perairan pasang surut, menara pantau burung, dan sentra budidaya kepiting bakau serta ikan kerapu.', 'Pesisir Lembung, Desa Lembung, Kecamatan Galis, Kabupaten Pamekasan, Madura', 'Pesisir Timur', -7.1650476, 113.5737476, 3000.00, '07:00 - 17:00 WIB', 'aktif', 1),
+            (6, 5, 'Pantai & Dermaga Wisata Branta Pesisir', 'Kawasan pesisir dan pelabuhan nelayan terbesar di barat daya Pamekasan dengan dermaga panjang menjorok ke Selat Madura, pusat sandar ratusan perahu jukung nelayan Madura berwarna-warni, serta sentra kuliner ikan bakar pesisir lezat.', 'Desa Branta Pesisir, Kecamatan Tlanakan, Kabupaten Pamekasan, Madura', 'Pesisir Selatan', -7.2172680, 113.4378290, 2000.00, '05:30 - 21:00 WIB', 'aktif', 1),
+            (7, 6, 'Eduwisata Garam Desa Bunder', 'Kawasan eduwisata bahari terpadu sentra garam rakyat Pamekasan yang menyajikan pemandangan kristalisasi garam putih, teknologi rumah garam prisma geomembran, jembatan pantau tambak, dan edukasi maritim kebudayaan Madura.', 'Kawasan Tambak Garam Pesisir, Desa Bunder, Kecamatan Pademawu, Kabupaten Pamekasan, Madura', 'Pesisir Selatan', -7.2052000, 113.5186000, 5000.00, '07:00 - 17:00 WIB', 'aktif', 1),
+            (8, 1, 'Pantai Padelegan (Sentra Budaya Bahari & Ikan Segar)', 'Pantai pesisir alami dengan pemandangan perahu layar tradisional nelayan Madura, pasar ikan segar hasil tangkapan laut langsung, suasana pantai tenang, dan pemandangan sunrise spektakuler menghadap Selat Madura.', 'Pesisir Selatan Padelegan, Desa Padelegan, Kecamatan Pademawu, Kabupaten Pamekasan, Madura', 'Pesisir Selatan', -7.2285000, 113.5412000, 3000.00, '05:00 - 18:00 WIB', 'aktif', 1),
+            (9, 2, 'Spot Ayunan Tebing & Gardu Pandang Jumiang Atas', 'Titik ketinggian tebing karang Pantai Jumiang dengan instalasi ayunan swafoto gantung di atas laut lepas, gardu pandang panorama siluet Selat Madura, dan spot favorit muda-mudi menikmati matahari terbenam (sunset).', 'Bibir Tebing Karang Jumiang, Desa Tanjung, Kecamatan Pademawu, Kabupaten Pamekasan, Madura', 'Pesisir Selatan', -7.2348000, 113.5496000, 0.00, '05:00 - 18:00 WIB', 'aktif', 1),
+            (10, 1, 'Zona Rekreasi Air & Pangkalan Banana Boat Jumiang Bawah', 'Titik rekreasi watersport pesisir pantai pasir putih Jumiang dengan wahana banana boat melintasi teluk karang, penyewaan ban renang pelampung, serta perahu motor wisata pesisir keliling gugusan karang tanjung.', 'Teluk Pasir Putih Jumiang Bawah, Desa Tanjung, Kecamatan Pademawu, Kabupaten Pamekasan, Madura', 'Pesisir Selatan', -7.2323000, 113.5505000, 30000.00, '07:00 - 17:00 WIB', 'aktif', 1);");
 
         // Seed Wisata Fasilitas
         $pdo->exec("INSERT INTO wisata_fasilitas (id_wisata, id_fasilitas, keterangan) VALUES
@@ -292,10 +295,44 @@ class Database {
             (10, 5, 'https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1200&q=80', 'Keasrian Konservasi Bakau dan Sentra Budidaya Kepiting Galis'),
             (11, 6, 'https://images.unsplash.com/photo-1513553404607-988bf2703777?auto=format&fit=crop&w=1200&q=80', 'Dermaga Branta Pesisir dan Kapal Nelayan Madura'),
             (12, 6, 'https://images.unsplash.com/photo-1559827291-72ee739d0d9a?auto=format&fit=crop&w=1200&q=80', 'Sunset Spektakuler di Pelabuhan Branta Pamekasan'),
-            (13, 7, 'https://images.unsplash.com/photo-1528164344705-475426879c0d?auto=format&fit=crop&w=1200&q=80', 'Hamparan Kristal Putih Tambak Garam Eduwisata Desa Bunder'),
+            (13, 7, 'https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1200&q=80', 'Hamparan Kristal Putih Tambak Garam Eduwisata Desa Bunder'),
             (14, 8, 'https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=1200&q=80', 'Perahu Layar Tradisional Nelayan Madura di Pantai Padelegan'),
             (15, 9, 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80', 'Ayunan Kayu Instagramable di Bibir Tebing Karang Jumiang'),
             (16, 10, 'https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&fit=crop&w=1200&q=80', 'Keseruan Wahana Banana Boat di Perairan Teluk Pasir Putih');");
+    }
+
+    private static function migrateSQLiteDatabase(PDO $pdo): void {
+        try {
+            // 1. Periksa apakah kolom 'wilayah' sudah ada pada tabel wisata
+            $hasWilayah = false;
+            $cols = $pdo->query("PRAGMA table_info(wisata)")->fetchAll(PDO::FETCH_ASSOC);
+            foreach ($cols as $col) {
+                if (strtolower($col['name']) === 'wilayah') {
+                    $hasWilayah = true;
+                    break;
+                }
+            }
+
+            if (!$hasWilayah) {
+                $pdo->exec("ALTER TABLE wisata ADD COLUMN wilayah TEXT DEFAULT 'Pesisir Selatan'");
+            }
+
+            // 2. Sinkronkan zonasi 10 spot riil di Kabupaten Pamekasan
+            $pdo->exec("
+                UPDATE wisata SET wilayah = 'Pesisir Timur' WHERE id_wisata IN (2, 5);
+                UPDATE wisata SET wilayah = 'Pantura' WHERE id_wisata = 3;
+                UPDATE wisata SET wilayah = 'Pesisir Selatan' WHERE id_wisata NOT IN (2, 3, 5);
+            ");
+
+            // 3. Perbaiki URL foto edukasi garam jika masih lama
+            $pdo->exec("
+                UPDATE foto_wisata 
+                SET nama_file = 'https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1200&q=80' 
+                WHERE id_foto = 13 OR id_wisata = 7;
+            ");
+        } catch (Throwable $e) {
+            // Fail safe, jangan hentikan aplikasi jika sudah termigrasi
+        }
     }
 }
 

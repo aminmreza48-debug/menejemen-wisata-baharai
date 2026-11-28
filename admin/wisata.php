@@ -15,6 +15,7 @@ $fasilitasList = $stmtFas->fetchAll();
 // Filter list
 $search = trim($_GET['search'] ?? '');
 $kategoriFilter = isset($_GET['kategori']) ? (int)$_GET['kategori'] : 0;
+$wilayahFilter = trim($_GET['wilayah'] ?? '');
 $statusFilter = trim($_GET['status'] ?? '');
 
 $sql = "
@@ -37,6 +38,11 @@ if (!empty($search)) {
 if ($kategoriFilter > 0) {
     $sql .= " AND w.id_kategori = ?";
     $params[] = $kategoriFilter;
+}
+
+if (!empty($wilayahFilter)) {
+    $sql .= " AND w.wilayah = ?";
+    $params[] = $wilayahFilter;
 }
 
 if (!empty($statusFilter)) {
@@ -71,7 +77,7 @@ include __DIR__ . '/../includes/admin_header.php';
 <!-- Filter Bar -->
 <div class="card border-0 shadow-sm rounded-4 p-3 mb-4">
     <form method="GET" action="wisata.php" class="row g-2 align-items-center">
-        <div class="col-md-5">
+        <div class="col-md-3">
             <div class="input-group">
                 <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
                 <input type="text" name="search" class="form-control border-start-0 bg-light" 
@@ -79,6 +85,14 @@ include __DIR__ . '/../includes/admin_header.php';
             </div>
         </div>
         <div class="col-md-3">
+            <select name="wilayah" class="form-select bg-light">
+                <option value="">Semua Wilayah Zonasi</option>
+                <option value="Pesisir Selatan" <?= $wilayahFilter === 'Pesisir Selatan' ? 'selected' : '' ?>>Pesisir Selatan (Pademawu & Tlanakan)</option>
+                <option value="Pesisir Timur" <?= $wilayahFilter === 'Pesisir Timur' ? 'selected' : '' ?>>Pesisir Timur (Larangan & Galis)</option>
+                <option value="Pantura" <?= $wilayahFilter === 'Pantura' ? 'selected' : '' ?>>Pantura (Pasean)</option>
+            </select>
+        </div>
+        <div class="col-md-2">
             <select name="kategori" class="form-select bg-light">
                 <option value="0">Semua Kategori</option>
                 <?php foreach ($kategoriList as $k): ?>
@@ -122,6 +136,7 @@ include __DIR__ . '/../includes/admin_header.php';
                         <small class="text-muted d-block mb-2" style="font-size: 0.76rem;"><i class="bi bi-geo-alt me-1 text-danger"></i><?= htmlspecialchars($w['alamat']) ?></small>
                         <div class="d-flex align-items-center justify-content-between pt-2 border-top flex-wrap gap-2">
                             <div class="d-flex align-items-center gap-1 flex-wrap">
+                                <span class="badge bg-primary bg-opacity-10 text-primary border" style="font-size: 0.68rem;"><?= htmlspecialchars($w['wilayah'] ?? 'Pesisir Selatan') ?></span>
                                 <span class="badge bg-light text-dark border" style="font-size: 0.68rem;"><?= htmlspecialchars($w['nama_kategori']) ?></span>
                                 <span class="fw-semibold text-success small" style="font-size: 0.78rem;"><?= formatRupiah((float)$w['harga_tiket']) ?></span>
                             </div>
@@ -146,19 +161,20 @@ include __DIR__ . '/../includes/admin_header.php';
             <thead class="table-light">
                 <tr>
                     <th style="width: 50px;">#</th>
-                    <th style="min-width: 220px;">Nama Objek Wisata</th>
-                    <th style="min-width: 160px;">Kategori</th>
+                    <th style="min-width: 200px;">Nama Objek Wisata</th>
+                    <th style="min-width: 140px;">Wilayah Pesisir</th>
+                    <th style="min-width: 150px;">Kategori</th>
                     <th style="min-width: 170px;">Koordinat (Lat, Long)</th>
                     <th style="min-width: 110px;">Tiket Masuk</th>
                     <th style="min-width: 100px;">Relasi</th>
                     <th style="width: 90px;">Status</th>
-                    <th class="text-end" style="min-width: 120px;">Aksi</th>
+                    <th class="text-end" style="min-width: 110px;">Aksi</th>
                 </tr>
             </thead>
             <tbody>
                 <?php if (empty($wisataList)): ?>
                     <tr>
-                        <td colspan="8" class="text-center py-5 text-muted">
+                        <td colspan="9" class="text-center py-5 text-muted">
                             <i class="bi bi-inbox fs-2 d-block mb-2 text-muted"></i>
                             Tidak ada data wisata bahari yang ditemukan.
                         </td>
@@ -169,7 +185,22 @@ include __DIR__ . '/../includes/admin_header.php';
                             <td><?= $idx + 1 ?></td>
                             <td>
                                 <div class="fw-bold text-dark"><?= htmlspecialchars($w['nama_wisata']) ?></div>
-                                <small class="text-muted"><i class="bi bi-geo-alt me-1"></i><?= htmlspecialchars(mb_strimwidth($w['alamat'], 0, 38, '...')) ?></small>
+                                <small class="text-muted"><i class="bi bi-geo-alt me-1"></i><?= htmlspecialchars(mb_strimwidth($w['alamat'], 0, 36, '...')) ?></small>
+                            </td>
+                            <td>
+                                <?php if ($w['wilayah'] === 'Pesisir Selatan'): ?>
+                                    <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25">
+                                        <i class="bi bi-geo-alt-fill me-1"></i>Pesisir Selatan
+                                    </span>
+                                <?php elseif ($w['wilayah'] === 'Pesisir Timur'): ?>
+                                    <span class="badge bg-success bg-opacity-10 text-success border border-success border-opacity-25">
+                                        <i class="bi bi-geo-alt-fill me-1"></i>Pesisir Timur
+                                    </span>
+                                <?php else: ?>
+                                    <span class="badge border" style="background-color: rgba(124, 58, 237, 0.1); color: #7c3aed; border-color: rgba(124, 58, 237, 0.25) !important;">
+                                        <i class="bi bi-geo-alt-fill me-1"></i>Pantura
+                                    </span>
+                                <?php endif; ?>
                             </td>
                             <td>
                                 <span class="badge bg-light text-dark border"><?= htmlspecialchars($w['nama_kategori']) ?></span>
@@ -231,6 +262,16 @@ include __DIR__ . '/../includes/admin_header.php';
                             <div class="mb-3">
                                 <label class="form-label small fw-semibold">Nama Objek Wisata <span class="text-danger">*</span></label>
                                 <input type="text" name="nama_wisata" id="inputNamaWisata" class="form-control" placeholder="Contoh: Pantai Tanjung Tinggi" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label small fw-semibold">Wilayah Zonasi Pesisir Pamekasan <span class="text-danger">*</span></label>
+                                <select name="wilayah" id="selectWilayah" class="form-select" required>
+                                    <option value="Pesisir Selatan">Pesisir Selatan (Pademawu & Tlanakan)</option>
+                                    <option value="Pesisir Timur">Pesisir Timur (Larangan & Galis)</option>
+                                    <option value="Pantura">Pantura (Pasean)</option>
+                                </select>
+                                <small class="text-muted">Pilih zonasi geografis pesisir Kabupaten Pamekasan.</small>
                             </div>
 
                             <div class="mb-3">

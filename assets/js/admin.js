@@ -91,6 +91,26 @@ document.addEventListener('DOMContentLoaded', function () {
     if (latIn) latIn.addEventListener('change', syncInputsToMap);
     if (lngIn) lngIn.addEventListener('change', syncInputsToMap);
 
+    // Auto-center peta picker saat wilayah dipilih di form
+    const selWilayahEl = document.getElementById('selectWilayah');
+    if (selWilayahEl) {
+        selWilayahEl.addEventListener('change', function () {
+            if (!pickerMap || !pickerMarker) return;
+            const val = this.value;
+            let targetLat = -7.2335, targetLng = 113.5492, zoomLevel = 13;
+            if (val === 'Pantura') {
+                targetLat = -6.90057; targetLng = 113.59951; zoomLevel = 14;
+            } else if (val === 'Pesisir Timur') {
+                targetLat = -7.13841; targetLng = 113.58941; zoomLevel = 13;
+            } else {
+                targetLat = -7.23352; targetLng = 113.54927; zoomLevel = 13;
+            }
+            pickerMarker.setLatLng([targetLat, targetLng]);
+            pickerMap.setView([targetLat, targetLng], zoomLevel);
+            updateCoordinateInputs(targetLat, targetLng);
+        });
+    }
+
     // 2. FORM TAMBAH / EDIT WISATA (KF-08)
     const formWisata = document.getElementById('formWisata');
     if (formWisata) {
@@ -143,6 +163,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 document.getElementById('inputWisataAction').value = 'update';
                 document.getElementById('inputIdWisata').value = w.id_wisata;
                 document.getElementById('inputNamaWisata').value = w.nama_wisata;
+                const selWil = document.getElementById('selectWilayah');
+                if (selWil) selWil.value = w.wilayah || 'Pesisir Selatan';
                 document.getElementById('selectKategori').value = w.id_kategori;
                 document.getElementById('inputAlamat').value = w.alamat;
                 document.getElementById('inputDeskripsi').value = w.deskripsi;
@@ -200,6 +222,8 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('modalWisataTitle').textContent = 'Tambah Wisata Bahari Baru';
         document.getElementById('inputWisataAction').value = 'create';
         document.getElementById('inputIdWisata').value = '';
+        const selWil = document.getElementById('selectWilayah');
+        if (selWil) selWil.value = 'Pesisir Selatan';
         formWisata.reset();
 
         document.querySelectorAll('.check-fasilitas').forEach(cb => cb.checked = false);

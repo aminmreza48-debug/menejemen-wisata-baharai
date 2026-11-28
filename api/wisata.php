@@ -70,6 +70,7 @@ if ($method === 'GET') {
     try {
         $search   = trim($_GET['search'] ?? '');
         $kategori = isset($_GET['kategori']) && $_GET['kategori'] !== '' ? (int)$_GET['kategori'] : 0;
+        $wilayah  = trim($_GET['wilayah'] ?? '');
         $status   = trim($_GET['status'] ?? '');
         $isAdmin  = !empty($_SESSION['user_id']);
 
@@ -98,6 +99,12 @@ if ($method === 'GET') {
             $params[] = $searchTerm;
             $params[] = $searchTerm;
             $params[] = $searchTerm;
+        }
+
+        // Filter Wilayah Pesisir
+        if (!empty($wilayah)) {
+            $query .= " AND w.wilayah = ?";
+            $params[] = $wilayah;
         }
 
         // KF-03: Filter Kategori
@@ -147,6 +154,8 @@ if ($method === 'POST') {
     if ($action === 'create') {
         $nama_wisata     = trim($_POST['nama_wisata'] ?? '');
         $id_kategori     = (int)($_POST['id_kategori'] ?? 0);
+        $wilayah         = trim($_POST['wilayah'] ?? 'Pesisir Selatan');
+        if (empty($wilayah)) $wilayah = 'Pesisir Selatan';
         $deskripsi       = trim($_POST['deskripsi'] ?? '');
         $alamat          = trim($_POST['alamat'] ?? '');
         $latitude        = trim($_POST['latitude'] ?? '');
@@ -183,14 +192,15 @@ if ($method === 'POST') {
             $db->beginTransaction();
 
             $stmt = $db->prepare("
-                INSERT INTO wisata (id_kategori, nama_wisata, deskripsi, alamat, latitude, longitude, harga_tiket, jam_operasional, status, id_user, created_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+                INSERT INTO wisata (id_kategori, nama_wisata, deskripsi, alamat, wilayah, latitude, longitude, harga_tiket, jam_operasional, status, id_user, created_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
             ");
             $stmt->execute([
                 $id_kategori,
                 $nama_wisata,
                 $deskripsi,
                 $alamat,
+                $wilayah,
                 $lat,
                 $lng,
                 $harga_tiket,
@@ -236,6 +246,8 @@ if ($method === 'POST') {
         $id_wisata       = (int)($_POST['id_wisata'] ?? 0);
         $nama_wisata     = trim($_POST['nama_wisata'] ?? '');
         $id_kategori     = (int)($_POST['id_kategori'] ?? 0);
+        $wilayah         = trim($_POST['wilayah'] ?? 'Pesisir Selatan');
+        if (empty($wilayah)) $wilayah = 'Pesisir Selatan';
         $deskripsi       = trim($_POST['deskripsi'] ?? '');
         $alamat          = trim($_POST['alamat'] ?? '');
         $latitude        = trim($_POST['latitude'] ?? '');
@@ -276,6 +288,7 @@ if ($method === 'POST') {
                     nama_wisata = ?,
                     deskripsi = ?,
                     alamat = ?,
+                    wilayah = ?,
                     latitude = ?,
                     longitude = ?,
                     harga_tiket = ?,
@@ -289,6 +302,7 @@ if ($method === 'POST') {
                 $nama_wisata,
                 $deskripsi,
                 $alamat,
+                $wilayah,
                 $lat,
                 $lng,
                 $harga_tiket,

@@ -86,13 +86,22 @@
 <section class="container mt-4">
     <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
         <form method="GET" action="daftar-wisata.html" class="row g-3 align-items-center">
-            <div class="col-md-5">
+            <div class="col-md-4">
                 <label class="form-label small fw-semibold text-muted">Cari Kata Kunci</label>
                 <div class="input-group">
                     <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
                     <input type="text" name="search" class="form-control border-start-0 bg-light" 
                            placeholder="Nama wisata atau alamat..." value="">
                 </div>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold text-muted">Wilayah Pesisir</label>
+                <select name="wilayah" class="form-select bg-light">
+                    <option value="">Semua Wilayah</option>
+                    <option value="Pesisir Selatan" >Pesisir Selatan</option>
+                    <option value="Pesisir Timur" >Pesisir Timur</option>
+                    <option value="Pantura" >Pantura</option>
+                </select>
             </div>
             <div class="col-md-3">
                 <label class="form-label small fw-semibold text-muted">Kategori Wisata</label>
@@ -122,11 +131,11 @@
                     <option value="nama_desc" >Nama (Z-A)</option>
                 </select>
             </div>
-            <div class="col-md-2 d-flex align-items-end gap-2">
-                <button type="submit" class="btn btn-primary rounded-pill w-100 fw-semibold">
-                    <i class="bi bi-funnel-fill me-1"></i> Terapkan
+            <div class="col-md-1 d-flex align-items-end gap-1">
+                <button type="submit" class="btn btn-primary rounded-pill w-100 fw-semibold px-2" title="Terapkan Filter">
+                    <i class="bi bi-funnel-fill"></i>
                 </button>
-                <a href="daftar-wisata.html" class="btn btn-outline-secondary rounded-pill" title="Reset">
+                <a href="daftar-wisata.html" class="btn btn-outline-secondary rounded-pill px-2" title="Reset">
                     <i class="bi bi-arrow-counterclockwise"></i>
                 </a>
             </div>
@@ -148,11 +157,15 @@
                                     <div class="col-md-6 col-lg-4 mb-4">
                     <div class="card-wisata">
                         <div class="card-wisata-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" class="card-wisata-img" alt="Zona Rekreasi Air &amp; Pangkalan Banana Boat Jumiang Bawah" loading="lazy">
+                            <img src="https://images.unsplash.com/photo-1502680390469-be75c86b636f?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80';" class="card-wisata-img" alt="Zona Rekreasi Air &amp; Pangkalan Banana Boat Jumiang Bawah" loading="lazy">
                             <span class="card-wisata-category">Pantai Pasir &amp; Pesisir Landai</span>
                             <span class="card-wisata-price">Rp 30.000</span>
                         </div>
                         <div class="card-wisata-body">
+                            <div class="d-flex align-items-center gap-1 mb-1">
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25" style="font-size: 0.68rem;">
+                                    <i class="bi bi-geo-alt-fill me-1"></i>Pesisir Selatan                                </span>
+                            </div>
                             <h5 class="card-wisata-title">Zona Rekreasi Air &amp; Pangkalan Banana Boat Jumiang Bawah</h5>
                             <div class="card-wisata-location">
                                 <i class="bi bi-geo-alt-fill text-danger"></i>
@@ -176,11 +189,15 @@
                             <div class="col-md-6 col-lg-4 mb-4">
                     <div class="card-wisata">
                         <div class="card-wisata-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" class="card-wisata-img" alt="Spot Ayunan Tebing &amp; Gardu Pandang Jumiang Atas" loading="lazy">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80';" class="card-wisata-img" alt="Spot Ayunan Tebing &amp; Gardu Pandang Jumiang Atas" loading="lazy">
                             <span class="card-wisata-category">Tebing Karang &amp; Panorama Laut</span>
                             <span class="card-wisata-price">Gratis / Bebas</span>
                         </div>
                         <div class="card-wisata-body">
+                            <div class="d-flex align-items-center gap-1 mb-1">
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25" style="font-size: 0.68rem;">
+                                    <i class="bi bi-geo-alt-fill me-1"></i>Pesisir Selatan                                </span>
+                            </div>
                             <h5 class="card-wisata-title">Spot Ayunan Tebing &amp; Gardu Pandang Jumiang Atas</h5>
                             <div class="card-wisata-location">
                                 <i class="bi bi-geo-alt-fill text-danger"></i>
@@ -204,11 +221,15 @@
                             <div class="col-md-6 col-lg-4 mb-4">
                     <div class="card-wisata">
                         <div class="card-wisata-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" class="card-wisata-img" alt="Pantai Padelegan (Sentra Budaya Bahari &amp; Ikan Segar)" loading="lazy">
+                            <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80';" class="card-wisata-img" alt="Pantai Padelegan (Sentra Budaya Bahari &amp; Ikan Segar)" loading="lazy">
                             <span class="card-wisata-category">Pantai Pasir &amp; Pesisir Landai</span>
                             <span class="card-wisata-price">Rp 3.000</span>
                         </div>
                         <div class="card-wisata-body">
+                            <div class="d-flex align-items-center gap-1 mb-1">
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25" style="font-size: 0.68rem;">
+                                    <i class="bi bi-geo-alt-fill me-1"></i>Pesisir Selatan                                </span>
+                            </div>
                             <h5 class="card-wisata-title">Pantai Padelegan (Sentra Budaya Bahari &amp; Ikan Segar)</h5>
                             <div class="card-wisata-location">
                                 <i class="bi bi-geo-alt-fill text-danger"></i>
@@ -232,11 +253,15 @@
                             <div class="col-md-6 col-lg-4 mb-4">
                     <div class="card-wisata">
                         <div class="card-wisata-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1528164344705-475426879c0d?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" class="card-wisata-img" alt="Eduwisata Garam Desa Bunder" loading="lazy">
+                            <img src="https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80';" class="card-wisata-img" alt="Eduwisata Garam Desa Bunder" loading="lazy">
                             <span class="card-wisata-category">Eduwisata Bahari &amp; Tambak Garam</span>
                             <span class="card-wisata-price">Rp 5.000</span>
                         </div>
                         <div class="card-wisata-body">
+                            <div class="d-flex align-items-center gap-1 mb-1">
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25" style="font-size: 0.68rem;">
+                                    <i class="bi bi-geo-alt-fill me-1"></i>Pesisir Selatan                                </span>
+                            </div>
                             <h5 class="card-wisata-title">Eduwisata Garam Desa Bunder</h5>
                             <div class="card-wisata-location">
                                 <i class="bi bi-geo-alt-fill text-danger"></i>
@@ -260,11 +285,15 @@
                             <div class="col-md-6 col-lg-4 mb-4">
                     <div class="card-wisata">
                         <div class="card-wisata-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1513553404607-988bf2703777?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" class="card-wisata-img" alt="Pantai &amp; Dermaga Wisata Branta Pesisir" loading="lazy">
+                            <img src="https://images.unsplash.com/photo-1513553404607-988bf2703777?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80';" class="card-wisata-img" alt="Pantai &amp; Dermaga Wisata Branta Pesisir" loading="lazy">
                             <span class="card-wisata-category">Dermaga &amp; Pangkalan Nelayan</span>
                             <span class="card-wisata-price">Rp 2.000</span>
                         </div>
                         <div class="card-wisata-body">
+                            <div class="d-flex align-items-center gap-1 mb-1">
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25" style="font-size: 0.68rem;">
+                                    <i class="bi bi-geo-alt-fill me-1"></i>Pesisir Selatan                                </span>
+                            </div>
                             <h5 class="card-wisata-title">Pantai &amp; Dermaga Wisata Branta Pesisir</h5>
                             <div class="card-wisata-location">
                                 <i class="bi bi-geo-alt-fill text-danger"></i>
@@ -288,11 +317,15 @@
                             <div class="col-md-6 col-lg-4 mb-4">
                     <div class="card-wisata">
                         <div class="card-wisata-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" class="card-wisata-img" alt="Ekowisata Hutan Mangrove Lembung (Kampoeng Kerapu)" loading="lazy">
+                            <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80';" class="card-wisata-img" alt="Ekowisata Hutan Mangrove Lembung (Kampoeng Kerapu)" loading="lazy">
                             <span class="card-wisata-category">Ekowisata Mangrove &amp; Konservasi</span>
                             <span class="card-wisata-price">Rp 3.000</span>
                         </div>
                         <div class="card-wisata-body">
+                            <div class="d-flex align-items-center gap-1 mb-1">
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25" style="font-size: 0.68rem;">
+                                    <i class="bi bi-geo-alt-fill me-1"></i>Pesisir Timur                                </span>
+                            </div>
                             <h5 class="card-wisata-title">Ekowisata Hutan Mangrove Lembung (Kampoeng Kerapu)</h5>
                             <div class="card-wisata-location">
                                 <i class="bi bi-geo-alt-fill text-danger"></i>
@@ -316,11 +349,15 @@
                             <div class="col-md-6 col-lg-4 mb-4">
                     <div class="card-wisata">
                         <div class="card-wisata-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" class="card-wisata-img" alt="Pantai The Legend (Pesisir Cemara Padelegan)" loading="lazy">
+                            <img src="https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80';" class="card-wisata-img" alt="Pantai The Legend (Pesisir Cemara Padelegan)" loading="lazy">
                             <span class="card-wisata-category">Pantai Pasir &amp; Pesisir Landai</span>
                             <span class="card-wisata-price">Rp 5.000</span>
                         </div>
                         <div class="card-wisata-body">
+                            <div class="d-flex align-items-center gap-1 mb-1">
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25" style="font-size: 0.68rem;">
+                                    <i class="bi bi-geo-alt-fill me-1"></i>Pesisir Selatan                                </span>
+                            </div>
                             <h5 class="card-wisata-title">Pantai The Legend (Pesisir Cemara Padelegan)</h5>
                             <div class="card-wisata-location">
                                 <i class="bi bi-geo-alt-fill text-danger"></i>
@@ -344,11 +381,15 @@
                             <div class="col-md-6 col-lg-4 mb-4">
                     <div class="card-wisata">
                         <div class="card-wisata-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" class="card-wisata-img" alt="Pantai Batu Kerbuy (Pantura Pamekasan)" loading="lazy">
+                            <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80';" class="card-wisata-img" alt="Pantai Batu Kerbuy (Pantura Pamekasan)" loading="lazy">
                             <span class="card-wisata-category">Pantai Karang Unik Pantura</span>
                             <span class="card-wisata-price">Rp 5.000</span>
                         </div>
                         <div class="card-wisata-body">
+                            <div class="d-flex align-items-center gap-1 mb-1">
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25" style="font-size: 0.68rem;">
+                                    <i class="bi bi-geo-alt-fill me-1"></i>Pantura                                </span>
+                            </div>
                             <h5 class="card-wisata-title">Pantai Batu Kerbuy (Pantura Pamekasan)</h5>
                             <div class="card-wisata-location">
                                 <i class="bi bi-geo-alt-fill text-danger"></i>
@@ -372,11 +413,15 @@
                             <div class="col-md-6 col-lg-4 mb-4">
                     <div class="card-wisata">
                         <div class="card-wisata-img-wrapper">
-                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" class="card-wisata-img" alt="Pantai Talang Siring (Karang &amp; Mangrove)" loading="lazy">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80';" class="card-wisata-img" alt="Pantai Talang Siring (Karang &amp; Mangrove)" loading="lazy">
                             <span class="card-wisata-category">Ekowisata Mangrove &amp; Konservasi</span>
                             <span class="card-wisata-price">Rp 5.000</span>
                         </div>
                         <div class="card-wisata-body">
+                            <div class="d-flex align-items-center gap-1 mb-1">
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25" style="font-size: 0.68rem;">
+                                    <i class="bi bi-geo-alt-fill me-1"></i>Pesisir Timur                                </span>
+                            </div>
                             <h5 class="card-wisata-title">Pantai Talang Siring (Karang &amp; Mangrove)</h5>
                             <div class="card-wisata-location">
                                 <i class="bi bi-geo-alt-fill text-danger"></i>
@@ -400,11 +445,15 @@
                             <div class="col-md-6 col-lg-4 mb-4">
                     <div class="card-wisata">
                         <div class="card-wisata-img-wrapper">
-                            <img src="assets/img/pantai_jumiang_hero.jpg" class="card-wisata-img" alt="Pantai Jumiang (Tebing Karang &amp; Pasir Putih)" loading="lazy">
+                            <img src="assets/img/pantai_jumiang_hero.jpg" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80';" class="card-wisata-img" alt="Pantai Jumiang (Tebing Karang &amp; Pasir Putih)" loading="lazy">
                             <span class="card-wisata-category">Tebing Karang &amp; Panorama Laut</span>
                             <span class="card-wisata-price">Rp 5.000</span>
                         </div>
                         <div class="card-wisata-body">
+                            <div class="d-flex align-items-center gap-1 mb-1">
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25" style="font-size: 0.68rem;">
+                                    <i class="bi bi-geo-alt-fill me-1"></i>Pesisir Selatan                                </span>
+                            </div>
                             <h5 class="card-wisata-title">Pantai Jumiang (Tebing Karang &amp; Pasir Putih)</h5>
                             <div class="card-wisata-location">
                                 <i class="bi bi-geo-alt-fill text-danger"></i>
@@ -622,7 +671,7 @@
 <!-- JavaScript Dependencies -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="assets/js/app.js?v=1795838155"></script>
+<script src="assets/js/app.js?v=1795838732"></script>
 
 <script>
 // Client-side search and category filtering for static GitHub Pages hosting

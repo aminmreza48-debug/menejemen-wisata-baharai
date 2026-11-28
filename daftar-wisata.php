@@ -7,6 +7,7 @@ $db = getDB();
 // Parameter filter dari URL
 $search = trim($_GET['search'] ?? '');
 $kategoriId = isset($_GET['kategori']) ? (int)$_GET['kategori'] : 0;
+$wilayahFilter = trim($_GET['wilayah'] ?? '');
 $sortBy = trim($_GET['sort'] ?? 'terbaru');
 
 // Query data kategori
@@ -35,6 +36,11 @@ if (!empty($search)) {
 if ($kategoriId > 0) {
     $sql .= " AND w.id_kategori = ?";
     $params[] = $kategoriId;
+}
+
+if (!empty($wilayahFilter)) {
+    $sql .= " AND w.wilayah = ?";
+    $params[] = $wilayahFilter;
 }
 
 // Sorting
@@ -76,13 +82,22 @@ include __DIR__ . '/includes/header.php';
 <section class="container mt-4">
     <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
         <form method="GET" action="daftar-wisata.php" class="row g-3 align-items-center">
-            <div class="col-md-5">
+            <div class="col-md-4">
                 <label class="form-label small fw-semibold text-muted">Cari Kata Kunci</label>
                 <div class="input-group">
                     <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
                     <input type="text" name="search" class="form-control border-start-0 bg-light" 
                            placeholder="Nama wisata atau alamat..." value="<?= htmlspecialchars($search) ?>">
                 </div>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold text-muted">Wilayah Pesisir</label>
+                <select name="wilayah" class="form-select bg-light">
+                    <option value="">Semua Wilayah</option>
+                    <option value="Pesisir Selatan" <?= $wilayahFilter == 'Pesisir Selatan' ? 'selected' : '' ?>>Pesisir Selatan</option>
+                    <option value="Pesisir Timur" <?= $wilayahFilter == 'Pesisir Timur' ? 'selected' : '' ?>>Pesisir Timur</option>
+                    <option value="Pantura" <?= $wilayahFilter == 'Pantura' ? 'selected' : '' ?>>Pantura</option>
+                </select>
             </div>
             <div class="col-md-3">
                 <label class="form-label small fw-semibold text-muted">Kategori Wisata</label>
@@ -105,11 +120,11 @@ include __DIR__ . '/includes/header.php';
                     <option value="nama_desc" <?= $sortBy == 'nama_desc' ? 'selected' : '' ?>>Nama (Z-A)</option>
                 </select>
             </div>
-            <div class="col-md-2 d-flex align-items-end gap-2">
-                <button type="submit" class="btn btn-primary rounded-pill w-100 fw-semibold">
-                    <i class="bi bi-funnel-fill me-1"></i> Terapkan
+            <div class="col-md-1 d-flex align-items-end gap-1">
+                <button type="submit" class="btn btn-primary rounded-pill w-100 fw-semibold px-2" title="Terapkan Filter">
+                    <i class="bi bi-funnel-fill"></i>
                 </button>
-                <a href="daftar-wisata.php" class="btn btn-outline-secondary rounded-pill" title="Reset">
+                <a href="daftar-wisata.php" class="btn btn-outline-secondary rounded-pill px-2" title="Reset">
                     <i class="bi bi-arrow-counterclockwise"></i>
                 </a>
             </div>
@@ -147,11 +162,16 @@ include __DIR__ . '/includes/header.php';
                 <div class="col-md-6 col-lg-4 mb-4">
                     <div class="card-wisata">
                         <div class="card-wisata-img-wrapper">
-                            <img src="<?= htmlspecialchars($foto) ?>" class="card-wisata-img" alt="<?= htmlspecialchars($w['nama_wisata']) ?>" loading="lazy">
+                            <img src="<?= htmlspecialchars($foto) ?>" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80';" class="card-wisata-img" alt="<?= htmlspecialchars($w['nama_wisata']) ?>" loading="lazy">
                             <span class="card-wisata-category"><?= htmlspecialchars($w['nama_kategori']) ?></span>
                             <span class="card-wisata-price"><?= formatRupiah((float)$w['harga_tiket']) ?></span>
                         </div>
                         <div class="card-wisata-body">
+                            <div class="d-flex align-items-center gap-1 mb-1">
+                                <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25" style="font-size: 0.68rem;">
+                                    <i class="bi bi-geo-alt-fill me-1"></i><?= htmlspecialchars($w['wilayah'] ?? 'Pesisir Selatan') ?>
+                                </span>
+                            </div>
                             <h5 class="card-wisata-title"><?= htmlspecialchars($w['nama_wisata']) ?></h5>
                             <div class="card-wisata-location">
                                 <i class="bi bi-geo-alt-fill text-danger"></i>

@@ -299,3 +299,12 @@ html, body.admin-body {
     padding: 2px 5px;
   }
 }
+
+/* Wilayah Zonasi Interactive Cards */
+.wilayah-card {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.wilayah-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px -5px rgba(15, 76, 129, 0.15) !important;
+}
